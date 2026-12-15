@@ -1,0 +1,1497 @@
+[
+  {
+    "liga": "peru-liga-1",
+    "temporada": "current",
+    "local": "Alianza Lima",
+    "visitante": "Universitario",
+    "inicio_utc": "2026-12-13 22:00:00+00:00",
+    "goles_local": 1,
+    "goles_visitante": 1,
+    "url": "https://www.oddsportal.com/football/h2h/alianza-lima-tSWpiWmI/universitario-xhw3JTnU/#2320qqOp",
+    "origen": {
+      "fuente": "oddsharvester",
+      "version": "0.20.0",
+      "obtenido_utc": "2026-12-15 03:31:31+00:00",
+      "url": "https://www.oddsportal.com/football/h2h/alianza-lima-tSWpiWmI/universitario-xhw3JTnU/#2320qqOp",
+      "prototipo": true
+    },
+    "cuotas": [
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "1xBet",
+        "resultado": "1",
+        "decimal": 2.03
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "1xBet",
+        "resultado": "X",
+        "decimal": 3.16
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "1xBet",
+        "resultado": "2",
+        "decimal": 3.85
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "Betano.pe",
+        "resultado": "1",
+        "decimal": 2.12
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "Betano.pe",
+        "resultado": "X",
+        "decimal": 3.35
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "Betano.pe",
+        "resultado": "2",
+        "decimal": 3.9
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "Betsson",
+        "resultado": "1",
+        "decimal": 2.02
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "Betsson",
+        "resultado": "X",
+        "decimal": 3.05
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "Betsson",
+        "resultado": "2",
+        "decimal": 3.8
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "CoolbetLATAM",
+        "resultado": "1",
+        "decimal": 2.07
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "CoolbetLATAM",
+        "resultado": "X",
+        "decimal": 3.1
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "CoolbetLATAM",
+        "resultado": "2",
+        "decimal": 4.05
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "DoradoBet",
+        "resultado": "1",
+        "decimal": 2.0
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "DoradoBet",
+        "resultado": "X",
+        "decimal": 3.25
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "DoradoBet",
+        "resultado": "2",
+        "decimal": 3.8
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "1xBet",
+        "resultado": "odds_over",
+        "decimal": 2.48
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "1xBet",
+        "resultado": "odds_under",
+        "decimal": 1.5
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "Betano.pe",
+        "resultado": "odds_over",
+        "decimal": 2.3
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "Betano.pe",
+        "resultado": "odds_under",
+        "decimal": 1.62
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "Betsson",
+        "resultado": "odds_over",
+        "decimal": 2.42
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "Betsson",
+        "resultado": "odds_under",
+        "decimal": 1.52
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "CoolbetLATAM",
+        "resultado": "odds_over",
+        "decimal": 2.29
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "CoolbetLATAM",
+        "resultado": "odds_under",
+        "decimal": 1.6
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "DoradoBet",
+        "resultado": "odds_over",
+        "decimal": 2.25
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "DoradoBet",
+        "resultado": "odds_under",
+        "decimal": 1.57
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "1xBet",
+        "resultado": "btts_yes",
+        "decimal": 2.01
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "1xBet",
+        "resultado": "btts_no",
+        "decimal": 1.74
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "Betano.pe",
+        "resultado": "btts_yes",
+        "decimal": 1.98
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "Betano.pe",
+        "resultado": "btts_no",
+        "decimal": 1.78
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "Betsson",
+        "resultado": "btts_yes",
+        "decimal": 2.12
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "Betsson",
+        "resultado": "btts_no",
+        "decimal": 1.68
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "CoolbetLATAM",
+        "resultado": "btts_yes",
+        "decimal": 1.99
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "CoolbetLATAM",
+        "resultado": "btts_no",
+        "decimal": 1.73
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "DoradoBet",
+        "resultado": "btts_yes",
+        "decimal": 2.05
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "DoradoBet",
+        "resultado": "btts_no",
+        "decimal": 1.7
+      }
+    ]
+  },
+  {
+    "liga": "peru-liga-1",
+    "temporada": "current",
+    "local": "Universitario",
+    "visitante": "Alianza Lima",
+    "inicio_utc": "2026-12-08 23:00:00+00:00",
+    "goles_local": 0,
+    "goles_visitante": 1,
+    "url": "https://www.oddsportal.com/football/h2h/alianza-lima-tSWpiWmI/universitario-xhw3JTnU/#WKBUl50N",
+    "origen": {
+      "fuente": "oddsharvester",
+      "version": "0.20.0",
+      "obtenido_utc": "2026-12-15 03:31:32+00:00",
+      "url": "https://www.oddsportal.com/football/h2h/alianza-lima-tSWpiWmI/universitario-xhw3JTnU/#WKBUl50N",
+      "prototipo": true
+    },
+    "cuotas": [
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "1xBet",
+        "resultado": "1",
+        "decimal": 2.28
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "1xBet",
+        "resultado": "X",
+        "decimal": 3.08
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "1xBet",
+        "resultado": "2",
+        "decimal": 3.27
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "Betano.pe",
+        "resultado": "1",
+        "decimal": 2.4
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "Betano.pe",
+        "resultado": "X",
+        "decimal": 3.2
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "Betano.pe",
+        "resultado": "2",
+        "decimal": 3.4
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "Betsson",
+        "resultado": "1",
+        "decimal": 2.28
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "Betsson",
+        "resultado": "X",
+        "decimal": 2.95
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "Betsson",
+        "resultado": "2",
+        "decimal": 3.3
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "CoolbetLATAM",
+        "resultado": "1",
+        "decimal": 2.15
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "CoolbetLATAM",
+        "resultado": "X",
+        "decimal": 3.05
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "CoolbetLATAM",
+        "resultado": "2",
+        "decimal": 3.6
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "DoradoBet",
+        "resultado": "1",
+        "decimal": 2.3
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "DoradoBet",
+        "resultado": "X",
+        "decimal": 3.1
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "DoradoBet",
+        "resultado": "2",
+        "decimal": 3.2
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "1xBet",
+        "resultado": "odds_over",
+        "decimal": 2.26
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "1xBet",
+        "resultado": "odds_under",
+        "decimal": 1.59
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "Betano.pe",
+        "resultado": "odds_over",
+        "decimal": 2.4
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "Betano.pe",
+        "resultado": "odds_under",
+        "decimal": 1.57
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "Betsson",
+        "resultado": "odds_over",
+        "decimal": 2.42
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "Betsson",
+        "resultado": "odds_under",
+        "decimal": 1.52
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "CoolbetLATAM",
+        "resultado": "odds_over",
+        "decimal": 2.4
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "CoolbetLATAM",
+        "resultado": "odds_under",
+        "decimal": 1.56
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "DoradoBet",
+        "resultado": "odds_over",
+        "decimal": 2.35
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "DoradoBet",
+        "resultado": "odds_under",
+        "decimal": 1.54
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "1xBet",
+        "resultado": "btts_yes",
+        "decimal": 1.92
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "1xBet",
+        "resultado": "btts_no",
+        "decimal": 1.82
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "Betano.pe",
+        "resultado": "btts_yes",
+        "decimal": 2.0
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "Betano.pe",
+        "resultado": "btts_no",
+        "decimal": 1.75
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "Betsson",
+        "resultado": "btts_yes",
+        "decimal": 2.02
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "Betsson",
+        "resultado": "btts_no",
+        "decimal": 1.72
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "CoolbetLATAM",
+        "resultado": "btts_yes",
+        "decimal": 2.04
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "CoolbetLATAM",
+        "resultado": "btts_no",
+        "decimal": 1.7
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "DoradoBet",
+        "resultado": "btts_yes",
+        "decimal": 2.05
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "DoradoBet",
+        "resultado": "btts_no",
+        "decimal": 1.7
+      }
+    ]
+  },
+  {
+    "liga": "peru-liga-1",
+    "temporada": "current",
+    "local": "Universitario",
+    "visitante": "Sport Huancayo",
+    "inicio_utc": "2026-12-05 01:30:00+00:00",
+    "goles_local": 3,
+    "goles_visitante": 1,
+    "url": "https://www.oddsportal.com/football/h2h/sport-huancayo-hEX4iScl/universitario-xhw3JTnU/#69YRXAi5",
+    "origen": {
+      "fuente": "oddsharvester",
+      "version": "0.20.0",
+      "obtenido_utc": "2026-12-15 03:31:32+00:00",
+      "url": "https://www.oddsportal.com/football/h2h/sport-huancayo-hEX4iScl/universitario-xhw3JTnU/#69YRXAi5",
+      "prototipo": true
+    },
+    "cuotas": [
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "1xBet",
+        "resultado": "1",
+        "decimal": 1.56
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "1xBet",
+        "resultado": "X",
+        "decimal": 4.22
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "1xBet",
+        "resultado": "2",
+        "decimal": 5.27
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "Betano.pe",
+        "resultado": "1",
+        "decimal": 1.55
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "Betano.pe",
+        "resultado": "X",
+        "decimal": 4.35
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "Betano.pe",
+        "resultado": "2",
+        "decimal": 6.5
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "Betsson",
+        "resultado": "1",
+        "decimal": 1.52
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "Betsson",
+        "resultado": "X",
+        "decimal": 4.1
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "Betsson",
+        "resultado": "2",
+        "decimal": 5.75
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "CoolbetLATAM",
+        "resultado": "1",
+        "decimal": 1.5
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "CoolbetLATAM",
+        "resultado": "X",
+        "decimal": 4.0
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "CoolbetLATAM",
+        "resultado": "2",
+        "decimal": 6.45
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "DoradoBet",
+        "resultado": "1",
+        "decimal": 1.5
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "DoradoBet",
+        "resultado": "X",
+        "decimal": 4.2
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "DoradoBet",
+        "resultado": "2",
+        "decimal": 6.0
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "1xBet",
+        "resultado": "odds_over",
+        "decimal": 1.97
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "1xBet",
+        "resultado": "odds_under",
+        "decimal": 1.83
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "Betano.pe",
+        "resultado": "odds_over",
+        "decimal": 1.78
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "Betano.pe",
+        "resultado": "odds_under",
+        "decimal": 1.98
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "Betsson",
+        "resultado": "odds_over",
+        "decimal": 1.82
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "Betsson",
+        "resultado": "odds_under",
+        "decimal": 1.98
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "CoolbetLATAM",
+        "resultado": "odds_over",
+        "decimal": 1.78
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "CoolbetLATAM",
+        "resultado": "odds_under",
+        "decimal": 2.0
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "DoradoBet",
+        "resultado": "odds_over",
+        "decimal": 1.74
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "DoradoBet",
+        "resultado": "odds_under",
+        "decimal": 1.95
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "1xBet",
+        "resultado": "btts_yes",
+        "decimal": 2.02
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "1xBet",
+        "resultado": "btts_no",
+        "decimal": 1.74
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "Betano.pe",
+        "resultado": "btts_yes",
+        "decimal": 1.87
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "Betano.pe",
+        "resultado": "btts_no",
+        "decimal": 1.83
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "Betsson",
+        "resultado": "btts_yes",
+        "decimal": 1.95
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "Betsson",
+        "resultado": "btts_no",
+        "decimal": 1.78
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "CoolbetLATAM",
+        "resultado": "btts_yes",
+        "decimal": 1.87
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "CoolbetLATAM",
+        "resultado": "btts_no",
+        "decimal": 1.84
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "DoradoBet",
+        "resultado": "btts_yes",
+        "decimal": 1.9
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "DoradoBet",
+        "resultado": "btts_no",
+        "decimal": 1.8
+      }
+    ]
+  },
+  {
+    "liga": "peru-liga-1",
+    "temporada": "current",
+    "local": "Sport Huancayo",
+    "visitante": "Universitario",
+    "inicio_utc": "2026-11-29 20:00:00+00:00",
+    "goles_local": 0,
+    "goles_visitante": 0,
+    "url": "https://www.oddsportal.com/football/h2h/sport-huancayo-hEX4iScl/universitario-xhw3JTnU/#YezKZWMh",
+    "origen": {
+      "fuente": "oddsharvester",
+      "version": "0.20.0",
+      "obtenido_utc": "2026-12-15 03:31:49+00:00",
+      "url": "https://www.oddsportal.com/football/h2h/sport-huancayo-hEX4iScl/universitario-xhw3JTnU/#YezKZWMh",
+      "prototipo": true
+    },
+    "cuotas": [
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "1xBet",
+        "resultado": "1",
+        "decimal": 1.7
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "1xBet",
+        "resultado": "X",
+        "decimal": 3.78
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "1xBet",
+        "resultado": "2",
+        "decimal": 4.6
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "Betano.pe",
+        "resultado": "1",
+        "decimal": 1.83
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "Betano.pe",
+        "resultado": "X",
+        "decimal": 4.0
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "Betano.pe",
+        "resultado": "2",
+        "decimal": 4.35
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "Betsson",
+        "resultado": "1",
+        "decimal": 1.72
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "Betsson",
+        "resultado": "X",
+        "decimal": 3.55
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "Betsson",
+        "resultado": "2",
+        "decimal": 4.55
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "CoolbetLATAM",
+        "resultado": "1",
+        "decimal": 1.81
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "CoolbetLATAM",
+        "resultado": "X",
+        "decimal": 3.3
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "CoolbetLATAM",
+        "resultado": "2",
+        "decimal": 4.66
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "DoradoBet",
+        "resultado": "1",
+        "decimal": 1.83
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "DoradoBet",
+        "resultado": "X",
+        "decimal": 3.66
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "DoradoBet",
+        "resultado": "2",
+        "decimal": 4.0
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "1xBet",
+        "resultado": "odds_over",
+        "decimal": 1.74
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "1xBet",
+        "resultado": "odds_under",
+        "decimal": 2.1
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "Betano.pe",
+        "resultado": "odds_over",
+        "decimal": 1.67
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "Betano.pe",
+        "resultado": "odds_under",
+        "decimal": 2.1
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "Betsson",
+        "resultado": "odds_over",
+        "decimal": 1.72
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "Betsson",
+        "resultado": "odds_under",
+        "decimal": 2.08
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "CoolbetLATAM",
+        "resultado": "odds_over",
+        "decimal": 1.67
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "CoolbetLATAM",
+        "resultado": "odds_under",
+        "decimal": 2.17
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "DoradoBet",
+        "resultado": "odds_over",
+        "decimal": 1.68
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "DoradoBet",
+        "resultado": "odds_under",
+        "decimal": 2.05
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "1xBet",
+        "resultado": "btts_yes",
+        "decimal": 1.68
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "1xBet",
+        "resultado": "btts_no",
+        "decimal": 2.11
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "Betano.pe",
+        "resultado": "btts_yes",
+        "decimal": 1.62
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "Betano.pe",
+        "resultado": "btts_no",
+        "decimal": 2.15
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "Betsson",
+        "resultado": "btts_yes",
+        "decimal": 1.68
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "Betsson",
+        "resultado": "btts_no",
+        "decimal": 2.12
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "CoolbetLATAM",
+        "resultado": "btts_yes",
+        "decimal": 1.6
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "CoolbetLATAM",
+        "resultado": "btts_no",
+        "decimal": 2.19
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "DoradoBet",
+        "resultado": "btts_yes",
+        "decimal": 1.66
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "DoradoBet",
+        "resultado": "btts_no",
+        "decimal": 2.1
+      }
+    ]
+  },
+  {
+    "liga": "peru-liga-1",
+    "temporada": "current",
+    "local": "Sporting Cristal",
+    "visitante": "Cienciano",
+    "inicio_utc": "2026-11-22 20:00:00+00:00",
+    "goles_local": 4,
+    "goles_visitante": 1,
+    "url": "https://www.oddsportal.com/football/h2h/cienciano-82OXAD3n/sporting-cristal-rVwaK9XN/#b9lKayaU",
+    "origen": {
+      "fuente": "oddsharvester",
+      "version": "0.20.0",
+      "obtenido_utc": "2026-12-15 03:31:50+00:00",
+      "url": "https://www.oddsportal.com/football/h2h/cienciano-82OXAD3n/sporting-cristal-rVwaK9XN/#b9lKayaU",
+      "prototipo": true
+    },
+    "cuotas": [
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "1xBet",
+        "resultado": "1",
+        "decimal": 1.38
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "1xBet",
+        "resultado": "X",
+        "decimal": 4.99
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "1xBet",
+        "resultado": "2",
+        "decimal": 6.99
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "Betano.pe",
+        "resultado": "1",
+        "decimal": 1.39
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "Betano.pe",
+        "resultado": "X",
+        "decimal": 5.7
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "Betano.pe",
+        "resultado": "2",
+        "decimal": 7.7
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "Betsson",
+        "resultado": "1",
+        "decimal": 1.35
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "Betsson",
+        "resultado": "X",
+        "decimal": 5.1
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "Betsson",
+        "resultado": "2",
+        "decimal": 7.1
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "CoolbetLATAM",
+        "resultado": "1",
+        "decimal": 1.38
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "CoolbetLATAM",
+        "resultado": "X",
+        "decimal": 4.55
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "CoolbetLATAM",
+        "resultado": "2",
+        "decimal": 8.0
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "DoradoBet",
+        "resultado": "1",
+        "decimal": 1.33
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "DoradoBet",
+        "resultado": "X",
+        "decimal": 5.33
+      },
+      {
+        "mercado": "1x2",
+        "submercado": "1X2",
+        "periodo": "FullTime",
+        "casa": "DoradoBet",
+        "resultado": "2",
+        "decimal": 7.5
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "1xBet",
+        "resultado": "odds_over",
+        "decimal": 1.42
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "1xBet",
+        "resultado": "odds_under",
+        "decimal": 2.75
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "Betano.pe",
+        "resultado": "odds_over",
+        "decimal": 1.4
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "Betano.pe",
+        "resultado": "odds_under",
+        "decimal": 2.72
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "Betsson",
+        "resultado": "odds_over",
+        "decimal": 1.39
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "Betsson",
+        "resultado": "odds_under",
+        "decimal": 2.92
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "CoolbetLATAM",
+        "resultado": "odds_over",
+        "decimal": 1.4
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "CoolbetLATAM",
+        "resultado": "odds_under",
+        "decimal": 2.85
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "DoradoBet",
+        "resultado": "odds_over",
+        "decimal": 1.38
+      },
+      {
+        "mercado": "over_under_2_5",
+        "submercado": "Over/Under +2.5",
+        "periodo": "FullTime",
+        "casa": "DoradoBet",
+        "resultado": "odds_under",
+        "decimal": 2.85
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "1xBet",
+        "resultado": "btts_yes",
+        "decimal": 1.62
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "1xBet",
+        "resultado": "btts_no",
+        "decimal": 2.21
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "Betano.pe",
+        "resultado": "btts_yes",
+        "decimal": 1.62
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "Betano.pe",
+        "resultado": "btts_no",
+        "decimal": 2.15
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "Betsson",
+        "resultado": "btts_yes",
+        "decimal": 1.58
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "Betsson",
+        "resultado": "btts_no",
+        "decimal": 2.28
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "CoolbetLATAM",
+        "resultado": "btts_yes",
+        "decimal": 1.63
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "CoolbetLATAM",
+        "resultado": "btts_no",
+        "decimal": 2.15
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "DoradoBet",
+        "resultado": "btts_yes",
+        "decimal": 1.6
+      },
+      {
+        "mercado": "btts",
+        "submercado": "Both Teams to Score",
+        "periodo": "FullTime",
+        "casa": "DoradoBet",
+        "resultado": "btts_no",
+        "decimal": 2.2
+      }
+    ]
+  }
+]

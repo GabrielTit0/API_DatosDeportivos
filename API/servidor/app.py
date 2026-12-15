@@ -1,4 +1,4 @@
-"""API REST v1 (documento del proyecto, capítulo 8), fase 3.
+"""API REST v1 (documento del proyecto, capítulo 8), fases 3 a 5.
 
 Levantar desde la carpeta Version5:
     .venv\\Scripts\\python -m API.servidor
@@ -13,10 +13,12 @@ import sqlite3
 from datetime import UTC, datetime
 from typing import Annotated
 
+from contextlib import asynccontextmanager
+
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Query, Request, Response, Security
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, RedirectResponse
-from fastapi.security import APIKeyHeader
+from fastapi.security import APIKeyHeader, HTTPAuthorizationCredentials, HTTPBearer
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from API import analisis
@@ -24,7 +26,13 @@ from API.db import conectar
 from API.db.repositorio import Repositorio
 from API.fuentes import FUENTES
 from API.servidor import esquemas as E
+from API.plataforma.cuentas import ErrorPlataforma, Plataforma
 from API.servidor.seguridad import CubetaFichas
+from API.tiempo_real.centro import CentroPartidos
+from API.tiempo_real.estados import TransicionInvalida
+from API.tiempo_real.flujo import FlujoEventos
+from API.tiempo_real.puerta import Puerta
+from API.tiempo_real.reproduccion import Reproductor
 from API.valor.cuotas import kelly, proporcional, shin, valor_esperado
 from API.valor.modelo import ModeloDixonColes
 
@@ -34,8 +42,9 @@ ORDEN_RESULTADOS = {"1": 0, "X": 1, "2": 2, "odds_over": 0, "odds_under": 1, "bt
 # Declarada como esquema de seguridad para que /docs muestre el botón "Authorize".
 ESQUEMA_CLAVE = APIKeyHeader(name="X-API-Key", auto_error=False,
                              description="Clave creada con `python -m API.claves crear`")
+ESQUEMA_SESION = HTTPBearer(auto_error=False, description="Token de sesión de la plataforma (POST /v1/auth/login)")
 CODIGOS = {400: "solicitud_invalida", 401: "sin_clave", 403: "clave_invalida", 404: "no_encontrado",
-           422: "parametros_invalidos", 429: "limite_excedido"}
+           409: "conflicto", 422: "parametros_invalidos", 429: "limite_excedido"}
 
 
 class ErrorAPI(HTTPException):
@@ -85,15 +94,33 @@ def _utc(fecha: datetime | None) -> str | None:
 
 # ------------------------------------------------------------------ aplicación
 def crear_app(ruta_db: str | None = None, cubeta: CubetaFichas | None = None) -> FastAPI:
+    @asynccontextmanager
+    async def ciclo_de_vida(app: FastAPI):
+        app.state.reproductor.recuperar_interrumpidas()
+        yield
+        for tarea in app.state.reproductor.tareas.values():
+            tarea.cancel()
+
     app = FastAPI(
         title="API de Datos Deportivos (Liga 1)",
-        version="0.4.0",
+        version="0.5.0",
         description="Partidos, resultados y cuotas de la Liga 1 de Perú, normalizados (cuotas decimales, horas UTC) "
-        "y con el origen de cada dato. Todas las rutas /v1 piden la cabecera `X-API-Key`.",
+        "y con el origen de cada dato. Las rutas de datos piden la cabecera `X-API-Key` (o el token de sesión de la "
+        "plataforma). La plataforma de apuestas es una **simulación con créditos ficticios, sin dinero real**.",
         responses={k: {"model": E.Error} for k in (401, 403, 404, 422, 429)},
+        lifespan=ciclo_de_vida,
     )
     app.state.repo = Repositorio(conectar(ruta_db))
     app.state.cubeta = cubeta or CubetaFichas(LIMITE_POR_MINUTO, LIMITE_POR_MINUTO)
+    # Fase 5: flujo de eventos, máquina de estados, plataforma, puerta WebSocket y reproducción.
+    con = app.state.repo.con
+    app.state.flujo = FlujoEventos()
+    app.state.plataforma = Plataforma(con)
+    app.state.centro = CentroPartidos(con, app.state.flujo, app.state.plataforma)
+    app.state.puerta = Puerta(app.state.centro, app.state.flujo)
+    app.state.plataforma.estado_mercado = app.state.centro.estado_mercado
+    app.state.plataforma.avisar = app.state.puerta.avisar_usuario
+    app.state.reproductor = Reproductor(app.state.centro, app.state.repo)
 
     # Un solo formato de error para todo (secc. 8.1).
     @app.exception_handler(StarletteHTTPException)
@@ -108,19 +135,40 @@ def crear_app(ruta_db: str | None = None, cubeta: CubetaFichas | None = None) ->
         return JSONResponse({"codigo": "parametros_invalidos", "mensaje": "Parámetros inválidos",
                              "detalle": detalle}, status_code=422)
 
+    @app.exception_handler(ErrorPlataforma)
+    async def _error_plataforma(request: Request, exc: ErrorPlataforma):
+        return JSONResponse({"codigo": exc.codigo, "mensaje": exc.mensaje, "detalle": exc.detalle},
+                            status_code=exc.estado)
+
+    @app.exception_handler(TransicionInvalida)
+    async def _error_transicion(request: Request, exc: TransicionInvalida):
+        return JSONResponse({"codigo": "transicion_invalida", "mensaje": str(exc),
+                             "detalle": {"desde": exc.desde, "hacia": exc.hacia, "permitidos": exc.permitidos}},
+                            status_code=409)
+
     def repo() -> Repositorio:
         return app.state.repo
 
     async def autenticar(
         response: Response,
         x_api_key: Annotated[str | None, Security(ESQUEMA_CLAVE)] = None,
+        sesion: Annotated[HTTPAuthorizationCredentials | None, Security(ESQUEMA_SESION)] = None,
     ) -> sqlite3.Row:
-        if not x_api_key:
-            raise ErrorAPI(401, "Falta la cabecera X-API-Key")
-        clave = repo().clave(x_api_key)
-        if clave is None:
-            raise ErrorAPI(403, "La clave no existe o está desactivada")
-        decision = app.state.cubeta.tomar(clave["id"])
+        """Clave de API o, para la plataforma web, el token de sesión de un usuario."""
+        if not x_api_key and sesion:
+            usuario = app.state.plataforma.usuario_de_token(sesion.credentials)
+            if usuario is None:
+                raise ErrorAPI(401, "La sesión no existe o expiró")
+            cuenta = -usuario["id"]  # las cubetas de usuarios no chocan con las de claves
+            clave = None
+        else:
+            if not x_api_key:
+                raise ErrorAPI(401, "Falta la cabecera X-API-Key")
+            clave = repo().clave(x_api_key)
+            if clave is None:
+                raise ErrorAPI(403, "La clave no existe o está desactivada")
+            cuenta = clave["id"]
+        decision = app.state.cubeta.tomar(cuenta)
         cabeceras = {"RateLimit-Limit": str(LIMITE_POR_MINUTO), "RateLimit-Remaining": str(decision.restantes),
                      "RateLimit-Reset": str(decision.reinicio_s)}
         if not decision.permitida:
@@ -128,6 +176,8 @@ def crear_app(ruta_db: str | None = None, cubeta: CubetaFichas | None = None) ->
                            {"reintentar_en_s": decision.espera_s},
                            headers={**cabeceras, "Retry-After": str(decision.espera_s)})
         response.headers.update(cabeceras)
+        if clave is None:
+            return usuario
         repo().registrar_uso(clave["id"])
         return clave
 
@@ -152,15 +202,17 @@ def crear_app(ruta_db: str | None = None, cubeta: CubetaFichas | None = None) ->
         league_id: str,
         date_from: Annotated[datetime | None, Query(description="Desde (incluida), UTC si no lleva zona")] = None,
         date_to: Annotated[datetime | None, Query(description="Hasta (excluida)")] = None,
-        status: Annotated[str | None, Query(pattern="^(NS|FT)$")] = None,
+        status: Annotated[str | None, Query(pattern="^[A-Z_0-9]{2,15}$", description="NS, LIVE_1H, HT, FT, SETTLED...")] = None,
         team_id: int | None = None,
+        with_odds: Annotated[bool, Query(description="Solo partidos con cuotas")] = False,
         limit: Annotated[int, Query(ge=1, le=100)] = 20,
         cursor: str | None = None,
     ):
         if repo().liga(league_id) is None:
             raise ErrorAPI(404, f"No existe la liga {league_id}")
         try:
-            filas, siguiente = repo().partidos(league_id, _utc(date_from), _utc(date_to), status, team_id, limit, cursor)
+            filas, siguiente = repo().partidos(league_id, _utc(date_from), _utc(date_to), status, team_id, limit, cursor,
+                                               with_odds)
         except (ValueError, TypeError):
             raise ErrorAPI(400, "El cursor no es válido") from None
         return {"items": [_partido(f) for f in filas], "next_cursor": siguiente}
@@ -261,6 +313,8 @@ def crear_app(ruta_db: str | None = None, cubeta: CubetaFichas | None = None) ->
 
     @v1.get("/me/usage", response_model=E.Usage, tags=["sistema"], summary="Consumo y límites de tu clave")
     async def uso(clave: Annotated[sqlite3.Row, Depends(autenticar)]):
+        if "hash_clave" not in clave.keys():
+            raise ErrorAPI(400, "Esta ruta es para claves de API; con sesión usa GET /v1/wallet")
         fila = repo().con.execute("SELECT * FROM api_keys WHERE id = ?", (clave["id"],)).fetchone()
         return {"key_name": fila["nombre"], "plan": fila["plan"], "limit_per_minute": LIMITE_POR_MINUTO,
                 "remaining": app.state.cubeta.consultar(fila["id"]), "total_requests": fila["peticiones"],
@@ -343,6 +397,9 @@ def crear_app(ruta_db: str | None = None, cubeta: CubetaFichas | None = None) ->
                 "trained_matches": fila["partidos"], "home_advantage": round(math.exp(m.ventaja_local), 4),
                 "rho": round(m.rho, 4), "teams": equipos}
 
+    from API.servidor import rutas_plataforma
+
+    rutas_plataforma.registrar(app, v1, autenticar, ErrorAPI, _partido_o_404)
     app.include_router(v1)
     return app
 

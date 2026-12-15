@@ -12,6 +12,9 @@ _ESQUEMA = Path(__file__).with_name("esquema.sql")
 LIGAS = [
     # id de OddsHarvester, nombre, país, nivel
     ("peru-liga-1", "Liga 1", "Perú", 1),
+    # Copias de partidos jugados que se vuelven a emitir como si fueran en vivo (modo de reproducción).
+    # Van en una liga aparte para no mezclarse con los datos reales ni con el modelo.
+    ("demo-replay", "Reproducciones (demo)", "Perú", 1),
 ]
 
 

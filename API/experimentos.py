@@ -24,6 +24,8 @@ from pathlib import Path
 from API.normalizacion import ArbolBK, levenshtein, normalizar
 from API.programador import ColaConsultas, ListaConsultas
 from API.servidor.seguridad import CubetaFichas
+from API.tiempo_real.estados import CadenaCondicionales
+from API.tiempo_real.flujo import FlujoEventos
 from API.valor.alertas import VentanaIngenua, VentanaMonotona
 from API.valor.cuotas import MejoresCuotas, arbitraje, mejores_ingenuo
 
@@ -316,6 +318,54 @@ def limites(n: int, semilla: Semilla, rnd: random.Random) -> dict:
     return {"estructura": medir(cubeta), "ingenua": medir(lista)}
 
 
+def ciclo_de_vida(n: int, semilla: Semilla, rnd: random.Random) -> dict:
+    """n transiciones permitidas. ¿Se puede pasar de A a B? Tabla hash contra una cadena de condicionales.
+
+    La máquina real tiene 12 estados; aquí se agranda para ver cómo crece cada versión.
+    """
+    estados = [f"E{i}" for i in range(max(2, int(math.sqrt(n))))]
+    reglas = list({(rnd.choice(estados), rnd.choice(estados)) for _ in range(n)})
+    tabla: dict[str, set[str]] = {}
+    for d, h in reglas:
+        tabla.setdefault(d, set()).add(h)
+    cadena = CadenaCondicionales(reglas)
+    consultas = [(rnd.choice(estados), rnd.choice(estados)) for _ in range(operaciones(n, 2_000_000))]
+
+    def con_tabla() -> int:
+        for d, h in consultas:
+            h in tabla.get(d, ())
+        return len(consultas)
+
+    def con_cadena() -> int:
+        for d, h in consultas:
+            cadena.puede(d, h)
+        return len(consultas)
+
+    return {"estructura": medir(con_tabla), "ingenua": medir(con_cadena)}
+
+
+def reconexion(n: int, semilla: Semilla, rnd: random.Random) -> dict:
+    """Flujo con n eventos; un cliente se reconecta y le faltan los últimos 20."""
+    reloj = iter(range(10**9))
+    flujo = FlujoEventos(tope=n + 1, reloj_ms=lambda: next(reloj))
+    for i in range(n):
+        flujo.agregar(1, "odds", {"odds": semilla.cuota(rnd)})
+    ultimo = flujo.flujos[1][-21].id
+    veces = operaciones(n, 2_000_000)
+
+    def pendientes() -> int:
+        for _ in range(veces):
+            flujo.leer_desde(1, ultimo)
+        return veces
+
+    def todo() -> int:
+        for _ in range(veces):
+            flujo.leer_todo(1)
+        return veces
+
+    return {"estructura": medir(pendientes), "ingenua": medir(todo)}
+
+
 EXPERIMENTOS = [
     {"id": "alias_exacto", "titulo": "Alias exacto", "modulo": "Normalización", "n": "alias",
      "estructura": "Tabla hash (dict)", "ingenua": "Búsqueda lineal en lista",
@@ -338,6 +388,12 @@ EXPERIMENTOS = [
     {"id": "programacion", "titulo": "Siguiente consulta a programar", "modulo": "Ingesta", "n": "tareas",
      "estructura": "Montículo binario, O(log m)", "ingenua": "Recorrer todas las tareas, O(m)",
      "teoria": ("log n", "n"), "funcion": programacion},
+    {"id": "ciclo_de_vida", "titulo": "Validar una transición de estado", "modulo": "Procesamiento",
+     "n": "transiciones permitidas", "estructura": "Tabla de transiciones (hash), O(1)",
+     "ingenua": "Cadena de condicionales, O(n)", "teoria": ("1", "n"), "funcion": ciclo_de_vida},
+    {"id": "reconexion", "titulo": "Reconexión: mandar lo que le falta al cliente", "modulo": "Tiempo real",
+     "n": "eventos en el flujo", "estructura": "Leer desde el último id (como XRANGE), O(k) con k = 20",
+     "ingenua": "Reenviar todo el historial, O(n)", "teoria": ("1", "n"), "funcion": reconexion},
     {"id": "limites", "titulo": "Límite de peticiones por clave", "modulo": "API", "n": "peticiones por minuto",
      "estructura": "Cubeta de fichas, O(1)", "ingenua": "Contar las peticiones del último minuto en una lista",
      "teoria": ("1", "n"), "funcion": limites},

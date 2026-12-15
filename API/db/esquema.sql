@@ -137,3 +137,78 @@ CREATE TABLE IF NOT EXISTS value_signals (
 );
 CREATE INDEX IF NOT EXISTS ix_senales_tipo_hora ON value_signals (tipo, detectada_utc);
 CREATE INDEX IF NOT EXISTS ix_senales_partido ON value_signals (match_id);
+
+-- Fase 5: ciclo de vida del partido, tiempo real y plataforma de apuestas simuladas.
+-- Solo crece: goles, tarjetas, VAR y cambios de estado. Los de una reproducción llevan simulado = 1
+-- cuando el dato no es real (OddsHarvester no da el minuto de los goles).
+CREATE TABLE IF NOT EXISTS match_events (
+    id               INTEGER PRIMARY KEY,
+    match_id         INTEGER NOT NULL REFERENCES matches(id),
+    minuto           INTEGER,
+    tipo             TEXT NOT NULL,             -- estado, gol, gol_anulado, tarjeta, var, correccion
+    equipo           TEXT CHECK (equipo IN ('local', 'visita')),
+    detalle          TEXT NOT NULL DEFAULT '{}',
+    simulado         INTEGER NOT NULL DEFAULT 0,
+    fuente           TEXT NOT NULL,             -- replay, admin u otra fuente
+    obtenido_utc     TEXT NOT NULL,
+    collector_run_id INTEGER REFERENCES collector_runs(id),
+    version          TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS ix_eventos_partido ON match_events (match_id, id);
+
+-- Datos personales mínimos (S6, Ley 29733): correo y contraseña con hash, nada más.
+CREATE TABLE IF NOT EXISTS users (
+    id              INTEGER PRIMARY KEY,
+    correo          TEXT NOT NULL UNIQUE,
+    hash_contrasena TEXT NOT NULL,              -- scrypt con sal: "sal$hash"
+    rol             TEXT NOT NULL DEFAULT 'apostador' CHECK (rol IN ('apostador', 'admin')),
+    mayor_de_edad   INTEGER NOT NULL CHECK (mayor_de_edad = 1),  -- declaración al registrarse (S13)
+    creado_utc      TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS sessions (
+    hash_token TEXT PRIMARY KEY,                -- SHA-256 del token; el token solo lo tiene el navegador
+    user_id    INTEGER NOT NULL REFERENCES users(id),
+    creada_utc TEXT NOT NULL,
+    expira_utc TEXT NOT NULL
+);
+
+-- El saldo es la suma de los movimientos: cada crédito y débito queda explicado.
+CREATE TABLE IF NOT EXISTS wallet_moves (
+    id         INTEGER PRIMARY KEY,
+    user_id    INTEGER NOT NULL REFERENCES users(id),
+    monto      REAL NOT NULL,
+    motivo     TEXT NOT NULL CHECK (motivo IN ('saldo_inicial', 'apuesta', 'pago', 'devolucion', 'correccion')),
+    referencia INTEGER,                         -- bet_id cuando aplica
+    creado_utc TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS ix_movimientos_usuario ON wallet_moves (user_id, id);
+
+CREATE TABLE IF NOT EXISTS bets (
+    id             INTEGER PRIMARY KEY,
+    user_id        INTEGER NOT NULL REFERENCES users(id),
+    match_id       INTEGER NOT NULL REFERENCES matches(id),
+    market_id      INTEGER NOT NULL REFERENCES markets(id),
+    resultado      TEXT NOT NULL,
+    monto          REAL NOT NULL CHECK (monto > 0),
+    cuota_fijada   REAL NOT NULL CHECK (cuota_fijada > 1),
+    casa_referencia TEXT,                        -- casa que ofrecía la mejor cuota al aceptarla
+    estado         TEXT NOT NULL DEFAULT 'pendiente' CHECK (estado IN ('pendiente', 'ganada', 'perdida', 'anulada')),
+    creada_utc     TEXT NOT NULL,
+    liquidada_utc  TEXT
+);
+CREATE INDEX IF NOT EXISTS ix_apuestas_usuario ON bets (user_id, id);
+CREATE INDEX IF NOT EXISTS ix_apuestas_partido ON bets (match_id, estado);
+
+-- Solo crece: una corrección es una fila nueva que apunta a la que corrige.
+CREATE TABLE IF NOT EXISTS settlement_log (
+    id                INTEGER PRIMARY KEY,
+    bet_id            INTEGER NOT NULL REFERENCES bets(id),
+    resultado         TEXT NOT NULL CHECK (resultado IN ('ganada', 'perdida', 'anulada')),
+    pago              REAL NOT NULL,            -- lo que se acreditó por esta liquidación
+    estado_partido    TEXT NOT NULL,
+    marcador          TEXT,                     -- "2-1"
+    fuente_validacion TEXT NOT NULL,            -- admin, reproduccion o dos fuentes
+    hora_utc          TEXT NOT NULL,
+    corrige_a         INTEGER REFERENCES settlement_log(id)
+);

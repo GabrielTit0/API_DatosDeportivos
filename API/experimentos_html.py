@@ -160,6 +160,6 @@ Liga 1. Medido el {html.escape(informe['fecha_utc'])} (UTC).</p>
 <div class="grid">
 {tarjetas}
 </div>
-<p class="sub" style="margin-top:20px">Pendiente: la tabla de transiciones del ciclo de vida del partido
-y la reconexión con Redis Streams se miden en la fase 5, cuando existan.</p>
+<p class="sub" style="margin-top:20px">La reconexión se mide sobre el flujo en memoria que imita a Redis Streams
+(esta PC no tiene Redis); el costo O(k) es el mismo que el de XRANGE.</p>
 </main></body></html>""", encoding="utf-8")

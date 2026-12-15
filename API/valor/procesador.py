@@ -27,6 +27,7 @@ from API.db.repositorio import ahora, iso
 from API.valor.alertas import DetectorMovimientos
 from API.valor.cuotas import MejoresCuotas, arbitraje, kelly, shin, valor_esperado
 from API.valor.modelo import ModeloDixonColes, Resultado
+from API.valor.resultados import ganador
 
 LIGA = "peru-liga-1"
 MIN_PARTIDOS_MODELO = 60  # con menos, el modelo no conoce bien a todos los equipos
@@ -180,7 +181,7 @@ class Procesador:
         if set(mejores) != set(probs):
             return
         mercado_shin, _ = shin({r: c for r, (c, _) in mejores.items()})
-        gano = self._ganador(mercado["clave"], partido)
+        gano = ganador(mercado["clave"], partido["goles_local"], partido["goles_visita"])
         for res, (cuota, casa) in mejores.items():
             ev = valor_esperado(probs[res], cuota)
             if ev >= self.ev_minimo:
@@ -191,19 +192,6 @@ class Procesador:
                      "acerto": None if gano is None else gano == res},
                     casa=casa, resultado=res, fit=fit_id,
                 )
-
-    @staticmethod
-    def _ganador(clave: str, p) -> str | None:
-        gl, gv = p["goles_local"], p["goles_visita"]
-        if gl is None or gv is None:
-            return None
-        if clave == "1x2":
-            return "1" if gl > gv else "2" if gv > gl else "X"
-        if clave == "over_under_2_5":
-            return "odds_over" if gl + gv > 2.5 else "odds_under"
-        if clave == "btts":
-            return "btts_yes" if gl > 0 and gv > 0 else "btts_no"
-        return None
 
 
 def main() -> None:

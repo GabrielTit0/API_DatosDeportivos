@@ -1,5 +1,5 @@
 {
-  "fecha_utc": "2026-12-15T14:25:10+00:00",
+  "fecha_utc": "2026-12-15T15:31:27+00:00",
   "tamanos": [
     100,
     1000,
@@ -21,23 +21,23 @@
       "filas": [
         {
           "n": 100,
-          "estructura": 0.0217,
-          "ingenua": 0.3865
+          "estructura": 0.0239,
+          "ingenua": 0.3935
         },
         {
           "n": 1000,
-          "estructura": 0.0285,
-          "ingenua": 3.5546
+          "estructura": 0.0292,
+          "ingenua": 3.6837
         },
         {
           "n": 10000,
-          "estructura": 0.0305,
-          "ingenua": 35.6755
+          "estructura": 0.033,
+          "ingenua": 36.1395
         },
         {
           "n": 100000,
           "estructura": 0.0333,
-          "ingenua": 418.0167
+          "ingenua": 423.7567
         }
       ]
     },
@@ -56,23 +56,23 @@
       "filas": [
         {
           "n": 100,
-          "estructura": 1098.751,
-          "ingenua": 5903.017,
-          "comparaciones_estructura": 19.8,
+          "estructura": 1485.261,
+          "ingenua": 5593.113,
+          "comparaciones_estructura": 30.0,
           "comparaciones_ingenua": 100
         },
         {
           "n": 1000,
-          "estructura": 5932.465,
-          "ingenua": 67364.313,
-          "comparaciones_estructura": 97.7,
+          "estructura": 9648.08,
+          "ingenua": 261601.026,
+          "comparaciones_estructura": 106.4,
           "comparaciones_ingenua": 1000
         },
         {
           "n": 10000,
-          "estructura": 36813.8067,
-          "ingenua": 768951.6733,
-          "comparaciones_estructura": 592.8,
+          "estructura": 64416.7133,
+          "ingenua": 1748102.36,
+          "comparaciones_estructura": 617.7,
           "comparaciones_ingenua": 10000
         }
       ]
@@ -91,30 +91,30 @@
       "filas": [
         {
           "n": 100,
-          "estructura": 2.294,
+          "estructura": 2.2647,
           "plan_estructura": "SEARCH odds_history USING INDEX ix (market_id=? AND observada_utc>?)",
-          "ingenua": 7.3773,
+          "ingenua": 7.6397,
           "plan_ingenua": "SCAN odds_history | USE TEMP B-TREE FOR ORDER BY"
         },
         {
           "n": 1000,
-          "estructura": 7.772,
+          "estructura": 7.8,
           "plan_estructura": "SEARCH odds_history USING INDEX ix (market_id=? AND observada_utc>?)",
-          "ingenua": 40.818,
+          "ingenua": 41.575,
           "plan_ingenua": "SCAN odds_history | USE TEMP B-TREE FOR ORDER BY"
         },
         {
           "n": 10000,
-          "estructura": 22.815,
+          "estructura": 22.526,
           "plan_estructura": "SEARCH odds_history USING INDEX ix (market_id=? AND observada_utc>?)",
-          "ingenua": 349.78,
+          "ingenua": 347.7917,
           "plan_ingenua": "SCAN odds_history | USE TEMP B-TREE FOR ORDER BY"
         },
         {
           "n": 100000,
-          "estructura": 26.456,
+          "estructura": 26.046,
           "plan_estructura": "SEARCH odds_history USING INDEX ix (market_id=? AND observada_utc>?)",
-          "ingenua": 3165.162,
+          "ingenua": 3175.03,
           "plan_ingenua": "SCAN odds_history | USE TEMP B-TREE FOR ORDER BY"
         }
       ]
@@ -133,26 +133,26 @@
       "filas": [
         {
           "n": 100,
-          "estructura": 0.2805,
-          "ingenua": 20.7231,
-          "recalculos_pct": 1.23
+          "estructura": 0.2775,
+          "ingenua": 20.755,
+          "recalculos_pct": 1.17
         },
         {
           "n": 1000,
-          "estructura": 0.305,
-          "ingenua": 192.7428,
-          "recalculos_pct": 0.17
+          "estructura": 0.3501,
+          "ingenua": 191.7358,
+          "recalculos_pct": 0.23
         },
         {
           "n": 10000,
-          "estructura": 0.2313,
-          "ingenua": 1907.2,
+          "estructura": 0.2357,
+          "ingenua": 1903.0743,
           "recalculos_pct": 0.0
         },
         {
           "n": 100000,
-          "estructura": 0.6033,
-          "ingenua": 19015.7,
+          "estructura": 0.5767,
+          "ingenua": 19108.2333,
           "recalculos_pct": 0.0
         }
       ]
@@ -171,23 +171,23 @@
       "filas": [
         {
           "n": 100,
-          "estructura": 1.7963,
-          "ingenua": 138.9766
+          "estructura": 1.8102,
+          "ingenua": 140.5936
         },
         {
           "n": 1000,
-          "estructura": 1.8482,
-          "ingenua": 1391.3939
+          "estructura": 2.4171,
+          "ingenua": 1407.2429
         },
         {
           "n": 10000,
-          "estructura": 1.856,
-          "ingenua": 15110.502
+          "estructura": 1.847,
+          "ingenua": 15350.234
         },
         {
           "n": 100000,
-          "estructura": 1.8367,
-          "ingenua": 153131.17
+          "estructura": 1.84,
+          "ingenua": 156399.9333
         }
       ]
     },
@@ -205,23 +205,23 @@
       "filas": [
         {
           "n": 100,
-          "estructura": 1.2339,
-          "ingenua": 8.9351
+          "estructura": 1.2138,
+          "ingenua": 9.1691
         },
         {
           "n": 1000,
-          "estructura": 1.2089,
-          "ingenua": 76.3518
+          "estructura": 1.1525,
+          "ingenua": 75.6309
         },
         {
           "n": 10000,
-          "estructura": 1.159,
-          "ingenua": 749.5793
+          "estructura": 0.727,
+          "ingenua": 564.9883
         },
         {
           "n": 100000,
-          "estructura": 1.2467,
-          "ingenua": 7601.31
+          "estructura": 0.8433,
+          "ingenua": 5380.47
         }
       ]
     },
@@ -239,23 +239,91 @@
       "filas": [
         {
           "n": 100,
-          "estructura": 0.7977,
-          "ingenua": 3.1616
+          "estructura": 0.5784,
+          "ingenua": 2.3453
         },
         {
           "n": 1000,
-          "estructura": 1.4712,
-          "ingenua": 29.3597
+          "estructura": 1.0929,
+          "ingenua": 19.3583
         },
         {
           "n": 10000,
-          "estructura": 2.8225,
-          "ingenua": 362.1065
+          "estructura": 1.812,
+          "ingenua": 248.345
         },
         {
           "n": 100000,
-          "estructura": 5.62,
-          "ingenua": 3991.9933
+          "estructura": 4.7533,
+          "ingenua": 4096.3767
+        }
+      ]
+    },
+    {
+      "id": "ciclo_de_vida",
+      "titulo": "Validar una transición de estado",
+      "modulo": "Procesamiento",
+      "n": "transiciones permitidas",
+      "estructura": "Tabla de transiciones (hash), O(1)",
+      "ingenua": "Cadena de condicionales, O(n)",
+      "teoria": [
+        "1",
+        "n"
+      ],
+      "filas": [
+        {
+          "n": 100,
+          "estructura": 0.0529,
+          "ingenua": 1.2265
+        },
+        {
+          "n": 1000,
+          "estructura": 0.0543,
+          "ingenua": 12.6853
+        },
+        {
+          "n": 10000,
+          "estructura": 0.058,
+          "ingenua": 111.3725
+        },
+        {
+          "n": 100000,
+          "estructura": 0.06,
+          "ingenua": 1448.0367
+        }
+      ]
+    },
+    {
+      "id": "reconexion",
+      "titulo": "Reconexión: mandar lo que le falta al cliente",
+      "modulo": "Tiempo real",
+      "n": "eventos en el flujo",
+      "estructura": "Leer desde el último id (como XRANGE), O(k) con k = 20",
+      "ingenua": "Reenviar todo el historial, O(n)",
+      "teoria": [
+        "1",
+        "n"
+      ],
+      "filas": [
+        {
+          "n": 100,
+          "estructura": 1.8768,
+          "ingenua": 0.5715
+        },
+        {
+          "n": 1000,
+          "estructura": 1.9182,
+          "ingenua": 3.7105
+        },
+        {
+          "n": 10000,
+          "estructura": 1.969,
+          "ingenua": 37.335
+        },
+        {
+          "n": 100000,
+          "estructura": 1.9367,
+          "ingenua": 670.18
         }
       ]
     },
@@ -273,23 +341,23 @@
       "filas": [
         {
           "n": 100,
-          "estructura": 0.8978,
-          "ingenua": 5.2044
+          "estructura": 0.9107,
+          "ingenua": 5.3144
         },
         {
           "n": 1000,
-          "estructura": 0.9022,
-          "ingenua": 46.9522
+          "estructura": 0.8993,
+          "ingenua": 47.3211
         },
         {
           "n": 10000,
-          "estructura": 0.872,
-          "ingenua": 441.0085
+          "estructura": 0.889,
+          "ingenua": 436.5845
         },
         {
           "n": 100000,
-          "estructura": 0.9167,
-          "ingenua": 5514.5767
+          "estructura": 0.9233,
+          "ingenua": 4039.21
         }
       ]
     }

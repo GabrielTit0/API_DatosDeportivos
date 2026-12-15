@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liga 1 en vivo · Plataforma simulada</title>
+<style>
+:root { color-scheme: light; --bg:#f4f4f1; --panel:#ffffff; --panel-2:#f8f8f6; --line:#e3e3de; --text:#1b1b1a;
+  --muted:#66665f; --accent:#1f6feb; --accent-soft:#e7f0fe; --up:#13795b; --up-soft:#e3f4ec; --down:#c2410c;
+  --down-soft:#fdece3; --warn:#9a6700; --warn-soft:#fff4d6; --bad:#b42318; --bad-soft:#fde8e7; --radius:12px; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --bg:#141413; --panel:#1d1d1b; --panel-2:#242422;
+  --line:#33332f; --text:#ededea; --muted:#a3a39b; --accent:#5b9bff; --accent-soft:#1c2a40; --up:#4cc38a;
+  --up-soft:#173126; --down:#f0834f; --down-soft:#3a2216; --warn:#e2b440; --warn-soft:#3a3016; --bad:#f2766b; --bad-soft:#3d1d1b; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+button, input, select { font: inherit; color: inherit; }
+header { display: flex; align-items: center; gap: 16px; padding: 12px 24px; background: var(--panel); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+header h1 { font-size: 16px; margin: 0; letter-spacing: .2px; }
+.aviso { font-size: 12px; color: var(--warn); background: var(--warn-soft); padding: 4px 10px; border-radius: 999px; }
+header .cuenta { margin-left: auto; display: flex; gap: 14px; align-items: center; color: var(--muted); }
+header .saldo { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+main { display: grid; grid-template-columns: 320px minmax(420px, 1fr) 320px; gap: 16px; padding: 16px 24px 40px; max-width: 1480px; margin: 0 auto; }
+@media (max-width: 1180px) { main { grid-template-columns: 1fr; } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+.panel + .panel { margin-top: 16px; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); margin: 0 0 12px; font-weight: 600; }
+.fila { display: flex; align-items: center; gap: 8px; }
+.lista { display: flex; flex-direction: column; gap: 6px; max-height: 420px; overflow: auto; }
+.item { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); }
+.item small { color: var(--muted); }
+.item.activo { border-color: var(--accent); background: var(--accent-soft); }
+.btn { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+.btn.primario { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.chip { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.chip.vivo { color: var(--bad); border-color: var(--bad); }
+.chip.ok { color: var(--up); background: var(--up-soft); border-color: transparent; }
+.chip.mal { color: var(--bad); background: var(--bad-soft); border-color: transparent; }
+.chip.espera { color: var(--warn); background: var(--warn-soft); border-color: transparent; }
+.chip.info { color: var(--accent); background: var(--accent-soft); border-color: transparent; }
+label.campo { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+input[type=email], input[type=password], input[type=number], select { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.marcador { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; text-align: center; padding: 8px 0 14px; }
+.marcador .equipo { font-size: 18px; font-weight: 600; }
+.marcador .goles { font-size: 40px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 2px; }
+.estado { display: flex; justify-content: center; gap: 8px; align-items: center; margin-bottom: 6px; }
+.reloj { font-variant-numeric: tabular-nums; font-weight: 600; }
+.vacio { color: var(--muted); text-align: center; padding: 40px 10px; }
+.mercado { margin-top: 14px; }
+.mercado .titulo { display: flex; justify-content: space-between; margin-bottom: 6px; font-weight: 600; }
+.cuotas { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+.cuota { border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); padding: 8px 10px; text-align: left; cursor: pointer; transition: background .6s, border-color .2s; }
+.cuota .nombre { font-size: 12px; color: var(--muted); display: block; }
+.cuota .valor { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cuota .casa { font-size: 11px; color: var(--muted); display: block; }
+.cuota.sube { background: var(--up-soft); } .cuota.baja { background: var(--down-soft); }
+.cuota.elegida { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.cuota:disabled { cursor: not-allowed; opacity: .55; }
+.boleto { margin-top: 16px; border-top: 1px dashed var(--line); padding-top: 14px; }
+.mensaje { margin-top: 8px; font-size: 13px; }
+.mensaje.error { color: var(--bad); } .mensaje.ok { color: var(--up); }
+.feed { display: flex; flex-direction: column; gap: 6px; max-height: 300px; overflow: auto; font-size: 13px; }
+.feed div { display: grid; grid-template-columns: 42px 1fr; gap: 8px; }
+.feed .min { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+.nota { font-size: 12px; color: var(--muted); margin-top: 8px; }
+.latencia { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cifra { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.barra { height: 6px; background: var(--panel-2); border-radius: 999px; overflow: hidden; margin: 6px 0 2px; border: 1px solid var(--line); }
+.barra span { display: block; height: 100%; background: var(--accent); }
+.acceso { max-width: 420px; margin: 48px auto; }
+.pestanas { display: flex; gap: 6px; margin-bottom: 14px; }
+.pestanas button { flex: 1; }
+.pestanas button.activa { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.oculto { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Liga 1 en vivo</h1>
+  <span class="aviso">Simulación académica · créditos ficticios, sin dinero real · solo +18</span>
+  <div class="cuenta oculto" id="cuenta">
+    <span id="correo"></span>
+    <span>Saldo <span class="saldo" id="saldo">—</span></span>
+    <button class="btn" id="salir">Salir</button>
+  </div>
+</header>
+
+<section class="panel acceso" id="acceso">
+  <div class="pestanas"><button class="btn activa" data-modo="ingresar">Ingresar</button><button class="btn" data-modo="registrar">Registrarse</button></div>
+  <form id="formAcceso">
+    <label class="campo">Correo<input type="email" id="email" required autocomplete="email"></label>
+    <label class="campo">Contraseña (mínimo 8 caracteres)<input type="password" id="password" required minlength="8" autocomplete="current-password"></label>
+    <label class="fila oculto" id="filaEdad" style="margin-bottom:12px"><input type="checkbox" id="adulto"> Declaro ser mayor de 18 años</label>
+    <button class="btn primario" type="submit" id="botonAcceso">Ingresar</button>
+    <p class="nota">Al registrarte recibes 1000 créditos ficticios. No se deposita ni se retira dinero: es una simulación del curso de Algoritmos y Estructuras de Datos.</p>
+    <div class="mensaje" id="msgAcceso"></div>
+  </form>
+</section>
+
+<main id="app" class="oculto">
+  <div>
+    <section class="panel">
+      <h2>Reproducir un partido</h2>
+      <div class="opciones">
+        <label class="campo">Velocidad<select id="velocidad"><option value="30">30× (3 min)</option><option value="60" selected>60× (1,5 min)</option><option value="120">120×</option></select></label>
+        <label class="campo">Previa de cuotas<select id="previa"><option value="60">60 s</option><option value="120" selected>120 s</option><option value="240">240 s</option></select></label>
+      </div>
+      <label class="fila" style="margin-bottom:12px;font-size:13px"><input type="checkbox" id="var" checked> Agregar un gol anulado por VAR (simulado)</label>
+      <div class="lista" id="jugados"><div class="vacio">Cargando…</div></div>
+    </section>
+    <section class="panel">
+      <h2>Reproducciones</h2>
+      <div class="lista" id="reproducciones"></div>
+    </section>
+  </div>
+
+  <section class="panel" id="vivo">
+    <div class="vacio" id="sinPartido">Elige un partido y pulsa «Reproducir». Sus cuotas reales se vuelven a emitir por WebSocket como si fuera en vivo.</div>
+    <div id="partido" class="oculto">
+      <div class="estado"><span class="chip info oculto" id="chipReplay">Reproducción</span><span class="chip" id="chipEstado">—</span><span class="reloj" id="reloj"></span></div>
+      <div class="marcador"><div class="equipo" id="local"></div><div class="goles" id="goles">0 - 0</div><div class="equipo" id="visita"></div></div>
+      <div id="mercados"></div>
+      <div class="boleto">
+        <h2>Boleto</h2>
+        <div id="boletoVacio" class="nota">Toca una cuota para apostar. Se fija la cuota del momento en que se acepta.</div>
+        <div id="boletoForm" class="oculto">
+          <div class="fila" style="justify-content:space-between"><strong id="boletoSel"></strong><span>Cuota <strong id="boletoCuota"></strong></span></div>
+          <div class="fila" style="margin-top:10px">
+            <input type="number" id="monto" min="1" max="200" step="1" value="20" style="width:110px">
+            <span class="nota" style="margin:0">Ganancia posible <strong id="posible">—</strong></span>
+            <button class="btn primario" id="apostar" style="margin-left:auto">Apostar</button>
+          </div>
+          <div class="mensaje" id="msgApuesta"></div>
+        </div>
+      </div>
+      <h2 style="margin-top:18px">Lo que pasa</h2>
+      <div class="feed" id="feed"></div>
+      <p class="nota" id="notaReplay"></p>
+      <p class="latencia" id="latencia"></p>
+    </div>
+  </section>
+
+  <div>
+    <section class="panel">
+      <h2>Mi cuenta</h2>
+      <div class="cifra" id="saldoGrande">—</div>
+      <div class="nota" style="margin-top:2px">créditos ficticios</div>
+      <div class="barra"><span id="barraHoy" style="width:0"></span></div>
+      <div class="nota" id="textoHoy"></div>
+    </section>
+    <section class="panel">
+      <h2>Mis apuestas</h2>
+      <div class="lista" id="apuestas"><div class="nota">Todavía no apostaste.</div></div>
+    </section>
+  </div>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const ETIQUETAS = { "1x2": "Resultado (1X2)", "over_under_2_5": "Goles: más/menos de 2.5", "btts": "Ambos marcan" };
+const RES = { "1": "1 · Local", "X": "X · Empate", "2": "2 · Visita", "odds_over": "Más de 2.5", "odds_under": "Menos de 2.5", "btts_yes": "Sí", "btts_no": "No" };
+const ORDEN = ["1", "X", "2", "odds_over", "odds_under", "btts_yes", "btts_no"];
+const ESTADO_APUESTA = { pendiente: ["espera", "Pendiente"], ganada: ["ok", "Ganada"], perdida: ["mal", "Perdida"], anulada: ["", "Anulada"] };
+const lima = new Intl.DateTimeFormat("es-PE", { timeZone: "America/Lima", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+let token = localStorage.getItem("token");
+let modo = "ingresar", actual = null, foto = null, ws = null, ultimoId = {}, seleccion = null, latencias = [], intentos = 0;
+
+async function api(ruta, opciones = {}) {
+  const r = await fetch(ruta, { ...opciones, headers: { "Content-Type": "application/json", ...(token ? { Authorization: "Bearer " + token } : {}), ...(opciones.headers || {}) } });
+  if (r.status === 204) return null;
+  const cuerpo = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(cuerpo.mensaje || ("Error " + r.status)); e.cuerpo = cuerpo; e.estado = r.status; throw e; }
+  return cuerpo;
+}
+const nombreRes = (r, local, visita) => r === "1" ? local : r === "2" ? visita : (RES[r] || r);
+const creditos = (x) => Number(x).toLocaleString("es-PE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+// ------------------------------------------------------------ acceso
+document.querySelectorAll(".pestanas button").forEach((b) => b.onclick = () => {
+  modo = b.dataset.modo;
+  document.querySelectorAll(".pestanas button").forEach((x) => x.classList.toggle("activa", x === b));
+  $("filaEdad").classList.toggle("oculto", modo !== "registrar");
+  $("botonAcceso").textContent = modo === "registrar" ? "Crear cuenta" : "Ingresar";
+});
+$("formAcceso").onsubmit = async (ev) => {
+  ev.preventDefault();
+  const email = $("email").value, password = $("password").value;
+  $("msgAcceso").className = "mensaje"; $("msgAcceso").textContent = "";
+  try {
+    if (modo === "registrar") await api("/v1/auth/register", { method: "POST", body: JSON.stringify({ email, password, adult: $("adulto").checked }) });
+    const r = await api("/v1/auth/login", { method: "POST", body: JSON.stringify({ email, password }) });
+    token = r.token; localStorage.setItem("token", token); iniciar();
+  } catch (e) { $("msgAcceso").className = "mensaje error"; $("msgAcceso").textContent = e.message; }
+};
+$("salir").onclick = async () => { try { await api("/v1/auth/logout", { method: "POST" }); } catch {} localStorage.removeItem("token"); location.reload(); };
+
+async function iniciar() {
+  try { await cuenta(); } catch { localStorage.removeItem("token"); token = null; return; }
+  $("acceso").classList.add("oculto"); $("app").classList.remove("oculto"); $("cuenta").classList.remove("oculto");
+  cargarJugados(); cargarReproducciones(); conectar();
+  setInterval(cargarReproducciones, 8000);
+  setInterval(pintarReloj, 500);
+}
+
+// ------------------------------------------------------------ cuenta y apuestas
+async function cuenta() {
+  const w = await api("/v1/wallet");
+  $("correo").textContent = w.user.email;
+  $("saldo").textContent = creditos(w.balance); $("saldoGrande").textContent = creditos(w.balance);
+  $("barraHoy").style.width = Math.min(100, 100 * w.limits.staked_today / w.limits.daily) + "%";
+  $("textoHoy").textContent = `Apostado hoy ${creditos(w.limits.staked_today)} de ${creditos(w.limits.daily)} · por apuesta entre ${w.limits.min_stake} y ${w.limits.max_stake}`;
+  const bets = await api("/v1/bets");
+  $("apuestas").innerHTML = bets.length ? "" : '<div class="nota">Todavía no apostaste.</div>';
+  for (const b of bets) {
+    const [clase, texto] = ESTADO_APUESTA[b.status];
+    const d = document.createElement("div"); d.className = "item";
+    const [loc, vis] = b.match.split(" vs ");
+    d.innerHTML = `<span>${nombreRes(b.outcome, loc, vis)} @ ${b.odds.toFixed(2)}</span><span class="chip ${clase}">${texto}</span>
+      <small>${b.match} · ${ETIQUETAS[b.market]}</small><small>${creditos(b.stake)} → ${b.status === "pendiente" ? creditos(b.potential_payout) : creditos(b.payout ?? 0)}</small>`;
+    $("apuestas").appendChild(d);
+  }
+}
+
+// ------------------------------------------------------------ partidos
+async function cargarJugados() {
+  const r = await api("/v1/leagues/peru-liga-1/matches?with_odds=true&limit=30");
+  $("jugados").innerHTML = r.items.length ? "" : '<div class="nota">No hay partidos con cuotas. Corre el recolector.</div>';
+  for (const p of r.items) {
+    const d = document.createElement("div"); d.className = "item";
+    const marcador = p.score ? `${p.score.home}-${p.score.away}` : "";
+    d.innerHTML = `<span>${p.home.name} – ${p.away.name}</span><button class="btn">Reproducir</button><small>${lima.format(new Date(p.kickoff_utc))} · ${marcador}</small>`;
+    d.querySelector("button").onclick = async (ev) => {
+      ev.target.disabled = true;
+      try {
+        const rep = await api("/v1/replays", { method: "POST", body: JSON.stringify({ match_id: p.id, speed: +$("velocidad").value, prematch_seconds: +$("previa").value, var: $("var").checked }) });
+        await cargarReproducciones(); ver(rep.match_id);
+      } catch (e) { alert(e.message); } finally { ev.target.disabled = false; }
+    };
+    $("jugados").appendChild(d);
+  }
+}
+async function cargarReproducciones() {
+  const r = await api("/v1/replays");
+  $("reproducciones").innerHTML = r.length ? "" : '<div class="nota">Ninguna todavía.</div>';
+  for (const x of r) {
+    const d = document.createElement("div"); d.className = "item" + (x.match_id === actual ? " activo" : "");
+    const vivo = x.running ? '<span class="chip vivo">● en curso</span>' : `<span class="chip">${x.status}</span>`;
+    d.innerHTML = `<span>${x.home} – ${x.away}</span>${vivo}<small>#${x.match_id}</small><button class="btn">Ver</button>`;
+    d.querySelector("button").onclick = () => ver(x.match_id);
+    $("reproducciones").appendChild(d);
+  }
+}
+
+// ------------------------------------------------------------ WebSocket
+function conectar() {
+  const proto = location.protocol === "https:" ? "wss" : "ws";
+  ws = new WebSocket(`${proto}://${location.host}/v1/ws?token=${encodeURIComponent(token)}`);
+  ws.onopen = () => { intentos = 0; if (actual) suscribir(actual, ultimoId[actual]); };
+  ws.onmessage = (m) => recibir(JSON.parse(m.data));
+  ws.onclose = () => { const espera = Math.min(10000, 500 * 2 ** intentos++); setTimeout(conectar, espera); };
+}
+function suscribir(id, desde) {
+  if (ws && ws.readyState === 1) ws.send(JSON.stringify(desde ? { subscribe: [id], last_id: desde } : { subscribe: [id] }));
+}
+function ver(id) {
+  if (actual && actual !== id && ws && ws.readyState === 1) ws.send(JSON.stringify({ unsubscribe: [actual] }));
+  actual = id; seleccion = null; foto = null; $("feed").innerHTML = ""; latencias = [];
+  pintarBoleto(); suscribir(id, null); cargarReproducciones();
+}
+function recibir(m) {
+  if (m.received_at && m.type !== "snapshot") medir(m);
+  if (m.type === "bet") { cuenta(); const b = m.data; if (b.event === "liquidada") linea(null, `Tu apuesta a ${nombreRes(b.outcome, ...b.match.split(" vs "))} quedó <strong>${b.status}</strong>`); return; }
+  if (m.match_id !== actual) return;
+  if (m.id) ultimoId[actual] = m.id;
+  if (m.type === "snapshot") { foto = m.data; pintarTodo(); for (const e of foto.events) evento(e, false); return; }
+  if (!foto) return;
+  if (m.type === "odds") {
+    const mk = foto.markets[m.data.market]; if (!mk) return;
+    const antes = mk.best[m.data.outcome]?.odds; mk.best = m.data.best;
+    pintarMercados(m.data.market, m.data.outcome, antes);
+  } else if (m.type === "status") {
+    Object.assign(foto, { status: m.data.status, description: m.data.description, score: m.data.score, minute: m.data.minute, clock: m.data.clock || foto.clock });
+    for (const k in foto.markets) foto.markets[k].status = m.data.markets;
+    foto.clock_at = performance.now(); pintarTodo();
+    linea(m.data.minute, `${m.data.description}`);
+  } else if (m.type === "event") { foto.score = m.data.score || foto.score; pintarMarcador(); evento(m.data, true); }
+  else if (m.type === "market") { for (const k of m.data.markets) if (foto.markets[k]) foto.markets[k].status = m.data.status; pintarMercados(); }
+  else if (m.type === "signal") senal(m.data);
+}
+function medir(m) {
+  const ms = Date.now() - Date.parse(m.received_at);
+  latencias.push(ms); if (latencias.length > 500) latencias.shift();
+  const orden = [...latencias].sort((a, b) => a - b), p95 = orden[Math.floor(orden.length * 0.95)];
+  $("latencia").textContent = `Latencia (recepción → pantalla): última ${ms} ms · p95 ${p95} ms en ${latencias.length} mensajes`;
+}
+
+// ------------------------------------------------------------ pintar
+function pintarTodo() {
+  $("sinPartido").classList.add("oculto"); $("partido").classList.remove("oculto");
+  $("local").textContent = foto.match.home; $("visita").textContent = foto.match.away;
+  $("chipReplay").classList.toggle("oculto", !foto.replay);
+  $("notaReplay").textContent = foto.replay ? `Reproducción del partido #${foto.replay.source_match_id} a ${foto.replay.speed}×. ${foto.replay.note}` : "";
+  const vivo = ["LIVE_1H", "LIVE_2H", "ET", "PEN"].includes(foto.status);
+  $("chipEstado").textContent = foto.description; $("chipEstado").className = "chip" + (vivo ? " vivo" : foto.status === "VAR" ? " espera" : "");
+  if (!foto.clock_at) foto.clock_at = performance.now();
+  pintarMarcador(); pintarMercados(); pintarReloj();
+}
+function pintarMarcador() { $("goles").textContent = `${foto.score.home} - ${foto.score.away}`; }
+function pintarReloj() {
+  if (!foto) return;
+  const c = foto.clock;
+  if (!c) { $("reloj").textContent = foto.status === "NS" && foto.match.kickoff_utc ? "Empieza " + lima.format(new Date(foto.match.kickoff_utc)) : ""; return; }
+  let min = c.minute + (c.running ? (performance.now() - foto.clock_at) / 1000 * c.minutes_per_second : 0);
+  const tope = foto.status === "LIVE_1H" ? 45 : 90;
+  min = Math.min(Math.floor(min) + (c.running ? 1 : 0), c.running ? tope : 999);
+  $("reloj").textContent = c.running ? `${min}'` : (foto.status === "HT" ? "45'" : foto.status === "FT" || foto.status === "SETTLED" ? "90'" : `${Math.floor(c.minute)}'`);
+}
+function pintarMercados(cambio, resultado, antes) {
+  const cont = $("mercados");
+  if (!cambio) cont.innerHTML = "";
+  for (const [clave, mk] of Object.entries(foto.markets)) {
+    let caja = cont.querySelector(`[data-m="${clave}"]`);
+    if (!caja) { caja = document.createElement("div"); caja.className = "mercado"; caja.dataset.m = clave; cont.appendChild(caja); }
+    const abierto = mk.status === "abierto";
+    const etiqueta = abierto ? "" : `<span class="chip ${mk.status === "cerrado" ? "" : "espera"}">${mk.status === "suspendido" ? "Suspendido: sin cuotas en vivo" : "Cerrado"}</span>`;
+    const res = Object.keys(mk.best).sort((a, b) => ORDEN.indexOf(a) - ORDEN.indexOf(b));
+    caja.innerHTML = `<div class="titulo"><span>${ETIQUETAS[clave] || clave}</span>${etiqueta}</div><div class="cuotas">` +
+      res.map((r) => { const b = mk.best[r], sel = seleccion && seleccion.market === clave && seleccion.outcome === r;
+        const nombre = r === "1" ? foto.match.home : r === "2" ? foto.match.away : RES[r];
+        return `<button class="cuota${sel ? " elegida" : ""}" data-r="${r}" ${abierto ? "" : "disabled"}><span class="nombre">${nombre}</span><span class="valor">${b.odds.toFixed(2)}</span><span class="casa">${b.bookmaker}</span></button>`; }).join("") + "</div>";
+    caja.querySelectorAll(".cuota").forEach((btn) => btn.onclick = () => elegir(clave, btn.dataset.r));
+    if (cambio === clave && antes) {
+      const btn = caja.querySelector(`[data-r="${resultado}"]`), ahora = mk.best[resultado]?.odds;
+      if (btn && ahora !== antes) { btn.classList.add(ahora > antes ? "sube" : "baja"); setTimeout(() => btn.classList.remove("sube", "baja"), 700); }
+    }
+    if (seleccion && seleccion.market === clave) { seleccion.odds = mk.best[seleccion.outcome]?.odds; pintarBoleto(); }
+  }
+}
+function elegir(market, outcome) {
+  seleccion = { market, outcome, odds: foto.markets[market].best[outcome].odds };
+  $("msgApuesta").textContent = ""; pintarMercados(); pintarBoleto();
+}
+function pintarBoleto() {
+  $("boletoVacio").classList.toggle("oculto", !!seleccion); $("boletoForm").classList.toggle("oculto", !seleccion);
+  if (!seleccion) return;
+  const nombre = seleccion.outcome === "1" ? foto.match.home : seleccion.outcome === "2" ? foto.match.away : RES[seleccion.outcome];
+  $("boletoSel").textContent = `${ETIQUETAS[seleccion.market]}: ${nombre}`;
+  $("boletoCuota").textContent = seleccion.odds?.toFixed(2) ?? "—";
+  $("posible").textContent = creditos((+$("monto").value || 0) * (seleccion.odds || 0));
+  $("apostar").disabled = foto.markets[seleccion.market].status !== "abierto";
+}
+$("monto").oninput = pintarBoleto;
+$("apostar").onclick = async () => {
+  const cuerpo = { match_id: actual, market: seleccion.market, outcome: seleccion.outcome, stake: +$("monto").value, odds: seleccion.odds };
+  $("msgApuesta").className = "mensaje"; $("msgApuesta").textContent = "Enviando…";
+  try {
+    const b = await api("/v1/bets", { method: "POST", body: JSON.stringify(cuerpo) });
+    $("msgApuesta").className = "mensaje ok"; $("msgApuesta").textContent = `Aceptada a ${b.odds.toFixed(2)}. Saldo ${creditos(b.balance)}.`;
+    cuenta();
+  } catch (e) {
+    $("msgApuesta").className = "mensaje error";
+    if (e.cuerpo?.codigo === "cuota_cambio") { seleccion.odds = e.cuerpo.detalle.cuota_nueva; pintarBoleto(); $("msgApuesta").textContent = `La cuota bajó a ${seleccion.odds.toFixed(2)}. Pulsa «Apostar» otra vez para aceptarla.`; }
+    else $("msgApuesta").textContent = e.message;
+  }
+};
+function linea(minuto, html) {
+  const d = document.createElement("div");
+  d.innerHTML = `<span class="min">${minuto ?? ""}${minuto != null ? "'" : ""}</span><span>${html}</span>`;
+  $("feed").prepend(d);
+}
+function evento(e, vivo) {
+  const equipo = e.team === "local" ? foto.match.home : e.team === "visita" ? foto.match.away : "";
+  const sim = e.simulated_minute ? ' <span class="chip">minuto simulado</span>' : "";
+  if (e.kind === "goal" || e.kind === "gol") linea(e.minute, `⚽ Gol de <strong>${equipo}</strong>${e.score ? ` (${e.score.home}-${e.score.away})` : ""}${sim}`);
+  else if (e.kind === "goal_cancelled" || e.kind === "gol_anulado") linea(e.minute, `VAR: gol de ${equipo} anulado${e.reason || e.motivo ? " por " + (e.reason || e.motivo) : ""}${sim}`);
+  else if (e.kind === "correction" || e.kind === "correccion") linea(null, "Resultado corregido por el administrador");
+}
+function senal(s) {
+  if (s.event !== "start") { if (s.type === "arbitrage") linea(null, `Terminó el arbitraje en ${ETIQUETAS[s.market]}`); return; }
+  const pct = (100 * s.value).toFixed(1) + " %";
+  if (s.type === "arbitrage") linea(null, `<span class="chip ok">Arbitraje</span> ${ETIQUETAS[s.market]}: ganancia segura de ${pct}`);
+  else if (s.type === "alert") linea(null, `<span class="chip espera">Alerta</span> ${s.bookmaker} movió ${nombreRes(s.outcome, foto.match.home, foto.match.away)} ${s.detail.direccion === "sube" ? "hacia arriba" : "hacia abajo"} un ${pct} (${s.detail.desde} ↔ ${s.detail.hasta})`);
+  else if (s.type === "ev") linea(null, `<span class="chip info">+EV</span> ${nombreRes(s.outcome, foto.match.home, foto.match.away)} a ${s.detail.cuota} en ${s.bookmaker}: el modelo da ${(100 * s.detail.p_modelo).toFixed(0)} %, valor esperado ${pct}`);
+}
+
+if (token) iniciar();
+</script>
+</body>
+</html>

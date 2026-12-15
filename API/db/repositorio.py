@@ -190,7 +190,7 @@ class Repositorio:
     def ligas(self) -> list[sqlite3.Row]:
         return self.con.execute(
             """SELECT l.*, COUNT(m.id) AS partidos FROM leagues l LEFT JOIN matches m ON m.league_id = l.id
-               GROUP BY l.id ORDER BY l.nivel, l.id"""
+               GROUP BY l.id ORDER BY l.id = 'demo-replay', l.nivel, l.id"""  # las reproducciones al final
         ).fetchall()
 
     def liga(self, league_id: str) -> sqlite3.Row | None:
@@ -208,9 +208,12 @@ class Repositorio:
         equipo_id: int | None = None,
         limite: int = 20,
         cursor: str | None = None,
+        con_cuotas: bool = False,
     ) -> tuple[list[sqlite3.Row], str | None]:
         """Partidos del más reciente al más antiguo, con paginación por cursor (clave compuesta inicio, id)."""
         condiciones, valores = ["m.league_id = ?"], [league_id]
+        if con_cuotas:
+            condiciones.append("EXISTS (SELECT 1 FROM markets k WHERE k.match_id = m.id)")
         if desde:
             condiciones.append("m.inicio_utc >= ?")
             valores.append(desde)

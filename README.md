@@ -23,6 +23,16 @@ Version5/
 │   │   ├── alertas.py      ventana con dos colas dobles monótonas
 │   │   ├── modelo.py       modelo de goles de Poisson con corrección de Dixon y Coles
 │   │   └── procesador.py   base de datos -> value_signals y model_fits
+│   ├── tiempo_real/        tiempo real (fase 5)
+│   │   ├── estados.py      ciclo de vida del partido: tabla de transiciones
+│   │   ├── flujo.py        flujo de eventos con ids como Redis Streams (XADD / XRANGE)
+│   │   ├── centro.py       estado de cada partido, eventos y efecto en los mercados
+│   │   ├── puerta.py       WebSocket: suscripciones, foto inicial y reconexión
+│   │   ├── reproduccion.py vuelve a emitir un partido jugado como si fuera en vivo
+│   │   └── latencia.py     medición de extremo a extremo (RNF-01)
+│   ├── plataforma/cuentas.py usuarios, saldo, apuestas simuladas, liquidación y correcciones
+│   ├── web/app.html        página /app de la plataforma
+│   ├── usuarios.py         listar usuarios y nombrar administradores
 │   ├── programador.py      cola de consultas con montículo (heapq)
 │   ├── experimentos.py     informe de la secc. 10: cada estructura contra su versión ingenua
 │   ├── experimentos_html.py página del informe
@@ -33,7 +43,7 @@ Version5/
 │   ├── demo.py             demo completa (consola)
 │   ├── demo_html.py        página de la demo
 │   └── prueba_liga1.py     primera prueba con la Liga 1
-├── tests/                  pruebas sin red: test_api.py, test_servidor.py y test_valor.py
+├── tests/                  pruebas sin red: test_api.py, test_servidor.py, test_valor.py y test_tiempo_real.py
 └── datos/
     ├── crudos/             respuesta original de cada consulta (RF-04), no se sube
     ├── api.db              base SQLite de la API, no se sube
@@ -41,6 +51,7 @@ Version5/
     ├── demo.html           página para presentar
     ├── experimentos.json   medidas del informe de experimentos
     ├── experimentos.html   informe de experimentos con gráficos
+    ├── latencia.json       última medición de latencia
     └── liga1_resultados.json
 ```
 
@@ -93,8 +104,8 @@ cabeceras `RateLimit-*` (429 con `Retry-After` al pasarse); horas en UTC; cuotas
 respuesta (`provenance`); errores con `codigo`, `mensaje` y `detalle`.
 
 Base de datos: SQLite por ahora, porque esta PC no tiene Docker ni PostgreSQL. Las tablas son las del capítulo 7
-(`API/db/esquema.sql`), así que pasar a PostgreSQL solo cambia la conexión. Todavía no incluye Redis, Celery,
-WebSocket, usuarios ni apuestas (fase 5).
+(`API/db/esquema.sql`), así que pasar a PostgreSQL solo cambia la conexión. Tampoco hay Redis ni Celery:
+el flujo de eventos de la fase 5 vive en memoria e imita a Redis Streams.
 
 ## Motor de valor (fase 4)
 
@@ -138,7 +149,74 @@ HPI y xG no se incluyen porque OddsHarvester no entrega estadísticas por partid
 Mide cada estructura contra su versión ingenua con n = 10², 10³, 10⁴ y 10⁵ (unos 2 minutos; `--rapido` solo
 llega a 10³) y escribe `datos/experimentos.html`, con un gráfico log-log y una tabla por experimento: alias exacto,
 alias aproximado (árbol BK), historial con y sin índice, mejor cuota, arbitraje, ventana de alertas, montículo
-de consultas y límite de peticiones.
+de consultas, límite de peticiones, transición de estado (tabla contra condicionales) y reconexión (leer desde el
+último id contra reenviar todo).
+
+## Tiempo real y apuestas simuladas (fase 5)
+
+Con el servidor levantado (`.venv\Scripts\python -m API.servidor`), abre **http://127.0.0.1:8000/app**.
+
+1. Regístrate (hay que declarar ser mayor de 18 años). Cada cuenta empieza con 1000 créditos ficticios: no se
+   deposita ni se retira dinero.
+2. Elige un partido jugado y pulsa **Reproducir**. Sus cuotas reales se vuelven a emitir por WebSocket en
+   1 a 4 minutos de previa y luego se juega el partido a la velocidad elegida (60× = 1,5 minutos).
+3. Durante la previa puedes apostar. Al empezar el partido los mercados se suspenden, porque no hay cuotas en vivo.
+4. Al final el partido pasa a FT y luego a SETTLED, y las apuestas se liquidan solas.
+
+Las cuotas y el marcador final son reales. Los minutos de los goles y las horas de los estados son simulados, y
+la página lo dice. Con la opción del VAR se agrega un gol que después se anula, para mostrar GOAL_CANCELLED.
+Cada reproducción es una copia del partido en la liga «Reproducciones (demo)», así no se mezcla con los datos
+reales ni con el modelo.
+
+**Ciclo de vida del partido.** NS → LIVE_1H → HT → LIVE_2H → FT → SETTLED, más ET, PEN, VAR, GOAL_CANCELLED,
+SUSPENDED, POSTPONED y CANCELLED. Las transiciones permitidas están en una tabla (diccionario de conjuntos), así
+que validar una es O(1); una transición no permitida responde 409 con la lista de las que sí se pueden. Desde VAR
+y SUSPENDED se vuelve al estado de juego anterior. Cada estado decide si los mercados están abiertos, suspendidos
+o cerrados.
+
+**WebSocket** en `/v1/ws?token=...` (sesión) o `?api_key=...`:
+
+```jsonc
+{"subscribe": [312]}                      // responde una foto (snapshot) del partido
+{"subscribe": [312], "last_id": "1765..."} // reconexión: manda "resume" y solo los eventos que faltaban
+{"unsubscribe": [312]}
+{"ping": 1}
+```
+
+Los mensajes son `odds`, `status`, `event`, `market`, `signal` (arbitraje, alertas y +EV calculados en vivo) y
+`bet` (las apuestas del usuario). Cada uno trae `id`, `received_at` y `sent_at`. Un cliente puede seguir hasta
+10 partidos.
+
+| Ruta | Qué hace |
+|---|---|
+| `POST /v1/auth/register`, `/login`, `/logout` | Cuentas y sesiones (contraseña con scrypt, token guardado como hash) |
+| `GET /v1/wallet` | Saldo, movimientos y límites |
+| `POST /v1/bets`, `GET /v1/bets` | Apostar (entre 1 y 200 créditos, 500 por día) y ver mis apuestas |
+| `GET /v1/matches/{id}/events` | Goles, VAR y cambios de estado del partido |
+| `POST /v1/replays`, `GET /v1/replays` | Iniciar y listar reproducciones |
+| `POST /v1/admin/matches/{id}/status`, `/goals`, `/settle`, `/correct` | Administración (solo rol admin) |
+| `GET /v1/admin/settlements` | Registro de liquidaciones |
+
+Al apostar se envía la cuota que se vio. Si la mejor cuota actual bajó, responde 409 `cuota_cambio` con la nueva;
+si es igual o mejor, la apuesta se acepta y se fija la cuota actual. El saldo nunca se guarda: es la suma de
+`wallet_moves`. `settlement_log` solo crece: una corrección agrega filas nuevas que apuntan a las que corrigen,
+y los movimientos de saldo que la compensan.
+
+Para nombrar un administrador (puede cambiar estados, validar y corregir resultados):
+
+```powershell
+.venv\Scripts\python -m API.usuarios admin correo@ejemplo.com
+```
+
+**Latencia (RNF-01: p95 ≤ 2 s).** Con el servidor levantado:
+
+```powershell
+.venv\Scripts\python -m API.tiempo_real.latencia --partido 1
+```
+
+Reproduce un partido, lo sigue por WebSocket, corta la conexión a propósito y se reconecta con `last_id`.
+Escribe `datos/latencia.json`. En esta PC: p50 de 15 ms y p95 de 279 ms en 249 mensajes, sin mensajes
+perdidos ni repetidos al reconectar.
 
 ## Demo
 

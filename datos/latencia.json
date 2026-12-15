@@ -1,0 +1,27 @@
+{
+  "fecha_utc": "2026-12-15T15:30:40+00:00",
+  "partido_original": 1,
+  "reproduccion": 314,
+  "velocidad": 120,
+  "mensajes_en_vivo": 249,
+  "mensajes_recibidos": 267,
+  "terminado": true,
+  "latencia_ms": {
+    "p50": 14.7,
+    "p95": 279.0,
+    "max": 308.0,
+    "media": 66.7
+  },
+  "envio_servidor_ms": {
+    "p50": 11.0,
+    "p95": 264.0
+  },
+  "reconexion": {
+    "mensajes_recuperados": 18,
+    "ids_repetidos": 0,
+    "eventos_en_el_flujo": 267,
+    "perdidos": 0,
+    "ids_en_orden": true
+  },
+  "cumple_rnf_01": true
+}

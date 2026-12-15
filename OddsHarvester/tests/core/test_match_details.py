@@ -297,6 +297,12 @@ def test_parse_match_date_from_dom_uses_browser_month_aliases():
     assert _parse_match_date_from_dom(soup, "UTC", month_names, SCRAPER_LOGGER) == "2026-09-16 18:45:00 UTC"
 
 
+def test_parse_match_date_from_dom_reads_spanish_months_without_browser_aliases():
+    """Cambio del proyecto: '13 dic. 2026' se lee aunque el navegador no dé nombres en español."""
+    soup = BeautifulSoup(_make_date_html(date_str="13 dic. 2026,", time_str="15:30"), "html.parser")
+    assert _parse_match_date_from_dom(soup, "America/Lima", {"Dec": 12}, SCRAPER_LOGGER) == "2026-12-13 20:30:00 UTC"
+
+
 def test_history_reference_converts_kickoff_to_the_browser_timezone():
     assert _history_reference("2026-06-04 18:30:00 UTC", "Europe/London") == datetime(2026, 6, 4, 19, 30)
 

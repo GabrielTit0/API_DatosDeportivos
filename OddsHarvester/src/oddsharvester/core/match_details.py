@@ -105,6 +105,30 @@ def _history_reference(match_date: str | None, tz_name: str | None) -> datetime 
     return kickoff.astimezone(tz).replace(tzinfo=None)
 
 
+# Cambio del proyecto (Version5): abreviaturas y nombres de meses en español.
+_SPANISH_MONTHS: dict[str, int] = {
+    nombre: numero
+    for numero, nombres in enumerate(
+        [
+            ("ene", "enero"),
+            ("feb", "febrero"),
+            ("mar", "marzo"),
+            ("abr", "abril"),
+            ("may", "mayo"),
+            ("jun", "junio"),
+            ("jul", "julio"),
+            ("ago", "agosto"),
+            ("sep", "sept", "septiembre", "setiembre"),
+            ("oct", "octubre"),
+            ("nov", "noviembre"),
+            ("dic", "diciembre"),
+        ],
+        start=1,
+    )
+    for nombre in nombres
+}
+
+
 def _normalize_month_name(value: str) -> str:
     """Normalize a browser-rendered month label for locale-independent matching."""
     normalized = unicodedata.normalize("NFKC", value).casefold().strip()
@@ -153,6 +177,12 @@ def _parse_match_date_from_dom(
             normalized_month = _normalize_month_name(month_token)
 
             browser_aliases = month_names or {}
+
+            # Cambio del proyecto (Version5): OddsPortal puede mostrar la fecha en español
+            # ("29 dic. 2026") aunque el navegador use otro idioma; en ese caso los nombres
+            # de mes del navegador no sirven y se usa esta tabla fija.
+            if not any(_normalize_month_name(a) == normalized_month for a in browser_aliases if isinstance(a, str)):
+                browser_aliases = {**_SPANISH_MONTHS, **browser_aliases}
 
             matching_months = {
                 month_num

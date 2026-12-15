@@ -6,94 +6,209 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.ico">
 <title>Liga 1 en vivo · Plataforma simulada</title>
 <style>
-:root { color-scheme: light; --bg:#f4f4f1; --panel:#ffffff; --panel-2:#f8f8f6; --line:#e3e3de; --text:#1b1b1a;
-  --muted:#66665f; --accent:#1f6feb; --accent-soft:#e7f0fe; --up:#13795b; --up-soft:#e3f4ec; --down:#c2410c;
-  --down-soft:#fdece3; --warn:#9a6700; --warn-soft:#fff4d6; --bad:#b42318; --bad-soft:#fde8e7; --radius:12px; }
-@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --bg:#141413; --panel:#1d1d1b; --panel-2:#242422;
-  --line:#33332f; --text:#ededea; --muted:#a3a39b; --accent:#5b9bff; --accent-soft:#1c2a40; --up:#4cc38a;
-  --up-soft:#173126; --down:#f0834f; --down-soft:#3a2216; --warn:#e2b440; --warn-soft:#3a3016; --bad:#f2766b; --bad-soft:#3d1d1b; } }
+:root { color-scheme: dark;
+  --bg:#070d0b; --bg-2:#0c1512; --panel:rgba(17,27,24,.82); --panel-2:#16221e; --panel-3:#1c2a25; --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.14);
+  --text:#eef5f1; --muted:#8fa39b; --dim:#5f726a;
+  --accent:#2fe38e; --accent-2:#11b86b; --accent-soft:rgba(47,227,142,.12); --gold:#ffc94d; --gold-soft:rgba(255,201,77,.12);
+  --up:#2fe38e; --up-soft:rgba(47,227,142,.18); --down:#ff6b5b; --down-soft:rgba(255,107,91,.18);
+  --warn:#ffc94d; --warn-soft:rgba(255,201,77,.13); --bad:#ff5c6c; --bad-soft:rgba(255,92,108,.14); --info:#6cb4ff; --info-soft:rgba(108,180,255,.13);
+  --radius:18px; --sombra:0 10px 40px rgba(0,0,0,.35);
+  --num:"Bahnschrift","DIN Alternate","Barlow Condensed","Roboto Condensed",system-ui,sans-serif; }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+html { background: var(--bg); }
+body { margin: 0; color: var(--text); font: 14px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif; min-height: 100vh;
+  background:
+    radial-gradient(1200px 520px at 50% -180px, rgba(47,227,142,.16), transparent 70%),
+    radial-gradient(800px 400px at 100% 10%, rgba(108,180,255,.07), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.012) 0 80px, transparent 80px 160px), var(--bg); background-attachment: fixed; }
 button, input, select { font: inherit; color: inherit; }
-header { display: flex; align-items: center; gap: 16px; padding: 12px 24px; background: var(--panel); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
-header h1 { font-size: 16px; margin: 0; letter-spacing: .2px; }
-.aviso { font-size: 12px; color: var(--warn); background: var(--warn-soft); padding: 4px 10px; border-radius: 999px; }
+::selection { background: var(--accent); color: #04130c; }
+::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-thumb { background: var(--panel-3); border-radius: 8px; }
+
+/* ---------- cabecera */
+header { display: flex; align-items: center; gap: 18px; padding: 14px 28px; position: sticky; top: 0; z-index: 10;
+  background: rgba(7,13,11,.72); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.marca { display: flex; align-items: center; gap: 10px; }
+.logo { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 18px;
+  background: linear-gradient(135deg, var(--accent), #0f8f55); box-shadow: 0 0 24px rgba(47,227,142,.35); }
+header h1 { font: 700 19px/1 var(--num); margin: 0; letter-spacing: .5px; text-transform: uppercase; }
+header h1 span { color: var(--accent); }
+.aviso { font-size: 12px; color: var(--gold); background: var(--gold-soft); border: 1px solid rgba(255,201,77,.25); padding: 4px 12px; border-radius: 999px; }
 header .cuenta { margin-left: auto; display: flex; gap: 14px; align-items: center; color: var(--muted); }
-header .saldo { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
-main { display: grid; grid-template-columns: 320px minmax(420px, 1fr) 320px; gap: 16px; padding: 16px 24px 40px; max-width: 1480px; margin: 0 auto; }
-@media (max-width: 1180px) { main { grid-template-columns: 1fr; } }
-.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
-.panel + .panel { margin-top: 16px; }
-h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); margin: 0 0 12px; font-weight: 600; }
+.saldoBox { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 14px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line-2); }
+.saldoBox .saldo { color: var(--accent); font: 700 17px/1 var(--num); letter-spacing: .3px; }
+.saldoBox small { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .6px; }
+
+/* ---------- estructura */
+main { display: grid; grid-template-columns: 330px minmax(460px, 1fr) 330px; gap: 20px; padding: 22px 28px 48px; max-width: 1560px; margin: 0 auto; align-items: start; }
+@media (max-width: 1220px) { main { grid-template-columns: 1fr; } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--sombra); backdrop-filter: blur(6px); }
+.panel + .panel { margin-top: 20px; }
+.lateral { position: sticky; top: 84px; }
+h2 { font: 600 12px/1 var(--num); text-transform: uppercase; letter-spacing: 1.4px; color: var(--muted); margin: 0 0 14px; display: flex; align-items: center; gap: 8px; }
+h2::before { content: ""; width: 4px; height: 14px; border-radius: 4px; background: var(--accent); }
 .fila { display: flex; align-items: center; gap: 8px; }
-.lista { display: flex; flex-direction: column; gap: 6px; max-height: 420px; overflow: auto; }
-.item { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); }
-.item small { color: var(--muted); }
-.item.activo { border-color: var(--accent); background: var(--accent-soft); }
-.btn { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
-.btn:hover { border-color: var(--accent); }
-.btn.primario { background: var(--accent); border-color: var(--accent); color: #fff; }
-.btn:disabled { opacity: .5; cursor: not-allowed; }
-.chip { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
-.chip.vivo { color: var(--bad); border-color: var(--bad); }
+.lista { display: flex; flex-direction: column; gap: 8px; max-height: 440px; overflow: auto; padding-right: 2px; }
+.nota { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+.vacio { color: var(--muted); text-align: center; padding: 30px 10px; }
+.oculto { display: none !important; }
+
+/* ---------- botones y campos */
+.btn { border: 1px solid var(--line-2); background: var(--panel-3); border-radius: 10px; padding: 7px 14px; cursor: pointer; font-weight: 600; transition: .15s; }
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.primario { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border: 0; color: #03140b; box-shadow: 0 6px 20px rgba(47,227,142,.28); }
+.btn.primario:hover { color: #03140b; filter: brightness(1.08); transform: translateY(-1px); }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn.chico { padding: 5px 11px; font-size: 12.5px; }
+label.campo { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+input[type=email], input[type=password], input[type=number], select { padding: 10px 12px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--bg-2); outline: none; transition: border-color .15s; }
+input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
+.opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.check { display: flex; gap: 8px; align-items: center; font-size: 13px; margin: 2px 0 14px; color: var(--muted); }
+
+/* ---------- chips */
+.chip { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--panel-3); border: 1px solid var(--line-2); color: var(--muted); white-space: nowrap; letter-spacing: .2px; }
+.chip.vivo { color: #fff; background: var(--bad); border-color: transparent; box-shadow: 0 0 14px rgba(255,92,108,.45); }
+.chip.vivo::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: latido 1.2s infinite; }
 .chip.ok { color: var(--up); background: var(--up-soft); border-color: transparent; }
 .chip.mal { color: var(--bad); background: var(--bad-soft); border-color: transparent; }
 .chip.espera { color: var(--warn); background: var(--warn-soft); border-color: transparent; }
-.chip.info { color: var(--accent); background: var(--accent-soft); border-color: transparent; }
-label.campo { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
-input[type=email], input[type=password], input[type=number], select { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
-.opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-.marcador { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; text-align: center; padding: 8px 0 14px; }
-.marcador .equipo { font-size: 18px; font-weight: 600; }
-.marcador .goles { font-size: 40px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 2px; }
-.estado { display: flex; justify-content: center; gap: 8px; align-items: center; margin-bottom: 6px; }
-.reloj { font-variant-numeric: tabular-nums; font-weight: 600; }
-.vacio { color: var(--muted); text-align: center; padding: 40px 10px; }
-.mercado { margin-top: 14px; }
-.mercado .titulo { display: flex; justify-content: space-between; margin-bottom: 6px; font-weight: 600; }
-.cuotas { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
-.cuota { border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); padding: 8px 10px; text-align: left; cursor: pointer; transition: background .6s, border-color .2s; }
-.cuota .nombre { font-size: 12px; color: var(--muted); display: block; }
-.cuota .valor { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.cuota .casa { font-size: 11px; color: var(--muted); display: block; }
-.cuota.sube { background: var(--up-soft); } .cuota.baja { background: var(--down-soft); }
-.cuota.elegida { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
-.cuota:disabled { cursor: not-allowed; opacity: .55; }
-.boleto { margin-top: 16px; border-top: 1px dashed var(--line); padding-top: 14px; }
-.mensaje { margin-top: 8px; font-size: 13px; }
+.chip.info { color: var(--info); background: var(--info-soft); border-color: transparent; }
+@keyframes latido { 50% { opacity: .25; } }
+
+/* ---------- escudos (iniciales) */
+.escudo { --h: 150; width: 30px; height: 30px; flex: none; border-radius: 50%; display: grid; place-items: center; font: 700 11px/1 var(--num); letter-spacing: .3px; color: #fff;
+  background: linear-gradient(145deg, hsl(var(--h) 70% 48%), hsl(var(--h) 75% 26%)); box-shadow: inset 0 0 0 2px rgba(255,255,255,.18), 0 4px 12px rgba(0,0,0,.35); }
+.escudo.grande { width: 76px; height: 76px; font-size: 26px; box-shadow: inset 0 0 0 3px rgba(255,255,255,.2), 0 10px 30px hsl(var(--h) 70% 30% / .55); }
+
+/* ---------- tarjetas de partido */
+.item { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel-2); transition: .15s; }
+.item:hover { border-color: var(--line-2); background: var(--panel-3); }
+.item small { color: var(--muted); font-size: 12px; }
+.item.activo { border-color: rgba(47,227,142,.5); background: linear-gradient(135deg, rgba(47,227,142,.12), transparent); }
+.duelo { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.duelo .eq { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 13.5px; }
+.duelo .eq span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.duelo .eq b { margin-left: auto; font: 700 15px/1 var(--num); color: var(--text); }
+.duelo .eq .escudo { width: 22px; height: 22px; font-size: 9px; }
+.lado { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.apuesta .monto { font: 700 14px/1 var(--num); }
+
+/* ---------- acceso */
+.acceso { max-width: 980px; margin: 56px auto; display: grid; grid-template-columns: 1.1fr 1fr; padding: 0; overflow: hidden; }
+@media (max-width: 820px) { .acceso { grid-template-columns: 1fr; margin: 20px; } .portada { display: none; } }
+.portada { padding: 40px; position: relative; overflow: hidden;
+  background: radial-gradient(circle at 50% 120%, rgba(47,227,142,.35), transparent 60%),
+    linear-gradient(160deg, #0f3b27, #08160f 70%); border-right: 1px solid var(--line); }
+.portada::before { content: ""; position: absolute; inset: 22px; border: 2px solid rgba(255,255,255,.08); border-radius: 10px; }
+.portada::after { content: ""; position: absolute; left: 50%; top: 50%; width: 150px; height: 150px; margin: -75px; border: 2px solid rgba(255,255,255,.08); border-radius: 50%; }
+.portada h2 { font: 800 40px/1.02 var(--num); color: #fff; text-transform: uppercase; letter-spacing: .5px; margin: 40px 0 16px; display: block; position: relative; z-index: 1; }
+.portada h2::before { display: none; }
+.portada h2 em { font-style: normal; color: var(--accent); }
+.portada p { color: #b7cdc4; max-width: 330px; position: relative; z-index: 1; }
+.portada ul { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 10px; position: relative; z-index: 1; color: #d6e6df; }
+.portada li::before { content: "●"; color: var(--accent); margin-right: 10px; font-size: 10px; vertical-align: 2px; }
+.formulario { padding: 36px; }
+.pestanas { display: flex; gap: 4px; margin-bottom: 22px; background: var(--bg-2); padding: 4px; border-radius: 12px; border: 1px solid var(--line); }
+.pestanas button { flex: 1; border: 0; background: transparent; }
+.pestanas button.activa { background: var(--panel-3); color: var(--accent); box-shadow: 0 2px 10px rgba(0,0,0,.3); }
+.formulario .btn.primario { width: 100%; padding: 12px; font-size: 15px; margin-top: 4px; }
+
+/* ---------- marcador */
+#vivo { padding: 0; overflow: hidden; }
+.cuerpo { padding: 20px 22px 22px; }
+.estadio { position: relative; padding: 22px 22px 26px; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 0%, rgba(47,227,142,.28), transparent 65%),
+    linear-gradient(180deg, #0f3324 0%, #0b1f17 100%); border-bottom: 1px solid var(--line); }
+.estadio::before { content: ""; position: absolute; inset: 0; opacity: .5;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 60px, transparent 60px 120px); }
+.estadio::after { content: ""; position: absolute; left: 50%; bottom: -70px; width: 140px; height: 140px; margin-left: -70px; border: 2px solid rgba(255,255,255,.07); border-radius: 50%; }
+.estado { position: relative; display: flex; justify-content: center; gap: 8px; align-items: center; margin-bottom: 14px; z-index: 1; }
+.reloj { font: 700 18px/1 var(--num); color: var(--accent); background: rgba(0,0,0,.35); padding: 5px 12px; border-radius: 8px; min-width: 58px; text-align: center; letter-spacing: .5px; }
+.reloj:empty { display: none; }
+.marcador { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; text-align: center; }
+.marcador .equipo { display: flex; flex-direction: column; align-items: center; gap: 10px; font: 700 19px/1.15 var(--num); text-transform: uppercase; letter-spacing: .4px; }
+.marcador .goles { font: 800 64px/1 var(--num); letter-spacing: 4px; padding: 10px 22px; border-radius: 16px; background: rgba(0,0,0,.4); border: 1px solid rgba(255,255,255,.1); text-shadow: 0 0 28px rgba(47,227,142,.35); min-width: 190px; }
+.marcador .goles.gol { animation: golazo 1.6s ease-out; }
+@keyframes golazo { 0% { background: var(--accent); color: #03140b; transform: scale(1.12); } 100% { background: rgba(0,0,0,.4); transform: scale(1); } }
+.vacioVivo { padding: 70px 30px; text-align: center; color: var(--muted); }
+.vacioVivo .balon { font-size: 54px; display: block; margin-bottom: 12px; animation: bote 2s ease-in-out infinite; }
+@keyframes bote { 50% { transform: translateY(-10px); } }
+.vacioVivo strong { display: block; color: var(--text); font: 700 20px/1.2 var(--num); text-transform: uppercase; margin-bottom: 8px; letter-spacing: .4px; }
+
+/* ---------- mercados */
+.mercado { margin-top: 18px; }
+.mercado:first-child { margin-top: 0; }
+.mercado .titulo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-weight: 600; font-size: 13px; color: #cfe0d8; }
+.cuotas { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+.cuota { position: relative; border: 1px solid var(--line-2); border-radius: 12px; background: linear-gradient(180deg, var(--panel-3), var(--panel-2)); padding: 10px 12px; text-align: left; cursor: pointer; transition: background .6s, border-color .15s, transform .12s; overflow: hidden; }
+.cuota:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-2px); }
+.cuota .nombre { font-size: 12px; color: var(--muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cuota .valor { font: 700 24px/1.2 var(--num); color: var(--gold); letter-spacing: .3px; }
+.cuota .casa { font-size: 11px; color: var(--dim); display: block; }
+.cuota.sube { background: var(--up-soft); border-color: var(--up); } .cuota.sube .valor { color: var(--up); }
+.cuota.baja { background: var(--down-soft); border-color: var(--down); } .cuota.baja .valor { color: var(--down); }
+.cuota.sube::after, .cuota.baja::after { position: absolute; right: 10px; top: 8px; font-size: 12px; font-weight: 700; }
+.cuota.sube::after { content: "▲"; color: var(--up); } .cuota.baja::after { content: "▼"; color: var(--down); }
+.cuota.elegida { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset, 0 0 22px rgba(47,227,142,.25); }
+.cuota:disabled { cursor: not-allowed; filter: grayscale(.8); opacity: .5; }
+
+/* ---------- boleto */
+.boleto { margin-top: 22px; border-radius: 16px; padding: 16px; background: linear-gradient(135deg, rgba(255,201,77,.09), rgba(47,227,142,.06)); border: 1px dashed rgba(255,201,77,.35); }
+.boleto h2::before { background: var(--gold); }
+.boleto .selec { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.boleto .selec strong:last-child { font: 700 22px/1 var(--num); color: var(--gold); }
+.boleto .montoFila { display: flex; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+.boleto input[type=number] { width: 110px; font: 700 16px/1 var(--num); }
+.rapidos { display: flex; gap: 6px; }
+.rapidos button { padding: 6px 10px; font-size: 12px; }
+.posible { font-size: 12.5px; color: var(--muted); }
+.posible strong { color: var(--accent); font: 700 17px/1 var(--num); margin-left: 4px; }
+#apostar { margin-left: auto; padding: 10px 26px; font-size: 15px; }
+.mensaje { margin-top: 10px; font-size: 13px; }
 .mensaje.error { color: var(--bad); } .mensaje.ok { color: var(--up); }
-.feed { display: flex; flex-direction: column; gap: 6px; max-height: 300px; overflow: auto; font-size: 13px; }
-.feed div { display: grid; grid-template-columns: 42px 1fr; gap: 8px; }
-.feed .min { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
-.nota { font-size: 12px; color: var(--muted); margin-top: 8px; }
-.latencia { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.cifra { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.barra { height: 6px; background: var(--panel-2); border-radius: 999px; overflow: hidden; margin: 6px 0 2px; border: 1px solid var(--line); }
-.barra span { display: block; height: 100%; background: var(--accent); }
-.acceso { max-width: 420px; margin: 48px auto; }
-.pestanas { display: flex; gap: 6px; margin-bottom: 14px; }
-.pestanas button { flex: 1; }
-.pestanas button.activa { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-.oculto { display: none !important; }
+
+/* ---------- feed */
+.feed { display: flex; flex-direction: column; gap: 2px; max-height: 320px; overflow: auto; font-size: 13px; }
+.feed div { display: grid; grid-template-columns: 44px 1fr; gap: 10px; padding: 8px 10px; border-radius: 10px; animation: entra .35s ease-out; }
+.feed div:nth-child(odd) { background: rgba(255,255,255,.025); }
+.feed .min { color: var(--accent); font: 700 14px/1.4 var(--num); text-align: right; }
+@keyframes entra { from { opacity: 0; transform: translateY(-6px); } }
+.pie { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.latencia { font-size: 12px; color: var(--dim); font-variant-numeric: tabular-nums; margin: 0; }
+#notaReplay { margin: 0; font-size: 12px; color: var(--dim); }
+
+/* ---------- cuenta */
+.billetera { position: relative; overflow: hidden; background: linear-gradient(145deg, #12402c, #0d1d17 70%); }
+.billetera::after { content: ""; position: absolute; right: -40px; top: -40px; width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(circle, rgba(47,227,142,.3), transparent 70%); }
+.cifra { font: 800 40px/1 var(--num); letter-spacing: .5px; position: relative; }
+.cifra small { font-size: 15px; color: var(--muted); font-weight: 600; margin-left: 6px; }
+.barra { height: 8px; background: rgba(0,0,0,.35); border-radius: 999px; overflow: hidden; margin: 16px 0 4px; }
+.barra span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--gold)); transition: width .5s; }
 </style>
 </head>
 <body>
 <header>
-  <h1>Liga 1 en vivo</h1>
-  <span class="aviso">Simulación académica · créditos ficticios, sin dinero real · solo +18</span>
+  <div class="marca"><div class="logo">⚽</div><h1>Liga 1 <span>en vivo</span></h1></div>
+  <span class="aviso">Simulación académica · créditos ficticios · solo +18</span>
   <div class="cuenta oculto" id="cuenta">
     <span id="correo"></span>
-    <span>Saldo <span class="saldo" id="saldo">—</span></span>
-    <button class="btn" id="salir">Salir</button>
+    <div class="saldoBox"><small>Saldo</small><span class="saldo" id="saldo">—</span><button class="btn chico" id="salir">Salir</button></div>
   </div>
 </header>
 
 <section class="panel acceso" id="acceso">
-  <div class="pestanas"><button class="btn activa" data-modo="ingresar">Ingresar</button><button class="btn" data-modo="registrar">Registrarse</button></div>
-  <form id="formAcceso">
-    <label class="campo">Correo<input type="email" id="email" required autocomplete="email"></label>
-    <label class="campo">Contraseña (mínimo 8 caracteres)<input type="password" id="password" required minlength="8" autocomplete="current-password"></label>
-    <label class="fila oculto" id="filaEdad" style="margin-bottom:12px"><input type="checkbox" id="adulto"> Declaro ser mayor de 18 años</label>
+  <div class="portada">
+    <h2>Vive la <em>Liga 1</em><br>como si fuera hoy</h2>
+    <p>Partidos reales con sus cuotas reales, emitidos de nuevo en tiempo real. Apuesta con créditos ficticios y mira cómo se mueve el mercado.</p>
+    <ul><li>Cuotas de 8 casas, la mejor siempre a la vista</li><li>Arbitraje, alertas y apuestas de valor al instante</li><li>Goles, VAR y liquidación automática</li></ul>
+  </div>
+  <form id="formAcceso" class="formulario">
+    <div class="pestanas"><button type="button" class="btn activa" data-modo="ingresar">Ingresar</button><button type="button" class="btn" data-modo="registrar">Registrarse</button></div>
+    <label class="campo">Correo<input type="email" id="email" required autocomplete="email" placeholder="tu@correo.com"></label>
+    <label class="campo">Contraseña (mínimo 8 caracteres)<input type="password" id="password" required minlength="8" autocomplete="current-password" placeholder="••••••••"></label>
+    <label class="check oculto" id="filaEdad"><input type="checkbox" id="adulto"> Declaro ser mayor de 18 años</label>
     <button class="btn primario" type="submit" id="botonAcceso">Ingresar</button>
     <p class="nota">Al registrarte recibes 1000 créditos ficticios. No se deposita ni se retira dinero: es una simulación del curso de Algoritmos y Estructuras de Datos.</p>
     <div class="mensaje" id="msgAcceso"></div>
@@ -101,14 +216,14 @@ input[type=email], input[type=password], input[type=number], select { padding: 8
 </section>
 
 <main id="app" class="oculto">
-  <div>
+  <div class="lateral">
     <section class="panel">
       <h2>Reproducir un partido</h2>
       <div class="opciones">
-        <label class="campo">Velocidad<select id="velocidad"><option value="30">30× (3 min)</option><option value="60" selected>60× (1,5 min)</option><option value="120">120×</option></select></label>
+        <label class="campo">Velocidad<select id="velocidad"><option value="30">30× · 3 min</option><option value="60" selected>60× · 1,5 min</option><option value="120">120× · 45 s</option></select></label>
         <label class="campo">Previa de cuotas<select id="previa"><option value="60">60 s</option><option value="120" selected>120 s</option><option value="240">240 s</option></select></label>
       </div>
-      <label class="fila" style="margin-bottom:12px;font-size:13px"><input type="checkbox" id="var" checked> Agregar un gol anulado por VAR (simulado)</label>
+      <label class="check"><input type="checkbox" id="var" checked> Agregar un gol anulado por VAR (simulado)</label>
       <div class="lista" id="jugados"><div class="vacio">Cargando…</div></div>
     </section>
     <section class="panel">
@@ -118,36 +233,40 @@ input[type=email], input[type=password], input[type=number], select { padding: 8
   </div>
 
   <section class="panel" id="vivo">
-    <div class="vacio" id="sinPartido">Elige un partido y pulsa «Reproducir». Sus cuotas reales se vuelven a emitir por WebSocket como si fuera en vivo.</div>
+    <div class="vacioVivo" id="sinPartido"><span class="balon">⚽</span><strong>Elige un partido</strong>Pulsa «Reproducir» en la lista de la izquierda. Sus cuotas reales se vuelven a emitir por WebSocket como si fuera en vivo.</div>
     <div id="partido" class="oculto">
-      <div class="estado"><span class="chip info oculto" id="chipReplay">Reproducción</span><span class="chip" id="chipEstado">—</span><span class="reloj" id="reloj"></span></div>
-      <div class="marcador"><div class="equipo" id="local"></div><div class="goles" id="goles">0 - 0</div><div class="equipo" id="visita"></div></div>
-      <div id="mercados"></div>
-      <div class="boleto">
-        <h2>Boleto</h2>
-        <div id="boletoVacio" class="nota">Toca una cuota para apostar. Se fija la cuota del momento en que se acepta.</div>
-        <div id="boletoForm" class="oculto">
-          <div class="fila" style="justify-content:space-between"><strong id="boletoSel"></strong><span>Cuota <strong id="boletoCuota"></strong></span></div>
-          <div class="fila" style="margin-top:10px">
-            <input type="number" id="monto" min="1" max="200" step="1" value="20" style="width:110px">
-            <span class="nota" style="margin:0">Ganancia posible <strong id="posible">—</strong></span>
-            <button class="btn primario" id="apostar" style="margin-left:auto">Apostar</button>
-          </div>
-          <div class="mensaje" id="msgApuesta"></div>
-        </div>
+      <div class="estadio">
+        <div class="estado"><span class="chip info oculto" id="chipReplay">Reproducción</span><span class="chip" id="chipEstado">—</span><span class="reloj" id="reloj"></span></div>
+        <div class="marcador"><div class="equipo" id="local"></div><div class="goles" id="goles">0 - 0</div><div class="equipo" id="visita"></div></div>
       </div>
-      <h2 style="margin-top:18px">Lo que pasa</h2>
-      <div class="feed" id="feed"></div>
-      <p class="nota" id="notaReplay"></p>
-      <p class="latencia" id="latencia"></p>
+      <div class="cuerpo">
+        <div id="mercados"></div>
+        <div class="boleto">
+          <h2>Boleto</h2>
+          <div id="boletoVacio" class="nota" style="margin:0">Toca una cuota para apostar. Se fija la cuota del momento en que se acepta.</div>
+          <div id="boletoForm" class="oculto">
+            <div class="selec"><strong id="boletoSel"></strong><strong id="boletoCuota"></strong></div>
+            <div class="montoFila">
+              <input type="number" id="monto" min="1" max="200" step="1" value="20">
+              <div class="rapidos"><button class="btn" data-m="10">10</button><button class="btn" data-m="50">50</button><button class="btn" data-m="100">100</button><button class="btn" data-m="200">Máx</button></div>
+              <span class="posible">Ganancia posible<strong id="posible">—</strong></span>
+              <button class="btn primario" id="apostar">Apostar</button>
+            </div>
+            <div class="mensaje" id="msgApuesta"></div>
+          </div>
+        </div>
+        <h2 style="margin-top:24px">Lo que pasa</h2>
+        <div class="feed" id="feed"></div>
+        <div class="pie"><p id="notaReplay"></p><p class="latencia" id="latencia"></p></div>
+      </div>
     </div>
   </section>
 
-  <div>
-    <section class="panel">
+  <div class="lateral">
+    <section class="panel billetera">
       <h2>Mi cuenta</h2>
       <div class="cifra" id="saldoGrande">—</div>
-      <div class="nota" style="margin-top:2px">créditos ficticios</div>
+      <div class="nota" style="margin-top:4px">créditos ficticios</div>
       <div class="barra"><span id="barraHoy" style="width:0"></span></div>
       <div class="nota" id="textoHoy"></div>
     </section>
@@ -176,6 +295,16 @@ async function api(ruta, opciones = {}) {
   return cuerpo;
 }
 const nombreRes = (r, local, visita) => r === "1" ? local : r === "2" ? visita : (RES[r] || r);
+// Color de cada club (tono HSL); los demás salen del nombre.
+const COLORES = { "Alianza Lima": 222, "Universitario": 352, "Sporting Cristal": 196, "Melgar": 4, "Cienciano": 356,
+  "Sport Huancayo": 24, "Cusco": 46, "Grau": 52, "Alianza Atl.": 210, "UTC": 135, "AD Tarma": 30, "FC Cajamarca": 160, "Moquegua": 265,
+  "Comerciantes Unidos": 15, "Los Chankas": 280, "Juan Pablo II": 205, "Deportivo Garcilaso": 200, "Sport Boys": 330 };
+function escudo(nombre, grande) {
+  let h = COLORES[nombre];
+  if (h === undefined) { h = 0; for (const c of nombre) h = (h * 31 + c.charCodeAt(0)) % 360; }
+  const ini = nombre.split(/\s+/).filter((w) => w.length > 2 || /^[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+  return `<span class="escudo${grande ? " grande" : ""}" style="--h:${h}">${ini || nombre.slice(0, 2).toUpperCase()}</span>`;
+}
 const creditos = (x) => Number(x).toLocaleString("es-PE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 // ------------------------------------------------------------ acceso
@@ -218,8 +347,9 @@ async function cuenta() {
     const [clase, texto] = ESTADO_APUESTA[b.status];
     const d = document.createElement("div"); d.className = "item";
     const [loc, vis] = b.match.split(" vs ");
-    d.innerHTML = `<span>${nombreRes(b.outcome, loc, vis)} @ ${b.odds.toFixed(2)}</span><span class="chip ${clase}">${texto}</span>
-      <small>${b.match} · ${ETIQUETAS[b.market]}</small><small>${creditos(b.stake)} → ${b.status === "pendiente" ? creditos(b.potential_payout) : creditos(b.payout ?? 0)}</small>`;
+    d.classList.add("apuesta");
+    d.innerHTML = `<span><strong>${nombreRes(b.outcome, loc, vis)}</strong> @ <span style="color:var(--gold);font-weight:700">${b.odds.toFixed(2)}</span></span><span class="chip ${clase}">${texto}</span>
+      <small>${b.match} · ${ETIQUETAS[b.market]}</small><span class="monto">${creditos(b.stake)} → ${b.status === "pendiente" ? creditos(b.potential_payout) : creditos(b.payout ?? 0)}</span>`;
     $("apuestas").appendChild(d);
   }
 }
@@ -231,7 +361,9 @@ async function cargarJugados() {
   for (const p of r.items) {
     const d = document.createElement("div"); d.className = "item";
     const marcador = p.score ? `${p.score.home}-${p.score.away}` : "";
-    d.innerHTML = `<span>${p.home.name} – ${p.away.name}</span><button class="btn">Reproducir</button><small>${lima.format(new Date(p.kickoff_utc))} · ${marcador}</small>`;
+    d.innerHTML = `<div class="duelo"><div class="eq">${escudo(p.home.name)}<span>${p.home.name}</span><b>${p.score ? p.score.home : ""}</b></div>
+      <div class="eq">${escudo(p.away.name)}<span>${p.away.name}</span><b>${p.score ? p.score.away : ""}</b></div><small>${lima.format(new Date(p.kickoff_utc))}</small></div>
+      <div class="lado"><button class="btn primario chico">▶ Reproducir</button></div>`;
     d.querySelector("button").onclick = async (ev) => {
       ev.target.disabled = true;
       try {
@@ -247,8 +379,9 @@ async function cargarReproducciones() {
   $("reproducciones").innerHTML = r.length ? "" : '<div class="nota">Ninguna todavía.</div>';
   for (const x of r) {
     const d = document.createElement("div"); d.className = "item" + (x.match_id === actual ? " activo" : "");
-    const vivo = x.running ? '<span class="chip vivo">● en curso</span>' : `<span class="chip">${x.status}</span>`;
-    d.innerHTML = `<span>${x.home} – ${x.away}</span>${vivo}<small>#${x.match_id}</small><button class="btn">Ver</button>`;
+    const vivo = x.running ? '<span class="chip vivo">En curso</span>' : `<span class="chip">${{ SETTLED: "Liquidado", FT: "Final", NS: "Por empezar" }[x.status] || x.status}</span>`;
+    d.innerHTML = `<div class="duelo"><div class="eq">${escudo(x.home)}<span>${x.home}</span></div><div class="eq">${escudo(x.away)}<span>${x.away}</span></div></div>
+      <div class="lado">${vivo}<button class="btn chico">Ver</button></div>`;
     d.querySelector("button").onclick = () => ver(x.match_id);
     $("reproducciones").appendChild(d);
   }
@@ -300,7 +433,8 @@ function medir(m) {
 // ------------------------------------------------------------ pintar
 function pintarTodo() {
   $("sinPartido").classList.add("oculto"); $("partido").classList.remove("oculto");
-  $("local").textContent = foto.match.home; $("visita").textContent = foto.match.away;
+  $("local").innerHTML = escudo(foto.match.home, true) + `<span>${foto.match.home}</span>`;
+  $("visita").innerHTML = escudo(foto.match.away, true) + `<span>${foto.match.away}</span>`;
   $("chipReplay").classList.toggle("oculto", !foto.replay);
   $("notaReplay").textContent = foto.replay ? `Reproducción del partido #${foto.replay.source_match_id} a ${foto.replay.speed}×. ${foto.replay.note}` : "";
   const vivo = ["LIVE_1H", "LIVE_2H", "ET", "PEN"].includes(foto.status);
@@ -308,7 +442,11 @@ function pintarTodo() {
   if (!foto.clock_at) foto.clock_at = performance.now();
   pintarMarcador(); pintarMercados(); pintarReloj();
 }
-function pintarMarcador() { $("goles").textContent = `${foto.score.home} - ${foto.score.away}`; }
+function pintarMarcador() {
+  const texto = `${foto.score.home} - ${foto.score.away}`, g = $("goles");
+  if (g.textContent !== texto && g.dataset.partido == actual) { g.classList.remove("gol"); void g.offsetWidth; g.classList.add("gol"); }
+  g.textContent = texto; g.dataset.partido = actual;
+}
 function pintarReloj() {
   if (!foto) return;
   const c = foto.clock;
@@ -353,6 +491,7 @@ function pintarBoleto() {
   $("apostar").disabled = foto.markets[seleccion.market].status !== "abierto";
 }
 $("monto").oninput = pintarBoleto;
+document.querySelectorAll(".rapidos button").forEach((b) => b.onclick = () => { $("monto").value = b.dataset.m; pintarBoleto(); });
 $("apostar").onclick = async () => {
   const cuerpo = { match_id: actual, market: seleccion.market, outcome: seleccion.outcome, stake: +$("monto").value, odds: seleccion.odds };
   $("msgApuesta").className = "mensaje"; $("msgApuesta").textContent = "Enviando…";

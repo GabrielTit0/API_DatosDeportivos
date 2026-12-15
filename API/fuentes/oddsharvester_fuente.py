@@ -1,9 +1,10 @@
 """Adaptador de OddsHarvester (fuente de prototipo, scrapea OddsPortal).
 
-No usa la terminal: importa OddsHarvester como un módulo de Python y llama a
-`run_scraper()`. El código de OddsHarvester está en la carpeta `OddsHarvester/`
-de este proyecto, instalado en modo editable, así que cualquier cambio que se le
-haga allí se usa aquí de inmediato.
+No usa la terminal: importa OddsHarvester como un módulo de Python y llama a sus
+funciones (`run_scraper`, `run_search`, `run_teams`, `run_match_community`). El
+código de OddsHarvester está en la carpeta `OddsHarvester/` de este proyecto,
+instalado en modo editable, así que cualquier cambio que se le haga allí se usa
+aquí de inmediato.
 """
 
 from __future__ import annotations
@@ -13,14 +14,23 @@ from datetime import UTC, datetime
 from fractions import Fraction
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 import oddsharvester
+from oddsharvester.core.community.match_community_scraper import run_match_community
 from oddsharvester.core.scraper_app import run_scraper
+from oddsharvester.core.search.search_scraper import run_search
+from oddsharvester.core.team.team_scraper import run_teams
 
-from .base import Cuota, Fuente, Origen, Partido
+from .base import Cuota, Fuente, Movimiento, Origen, Partido
 
 # Claves de una fila de mercado que no son resultados.
-_CLAVES_NO_RESULTADO = {"bookmaker_name", "period", "submarket_name"}
+_CLAVES_NO_RESULTADO = {"bookmaker_name", "period", "submarket_name", "odds_history_data", "blocked_outcomes"}
+
+# Desde Perú, oddsportal.com redirige a su espejo regional y pierde la ruta en las páginas
+# de búsqueda, equipo y comunidad. Por eso esas consultas van directo al espejo.
+ESPEJO_PERU = "https://www.cuotasahora.com"
+ZONA_PERU = "America/Lima"
 
 
 def a_decimal(valor: Any) -> float | None:
@@ -31,6 +41,8 @@ def a_decimal(valor: Any) -> float | None:
     """
     if valor is None:
         return None
+    if isinstance(valor, (int, float)):
+        return float(valor)
     texto = str(valor).strip()
     if texto in {"", "-"}:
         return None
@@ -42,11 +54,20 @@ def a_decimal(valor: Any) -> float | None:
     return float(texto)
 
 
-def a_utc(texto: str | None) -> datetime | None:
-    """'2026-11-29 20:00:00 UTC' -> datetime con zona UTC."""
+def a_utc(texto: str | None, zona: str = "UTC") -> datetime | None:
+    """Fecha de OddsHarvester -> datetime en UTC.
+
+    Acepta '2026-11-29 20:00:00 UTC' y la hora local ISO sin zona del historial
+    ('2026-12-08T17:56:00'), que se interpreta en `zona`.
+    """
     if not texto:
         return None
-    return datetime.strptime(texto.replace(" UTC", ""), "%Y-%m-%d %H:%M:%S").replace(tzinfo=UTC)
+    if texto.endswith(" UTC"):
+        return datetime.strptime(texto[:-4], "%Y-%m-%d %H:%M:%S").replace(tzinfo=UTC)
+    fecha = datetime.fromisoformat(texto)
+    if fecha.tzinfo is None:
+        fecha = fecha.replace(tzinfo=ZoneInfo(zona))
+    return fecha.astimezone(UTC)
 
 
 def _a_int(valor: Any) -> int | None:
@@ -60,13 +81,24 @@ class OddsHarvesterFuente(Fuente):
     nombre = "oddsharvester"
     prototipo = True
 
-    def __init__(self, carpeta_crudos: str | Path | None = "datos/crudos", headless: bool = True, **opciones: Any):
+    def __init__(
+        self,
+        carpeta_crudos: str | Path | None = "datos/crudos",
+        headless: bool = True,
+        zona: str = ZONA_PERU,
+        espejo: str = ESPEJO_PERU,
+        **opciones: Any,
+    ):
         """
         carpeta_crudos: dónde guardar la respuesta original de cada consulta (RF-04). None para no guardar.
+        zona: zona horaria del navegador; las horas locales que da la página se pasan a UTC con ella.
+        espejo: sitio regional para búsqueda, equipos y comunidad.
         opciones: cualquier otro parámetro de `run_scraper` (proxy_url, request_delay, concurrency_tasks...).
         """
         self.carpeta_crudos = Path(carpeta_crudos) if carpeta_crudos else None
         self.headless = headless
+        self.zona = zona
+        self.espejo = espejo
         self.opciones = opciones
 
     # ----------------------------------------------------------- interfaz Fuente
@@ -82,26 +114,57 @@ class OddsHarvesterFuente(Fuente):
         else:
             # Primero solo los enlaces (rápido) y luego el detalle de los primeros `limite` partidos.
             enlaces = await self.enlaces(liga, temporada)
-            crudos = await self.partidos_por_enlace(enlaces[:limite], temporada=temporada, mercados=mercados)
+            crudos = await self._detalle(enlaces[:limite], temporada=temporada, mercados=mercados)
         return [self._a_partido(m, liga) for m in crudos]
 
     # ----------------------------------------------------------- extras de OddsHarvester
     async def enlaces(self, liga: str, temporada: str = "current") -> list[str]:
-        """Solo la lista de enlaces de partidos de una temporada (fase de listado)."""
+        """Solo la lista de enlaces de partidos de una temporada (fase de listado, rápida)."""
         filas = await self._ejecutar(
             "scrape_historic", leagues=[liga], seasons=[temporada], links_only=True, guardar=False
         )
         return [f["match_link"] for f in filas]
 
-    async def partidos_por_enlace(
+    async def partido(
+        self, enlace: str, liga: str, mercados: list[str] | None = None, historial: bool = False
+    ) -> Partido | None:
+        """Un partido concreto. Con `historial=True` trae también cómo se movió cada cuota."""
+        crudos = await self._detalle([enlace], mercados=mercados, historial=historial)
+        return self._a_partido(crudos[0], liga) if crudos else None
+
+    async def buscar_equipos(self, nombre: str) -> list[dict[str, Any]]:
+        """Equipos de fútbol cuyo nombre coincide, el más relevante primero."""
+        return await run_search(query=nombre, sport="football", **self._navegador())
+
+    async def partidos_de_equipo(self, team_id: str, paginas: int = 1) -> list[dict[str, Any]]:
+        """Próximos partidos y últimos resultados de un equipo (20 por página), con hora en UTC."""
+        return await run_search(team_id=team_id, max_pages=paginas, **self._navegador())
+
+    async def ficha_equipo(self, team_id: str) -> dict[str, Any] | None:
+        """Ficha del equipo: nombre completo, estadio, DT, forma y promedios de goles."""
+        resultado = await run_teams([team_id], **self._navegador())
+        return resultado.success[0] if resultado.success else None
+
+    async def comunidad(self, enlace: str) -> dict[str, Any]:
+        """Votos de los usuarios de OddsPortal para cada resultado de un partido."""
+        return await run_match_community(enlace, **self._navegador())
+
+    # ----------------------------------------------------------- internos
+    def _navegador(self) -> dict[str, Any]:
+        return {
+            "headless": self.headless,
+            "base_url": self.espejo,
+            "browser_locale_timezone": "es-PE",
+            "browser_timezone_id": self.zona,
+        }
+
+    async def _detalle(
         self,
         enlaces: list[str],
         temporada: str | None = None,
         mercados: list[str] | None = None,
         historial: bool = False,
-        casa: str | None = None,
     ) -> list[dict[str, Any]]:
-        """Detalle de partidos concretos. `historial=True` trae también la evolución de cada cuota."""
         if not enlaces:
             return []
         return await self._ejecutar(
@@ -110,14 +173,17 @@ class OddsHarvesterFuente(Fuente):
             seasons=[temporada] if temporada else None,
             markets=mercados,
             scrape_odds_history=historial,
-            target_bookmaker=casa,
         )
 
-    # ----------------------------------------------------------- internos
     async def _ejecutar(self, comando: str, guardar: bool = True, **parametros: Any) -> list[dict[str, Any]]:
         parametros = {k: v for k, v in parametros.items() if v is not None}
         resultado = await run_scraper(
-            comando, sport="football", headless=self.headless, **self.opciones, **parametros
+            comando,
+            sport="football",
+            headless=self.headless,
+            browser_timezone_id=self.zona,
+            **self.opciones,
+            **parametros,
         )
         if resultado is None:
             raise RuntimeError(f"OddsHarvester no pudo completar '{comando}' (revisa el log).")
@@ -128,7 +194,7 @@ class OddsHarvesterFuente(Fuente):
     def _guardar_crudo(self, comando: str, parametros: dict[str, Any], filas: list[dict[str, Any]]) -> None:
         self.carpeta_crudos.mkdir(parents=True, exist_ok=True)
         ahora = datetime.now(UTC)
-        archivo = self.carpeta_crudos / f"{ahora:%Y%m%dT%H%M%SZ}_{comando}.json"
+        archivo = self.carpeta_crudos / f"{ahora:%Y%m%dT%H%M%S%fZ}_{comando}.json"
         contenido = {
             "fuente": self.nombre,
             "version": oddsharvester.__version__,
@@ -146,6 +212,7 @@ class OddsHarvesterFuente(Fuente):
             url=crudo.get("match_link"),
             prototipo=self.prototipo,
         )
+        cuotas, historial = self._cuotas(crudo)
         return Partido(
             liga=liga,
             temporada=crudo.get("season"),
@@ -156,27 +223,33 @@ class OddsHarvesterFuente(Fuente):
             goles_visitante=_a_int(crudo.get("away_score")),
             url=crudo.get("match_link", ""),
             origen=origen,
-            cuotas=list(self._cuotas(crudo)),
+            cuotas=cuotas,
+            historial=historial,
         )
 
-    @staticmethod
-    def _cuotas(crudo: dict[str, Any]):
+    def _cuotas(self, crudo: dict[str, Any]) -> tuple[list[Cuota], list[Movimiento]]:
+        cuotas: list[Cuota] = []
+        historial: list[Movimiento] = []
         for clave, filas in crudo.items():
             if not clave.endswith("_market") or not isinstance(filas, list):
                 continue
             mercado = clave.removesuffix("_market")
             for fila in filas:
-                for resultado, valor in fila.items():
-                    if resultado in _CLAVES_NO_RESULTADO or isinstance(valor, (list, dict)):
-                        continue
-                    decimal = a_decimal(valor)
-                    if decimal is None:
-                        continue
-                    yield Cuota(
-                        mercado=mercado,
-                        submercado=fila.get("submarket_name", mercado),
-                        periodo=fila.get("period", ""),
-                        casa=fila.get("bookmaker_name", ""),
-                        resultado=resultado,
-                        decimal=decimal,
-                    )
+                submercado = fila.get("submarket_name", mercado)
+                casa = fila.get("bookmaker_name", "")
+                bloqueados = set(fila.get("blocked_outcomes") or [])
+                resultados = [r for r in fila if r not in _CLAVES_NO_RESULTADO and not isinstance(fila[r], (list, dict))]
+                for resultado in resultados:
+                    decimal = a_decimal(fila[resultado])
+                    if decimal is not None:
+                        cuotas.append(
+                            Cuota(mercado, submercado, fila.get("period", ""), casa, resultado, decimal,
+                                  bloqueada=resultado in bloqueados)
+                        )
+                # odds_history_data trae un bloque por resultado, en el mismo orden de las columnas.
+                for resultado, bloque in zip(resultados, fila.get("odds_history_data") or [], strict=False):
+                    for punto in bloque.get("odds_history") or []:
+                        hora, valor = a_utc(punto.get("timestamp"), self.zona), a_decimal(punto.get("odds"))
+                        if hora is not None and valor is not None:
+                            historial.append(Movimiento(submercado, casa, resultado, hora, valor))
+        return cuotas, historial

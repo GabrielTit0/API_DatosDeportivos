@@ -1,0 +1,1768 @@
+{
+  "generado_utc": "2026-12-15T03:59:57.142860+00:00",
+  "fuente": "OddsPortal vía OddsHarvester 0.20.0 (prototipo)",
+  "liga": "peru-liga-1",
+  "tiempos": {
+    "proximos": 21.2,
+    "resultados": 147.8,
+    "historial": 26.8,
+    "equipo": 19.2,
+    "comunidad": 5.6
+  },
+  "proximos": 0,
+  "partidos": [
+    {
+      "inicio_utc": "2026-12-13T22:00:00+00:00",
+      "local": "Alianza Lima",
+      "visitante": "Universitario",
+      "goles_local": 1,
+      "goles_visitante": 1,
+      "url": "https://www.oddsportal.com/football/h2h/alianza-lima-tSWpiWmI/universitario-xhw3JTnU/#2320qqOp",
+      "n_cuotas": 35,
+      "n_casas": 5,
+      "mejores": [
+        {
+          "submercado": "1X2",
+          "resultado": "1",
+          "cuota": 2.12,
+          "casa": "Betano.pe"
+        },
+        {
+          "submercado": "1X2",
+          "resultado": "2",
+          "cuota": 4.05,
+          "casa": "CoolbetLATAM"
+        },
+        {
+          "submercado": "1X2",
+          "resultado": "X",
+          "cuota": 3.35,
+          "casa": "Betano.pe"
+        },
+        {
+          "submercado": "Both Teams to Score",
+          "resultado": "btts_no",
+          "cuota": 1.78,
+          "casa": "Betano.pe"
+        },
+        {
+          "submercado": "Both Teams to Score",
+          "resultado": "btts_yes",
+          "cuota": 2.12,
+          "casa": "Betsson"
+        },
+        {
+          "submercado": "Over/Under +2.5",
+          "resultado": "odds_over",
+          "cuota": 2.48,
+          "casa": "1xBet"
+        },
+        {
+          "submercado": "Over/Under +2.5",
+          "resultado": "odds_under",
+          "cuota": 1.62,
+          "casa": "Betano.pe"
+        }
+      ],
+      "prob_1x2": {
+        "1": 0.463758951308301,
+        "X": 0.2934832766488353,
+        "2": 0.24275777204286378
+      }
+    },
+    {
+      "inicio_utc": "2026-12-08T23:00:00+00:00",
+      "local": "Universitario",
+      "visitante": "Alianza Lima",
+      "goles_local": 0,
+      "goles_visitante": 1,
+      "url": "https://www.oddsportal.com/football/h2h/alianza-lima-tSWpiWmI/universitario-xhw3JTnU/#WKBUl50N",
+      "n_cuotas": 35,
+      "n_casas": 5,
+      "mejores": [
+        {
+          "submercado": "1X2",
+          "resultado": "1",
+          "cuota": 2.4,
+          "casa": "Betano.pe"
+        },
+        {
+          "submercado": "1X2",
+          "resultado": "2",
+          "cuota": 3.6,
+          "casa": "CoolbetLATAM"
+        },
+        {
+          "submercado": "1X2",
+          "resultado": "X",
+          "cuota": 3.2,
+          "casa": "Betano.pe"
+        },
+        {
+          "submercado": "Both Teams to Score",
+          "resultado": "btts_no",
+          "cuota": 1.82,
+          "casa": "1xBet"
+        },
+        {
+          "submercado": "Both Teams to Score",
+          "resultado": "btts_yes",
+          "cuota": 2.05,
+          "casa": "DoradoBet"
+        },
+        {
+          "submercado": "Over/Under +2.5",
+          "resultado": "odds_over",
+          "cuota": 2.42,
+          "casa": "Betsson"
+        },
+        {
+          "submercado": "Over/Under +2.5",
+          "resultado": "odds_under",
+          "cuota": 1.59,
+          "casa": "1xBet"
+        }
+      ],
+      "prob_1x2": {
+        "1": 0.4137931034482759,
+        "X": 0.3103448275862069,
+        "2": 0.27586206896551724
+      }
+    },
+    {
+      "inicio_utc": "2026-12-05T01:30:00+00:00",
+      "local": "Universitario",
+      "visitante": "Sport Huancayo",
+      "goles_local": 3,
+      "goles_visitante": 1,
+      "url": "https://www.oddsportal.com/football/h2h/sport-huancayo-hEX4iScl/universitario-xhw3JTnU/#69YRXAi5",
+      "n_cuotas": 35,
+      "n_casas": 5,
+      "mejores": [
+        {
+          "submercado": "1X2",
+          "resultado": "1",
+          "cuota": 1.56,
+          "casa": "1xBet"
+        },
+        {
+          "submercado": "1X2",
+          "resultado": "2",
+          "cuota": 6.5,
+          "casa": "Betano.pe"
+        },
+        {
+          "submercado": "1X2",
+          "resultado": "X",
+          "cuota": 4.35,
+          "casa": "Betano.pe"
+        },
+        {
+          "submercado": "Both Teams to Score",
+          "resultado": "btts_no",
+          "cuota": 1.84,
+          "casa": "CoolbetLATAM"
+        },
+        {
+          "submercado": "Both Teams to Score",
+          "resultado": "btts_yes",
+          "cuota": 2.02,
+          "casa": "1xBet"
+        },
+        {
+          "submercado": "Over/Under +2.5",
+          "resultado": "odds_over",
+          "cuota": 1.97,
+          "casa": "1xBet"
+        },
+        {
+          "submercado": "Over/Under +2.5",
+          "resultado": "odds_under",
+          "cuota": 2.0,
+          "casa": "CoolbetLATAM"
+        }
+      ],
+      "prob_1x2": {
+        "1": 0.6255392579810181,
+        "X": 0.22433132010353757,
+        "2": 0.15012942191544434
+      }
+    },
+    {
+      "inicio_utc": "2026-11-29T20:00:00+00:00",
+      "local": "Sport Huancayo",
+      "visitante": "Universitario",
+      "goles_local": 0,
+      "goles_visitante": 0,
+      "url": "https://www.oddsportal.com/football/h2h/sport-huancayo-hEX4iScl/universitario-xhw3JTnU/#YezKZWMh",
+      "n_cuotas": 35,
+      "n_casas": 5,
+      "mejores": [
+        {
+          "submercado": "1X2",
+          "resultado": "1",
+          "cuota": 1.83,
+          "casa": "Betano.pe"
+        },
+        {
+          "submercado": "1X2",
+          "resultado": "2",
+          "cuota": 4.66,
+          "casa": "CoolbetLATAM"
+        },
+        {
+          "submercado": "1X2",
+          "resultado": "X",
+          "cuota": 4.0,
+          "casa": "Betano.pe"
+        },
+        {
+          "submercado": "Both Teams to Score",
+          "resultado": "btts_no",
+          "cuota": 2.19,
+          "casa": "CoolbetLATAM"
+        },
+        {
+          "submercado": "Both Teams to Score",
+          "resultado": "btts_yes",
+          "cuota": 1.68,
+          "casa": "1xBet"
+        },
+        {
+          "submercado": "Over/Under +2.5",
+          "resultado": "odds_over",
+          "cuota": 1.74,
+          "casa": "1xBet"
+        },
+        {
+          "submercado": "Over/Under +2.5",
+          "resultado": "odds_under",
+          "cuota": 2.17,
+          "casa": "CoolbetLATAM"
+        }
+      ],
+      "prob_1x2": {
+        "1": 0.5404809816804782,
+        "X": 0.2472700491188188,
+        "2": 0.21224896920070285
+      }
+    },
+    {
+      "inicio_utc": "2026-11-22T20:00:00+00:00",
+      "local": "Sporting Cristal",
+      "visitante": "Cienciano",
+      "goles_local": 4,
+      "goles_visitante": 1,
+      "url": "https://www.oddsportal.com/football/h2h/cienciano-82OXAD3n/sporting-cristal-rVwaK9XN/#b9lKayaU",
+      "n_cuotas": 35,
+      "n_casas": 5,
+      "mejores": [
+        {
+          "submercado": "1X2",
+          "resultado": "1",
+          "cuota": 1.39,
+          "casa": "Betano.pe"
+        },
+        {
+          "submercado": "1X2",
+          "resultado": "2",
+          "cuota": 8.0,
+          "casa": "CoolbetLATAM"
+        },
+        {
+          "submercado": "1X2",
+          "resultado": "X",
+          "cuota": 5.7,
+          "casa": "Betano.pe"
+        },
+        {
+          "submercado": "Both Teams to Score",
+          "resultado": "btts_no",
+          "cuota": 2.28,
+          "casa": "Betsson"
+        },
+        {
+          "submercado": "Both Teams to Score",
+          "resultado": "btts_yes",
+          "cuota": 1.63,
+          "casa": "CoolbetLATAM"
+        },
+        {
+          "submercado": "Over/Under +2.5",
+          "resultado": "odds_over",
+          "cuota": 1.42,
+          "casa": "1xBet"
+        },
+        {
+          "submercado": "Over/Under +2.5",
+          "resultado": "odds_under",
+          "cuota": 2.92,
+          "casa": "Betsson"
+        }
+      ],
+      "prob_1x2": {
+        "1": 0.7054128057175565,
+        "X": 0.17202171928901813,
+        "2": 0.12256547499342542
+      }
+    },
+    {
+      "inicio_utc": "2026-11-22T20:00:00+00:00",
+      "local": "Sport Huancayo",
+      "visitante": "Universitario",
+      "goles_local": 4,
+      "goles_visitante": 1,
+      "url": "https://www.oddsportal.com/football/h2h/sport-huancayo-hEX4iScl/universitario-xhw3JTnU/#48tl710t",
+      "n_cuotas": 35,
+      "n_casas": 5,
+      "mejores": [
+        {
+          "submercado": "1X2",
+          "resultado": "1",
+          "cuota": 1.8,
+          "casa": "CoolbetLATAM"
+        },
+        {
+          "submercado": "1X2",
+          "resultado": "2",
+          "cuota": 4.7,
+          "casa": "Betano.pe"
+        },
+        {
+          "submercado": "1X2",
+          "resultado": "X",
+          "cuota": 3.95,
+          "casa": "Betsson"
+        },
+        {
+          "submercado": "Both Teams to Score",
+          "resultado": "btts_no",
+          "cuota": 2.05,
+          "casa": "DoradoBet"
+        },
+        {
+          "submercado": "Both Teams to Score",
+          "resultado": "btts_yes",
+          "cuota": 1.74,
+          "casa": "1xBet"
+        },
+        {
+          "submercado": "Over/Under +2.5",
+          "resultado": "odds_over",
+          "cuota": 1.81,
+          "casa": "1xBet"
+        },
+        {
+          "submercado": "Over/Under +2.5",
+          "resultado": "odds_under",
+          "cuota": 2.08,
+          "casa": "CoolbetLATAM"
+        }
+      ],
+      "prob_1x2": {
+        "1": 0.5438699282261609,
+        "X": 0.24783946096382012,
+        "2": 0.20829061081001907
+      }
+    },
+    {
+      "inicio_utc": "2026-11-21T20:30:00+00:00",
+      "local": "Alianza Lima",
+      "visitante": "FC Cajamarca",
+      "goles_local": 5,
+      "goles_visitante": 0,
+      "url": "https://www.oddsportal.com/football/h2h/alianza-lima-tSWpiWmI/fc-cajamarca-0EDzFnkQ/#rJs43Ja5",
+      "n_cuotas": 35,
+      "n_casas": 5,
+      "mejores": [
+        {
+          "submercado": "1X2",
+          "resultado": "1",
+          "cuota": 1.47,
+          "casa": "Betano.pe"
+        },
+        {
+          "submercado": "1X2",
+          "resultado": "2",
+          "cuota": 6.7,
+          "casa": "Betano.pe"
+        },
+        {
+          "submercado": "1X2",
+          "resultado": "X",
+          "cuota": 5.0,
+          "casa": "Betano.pe"
+        },
+        {
+          "submercado": "Both Teams to Score",
+          "resultado": "btts_no",
+          "cuota": 2.11,
+          "casa": "1xBet"
+        },
+        {
+          "submercado": "Both Teams to Score",
+          "resultado": "btts_yes",
+          "cuota": 1.77,
+          "casa": "CoolbetLATAM"
+        },
+        {
+          "submercado": "Over/Under +2.5",
+          "resultado": "odds_over",
+          "cuota": 1.61,
+          "casa": "CoolbetLATAM"
+        },
+        {
+          "submercado": "Over/Under +2.5",
+          "resultado": "odds_under",
+          "cuota": 2.5,
+          "casa": "1xBet"
+        }
+      ],
+      "prob_1x2": {
+        "1": 0.6607625396950629,
+        "X": 0.19426418667034853,
+        "2": 0.14497327363458842
+      }
+    },
+    {
+      "inicio_utc": "2026-11-18T20:00:00+00:00",
+      "local": "Alianza Atl.",
+      "visitante": "Melgar",
+      "goles_local": 1,
+      "goles_visitante": 1,
+      "url": "https://www.oddsportal.com/football/h2h/alianza-atl-GlLFjAIU/melgar-IZO9NXIh/#A5qd5uVh",
+      "n_cuotas": 35,
+      "n_casas": 5,
+      "mejores": [
+        {
+          "submercado": "1X2",
+          "resultado": "1",
+          "cuota": 1.96,
+          "casa": "DoradoBet"
+        },
+        {
+          "submercado": "1X2",
+          "resultado": "2",
+          "cuota": 4.1,
+          "casa": "Betano.pe"
+        },
+        {
+          "submercado": "1X2",
+          "resultado": "X",
+          "cuota": 4.0,
+          "casa": "Betano.pe"
+        },
+        {
+          "submercado": "Both Teams to Score",
+          "resultado": "btts_no",
+          "cuota": 2.1,
+          "casa": "CoolbetLATAM"
+        },
+        {
+          "submercado": "Both Teams to Score",
+          "resultado": "btts_yes",
+          "cuota": 1.76,
+          "casa": "1xBet"
+        },
+        {
+          "submercado": "Over/Under +2.5",
+          "resultado": "odds_over",
+          "cuota": 1.97,
+          "casa": "1xBet"
+        },
+        {
+          "submercado": "Over/Under +2.5",
+          "resultado": "odds_under",
+          "cuota": 1.95,
+          "casa": "CoolbetLATAM"
+        }
+      ],
+      "prob_1x2": {
+        "1": 0.5081174866774073,
+        "X": 0.2489775684719296,
+        "2": 0.24290494485066302
+      }
+    }
+  ],
+  "margenes": [
+    {
+      "casa": "Betano.pe",
+      "margen": 0.0414140900623802
+    },
+    {
+      "casa": "1xBet",
+      "margen": 0.06922672854757328
+    },
+    {
+      "casa": "CoolbetLATAM",
+      "margen": 0.06979973473714035
+    },
+    {
+      "casa": "DoradoBet",
+      "margen": 0.07113856259016715
+    },
+    {
+      "casa": "Betsson",
+      "margen": 0.08012081289136105
+    }
+  ],
+  "favorito": {
+    "aciertos": 4,
+    "evaluados": 8
+  },
+  "historial": {
+    "partido": "Alianza Lima vs Universitario",
+    "inicio_utc": "2026-12-13T22:00:00+00:00",
+    "n_puntos": 236,
+    "series": {
+      "1": {
+        "1xBet": [
+          [
+            "2026-12-08T23:57:00+00:00",
+            2.02
+          ],
+          [
+            "2026-12-09T01:38:00+00:00",
+            2.18
+          ],
+          [
+            "2026-12-09T04:31:00+00:00",
+            2.14
+          ],
+          [
+            "2026-12-09T04:35:00+00:00",
+            2.13
+          ],
+          [
+            "2026-12-10T03:03:00+00:00",
+            2.16
+          ],
+          [
+            "2026-12-10T12:40:00+00:00",
+            2.09
+          ],
+          [
+            "2026-12-10T12:58:00+00:00",
+            2.04
+          ],
+          [
+            "2026-12-10T13:07:00+00:00",
+            2.06
+          ],
+          [
+            "2026-12-10T14:30:00+00:00",
+            2.14
+          ],
+          [
+            "2026-12-13T05:20:00+00:00",
+            2.16
+          ],
+          [
+            "2026-12-13T08:23:00+00:00",
+            2.07
+          ],
+          [
+            "2026-12-13T17:16:00+00:00",
+            2.12
+          ],
+          [
+            "2026-12-13T20:10:00+00:00",
+            2.03
+          ],
+          [
+            "2026-12-13T21:16:00+00:00",
+            2.11
+          ],
+          [
+            "2026-12-13T21:34:00+00:00",
+            2.02
+          ],
+          [
+            "2026-12-13T21:56:00+00:00",
+            2.03
+          ]
+        ],
+        "Betano.pe": [
+          [
+            "2026-12-12T18:01:00+00:00",
+            2.22
+          ],
+          [
+            "2026-12-13T05:33:00+00:00",
+            2.25
+          ],
+          [
+            "2026-12-13T06:28:00+00:00",
+            2.22
+          ],
+          [
+            "2026-12-13T08:55:00+00:00",
+            2.1
+          ],
+          [
+            "2026-12-13T12:40:00+00:00",
+            2.2
+          ],
+          [
+            "2026-12-13T14:26:00+00:00",
+            2.18
+          ],
+          [
+            "2026-12-13T14:36:00+00:00",
+            2.15
+          ],
+          [
+            "2026-12-13T14:39:00+00:00",
+            2.18
+          ],
+          [
+            "2026-12-13T15:50:00+00:00",
+            2.2
+          ],
+          [
+            "2026-12-13T16:05:00+00:00",
+            2.18
+          ],
+          [
+            "2026-12-13T20:00:00+00:00",
+            2.15
+          ],
+          [
+            "2026-12-13T20:07:00+00:00",
+            2.1
+          ],
+          [
+            "2026-12-13T21:11:00+00:00",
+            2.18
+          ],
+          [
+            "2026-12-13T21:16:00+00:00",
+            2.12
+          ],
+          [
+            "2026-12-13T21:17:00+00:00",
+            2.18
+          ],
+          [
+            "2026-12-13T21:30:00+00:00",
+            2.12
+          ],
+          [
+            "2026-12-13T21:33:00+00:00",
+            2.07
+          ],
+          [
+            "2026-12-13T21:40:00+00:00",
+            2.05
+          ],
+          [
+            "2026-12-13T21:42:00+00:00",
+            2.02
+          ],
+          [
+            "2026-12-13T21:52:00+00:00",
+            2.12
+          ]
+        ],
+        "Betsson": [
+          [
+            "2026-12-10T13:03:00+00:00",
+            2.08
+          ],
+          [
+            "2026-12-10T13:33:00+00:00",
+            2.1
+          ],
+          [
+            "2026-12-10T14:28:00+00:00",
+            2.18
+          ],
+          [
+            "2026-12-10T23:23:00+00:00",
+            2.1
+          ],
+          [
+            "2026-12-11T08:53:00+00:00",
+            2.08
+          ],
+          [
+            "2026-12-12T02:03:00+00:00",
+            2.1
+          ],
+          [
+            "2026-12-12T02:08:00+00:00",
+            2.15
+          ],
+          [
+            "2026-12-12T04:43:00+00:00",
+            2.18
+          ],
+          [
+            "2026-12-12T06:23:00+00:00",
+            2.15
+          ],
+          [
+            "2026-12-12T13:53:00+00:00",
+            2.08
+          ],
+          [
+            "2026-12-12T16:13:00+00:00",
+            2.15
+          ],
+          [
+            "2026-12-13T08:48:00+00:00",
+            2.05
+          ],
+          [
+            "2026-12-13T08:58:00+00:00",
+            2.0
+          ],
+          [
+            "2026-12-13T12:43:00+00:00",
+            2.08
+          ],
+          [
+            "2026-12-13T20:13:00+00:00",
+            2.0
+          ],
+          [
+            "2026-12-13T21:13:00+00:00",
+            2.08
+          ],
+          [
+            "2026-12-13T21:33:00+00:00",
+            2.0
+          ],
+          [
+            "2026-12-13T21:43:00+00:00",
+            1.92
+          ],
+          [
+            "2026-12-13T21:53:00+00:00",
+            2.0
+          ],
+          [
+            "2026-12-13T21:58:00+00:00",
+            2.02
+          ]
+        ],
+        "CoolbetLATAM": [
+          [
+            "2026-12-11T14:01:00+00:00",
+            2.08
+          ],
+          [
+            "2026-12-13T13:48:00+00:00",
+            2.07
+          ]
+        ],
+        "DoradoBet": [
+          [
+            "2026-12-13T09:01:00+00:00",
+            2.05
+          ],
+          [
+            "2026-12-13T12:43:00+00:00",
+            2.14
+          ],
+          [
+            "2026-12-13T12:44:00+00:00",
+            2.05
+          ],
+          [
+            "2026-12-13T12:45:00+00:00",
+            2.14
+          ],
+          [
+            "2026-12-13T14:39:00+00:00",
+            2.1
+          ],
+          [
+            "2026-12-13T14:40:00+00:00",
+            2.14
+          ],
+          [
+            "2026-12-13T16:09:00+00:00",
+            2.12
+          ],
+          [
+            "2026-12-13T17:17:00+00:00",
+            2.08
+          ],
+          [
+            "2026-12-13T20:06:00+00:00",
+            2.12
+          ],
+          [
+            "2026-12-13T20:11:00+00:00",
+            2.05
+          ],
+          [
+            "2026-12-13T21:13:00+00:00",
+            2.12
+          ],
+          [
+            "2026-12-13T21:14:00+00:00",
+            2.05
+          ],
+          [
+            "2026-12-13T21:15:00+00:00",
+            2.12
+          ],
+          [
+            "2026-12-13T21:34:00+00:00",
+            2.0
+          ],
+          [
+            "2026-12-13T21:36:00+00:00",
+            2.12
+          ],
+          [
+            "2026-12-13T21:37:00+00:00",
+            2.0
+          ],
+          [
+            "2026-12-13T21:50:00+00:00",
+            1.95
+          ],
+          [
+            "2026-12-13T21:51:00+00:00",
+            2.0
+          ],
+          [
+            "2026-12-13T21:52:00+00:00",
+            1.95
+          ],
+          [
+            "2026-12-13T21:53:00+00:00",
+            2.0
+          ]
+        ]
+      },
+      "X": {
+        "1xBet": [
+          [
+            "2026-12-08T23:57:00+00:00",
+            3.1
+          ],
+          [
+            "2026-12-09T01:38:00+00:00",
+            3.0
+          ],
+          [
+            "2026-12-09T04:31:00+00:00",
+            3.13
+          ],
+          [
+            "2026-12-10T03:03:00+00:00",
+            2.97
+          ],
+          [
+            "2026-12-10T12:40:00+00:00",
+            3.0
+          ],
+          [
+            "2026-12-10T12:58:00+00:00",
+            3.08
+          ],
+          [
+            "2026-12-10T13:07:00+00:00",
+            3.02
+          ],
+          [
+            "2026-12-10T14:30:00+00:00",
+            2.98
+          ],
+          [
+            "2026-12-13T05:20:00+00:00",
+            2.95
+          ],
+          [
+            "2026-12-13T08:23:00+00:00",
+            3.0
+          ],
+          [
+            "2026-12-13T17:16:00+00:00",
+            3.06
+          ],
+          [
+            "2026-12-13T20:10:00+00:00",
+            3.1
+          ],
+          [
+            "2026-12-13T21:16:00+00:00",
+            3.06
+          ],
+          [
+            "2026-12-13T21:34:00+00:00",
+            3.13
+          ],
+          [
+            "2026-12-13T21:56:00+00:00",
+            3.16
+          ]
+        ],
+        "Betano.pe": [
+          [
+            "2026-12-13T08:17:00+00:00",
+            3.2
+          ],
+          [
+            "2026-12-13T08:55:00+00:00",
+            3.3
+          ],
+          [
+            "2026-12-13T11:40:00+00:00",
+            3.25
+          ],
+          [
+            "2026-12-13T11:51:00+00:00",
+            3.3
+          ],
+          [
+            "2026-12-13T14:36:00+00:00",
+            3.4
+          ],
+          [
+            "2026-12-13T14:39:00+00:00",
+            3.3
+          ],
+          [
+            "2026-12-13T16:05:00+00:00",
+            3.25
+          ],
+          [
+            "2026-12-13T17:14:00+00:00",
+            3.3
+          ],
+          [
+            "2026-12-13T17:16:00+00:00",
+            3.25
+          ],
+          [
+            "2026-12-13T20:00:00+00:00",
+            3.3
+          ],
+          [
+            "2026-12-13T20:07:00+00:00",
+            3.35
+          ],
+          [
+            "2026-12-13T21:16:00+00:00",
+            3.4
+          ],
+          [
+            "2026-12-13T21:17:00+00:00",
+            3.3
+          ],
+          [
+            "2026-12-13T21:30:00+00:00",
+            3.4
+          ],
+          [
+            "2026-12-13T21:33:00+00:00",
+            3.35
+          ],
+          [
+            "2026-12-13T21:40:00+00:00",
+            3.4
+          ],
+          [
+            "2026-12-13T21:42:00+00:00",
+            3.45
+          ],
+          [
+            "2026-12-13T21:46:00+00:00",
+            3.4
+          ],
+          [
+            "2026-12-13T21:48:00+00:00",
+            3.45
+          ],
+          [
+            "2026-12-13T21:52:00+00:00",
+            3.35
+          ]
+        ],
+        "Betsson": [
+          [
+            "2026-12-10T12:38:00+00:00",
+            3.05
+          ],
+          [
+            "2026-12-10T12:43:00+00:00",
+            2.95
+          ],
+          [
+            "2026-12-10T12:48:00+00:00",
+            3.05
+          ],
+          [
+            "2026-12-10T12:53:00+00:00",
+            3.1
+          ],
+          [
+            "2026-12-10T12:58:00+00:00",
+            3.05
+          ],
+          [
+            "2026-12-10T13:03:00+00:00",
+            3.1
+          ],
+          [
+            "2026-12-10T13:33:00+00:00",
+            3.05
+          ],
+          [
+            "2026-12-10T14:28:00+00:00",
+            2.92
+          ],
+          [
+            "2026-12-10T14:33:00+00:00",
+            3.05
+          ],
+          [
+            "2026-12-11T08:53:00+00:00",
+            3.1
+          ],
+          [
+            "2026-12-12T02:03:00+00:00",
+            3.05
+          ],
+          [
+            "2026-12-12T02:08:00+00:00",
+            3.1
+          ],
+          [
+            "2026-12-13T08:48:00+00:00",
+            3.15
+          ],
+          [
+            "2026-12-13T12:43:00+00:00",
+            3.1
+          ],
+          [
+            "2026-12-13T20:13:00+00:00",
+            3.15
+          ],
+          [
+            "2026-12-13T21:13:00+00:00",
+            3.1
+          ],
+          [
+            "2026-12-13T21:33:00+00:00",
+            3.15
+          ],
+          [
+            "2026-12-13T21:43:00+00:00",
+            3.2
+          ],
+          [
+            "2026-12-13T21:53:00+00:00",
+            3.15
+          ],
+          [
+            "2026-12-13T21:58:00+00:00",
+            3.05
+          ]
+        ],
+        "CoolbetLATAM": [
+          [
+            "2026-12-09T17:27:00+00:00",
+            2.92
+          ],
+          [
+            "2026-12-10T02:29:00+00:00",
+            2.9
+          ],
+          [
+            "2026-12-11T14:01:00+00:00",
+            3.0
+          ],
+          [
+            "2026-12-13T13:48:00+00:00",
+            3.1
+          ]
+        ],
+        "DoradoBet": [
+          [
+            "2026-12-13T11:41:00+00:00",
+            3.0
+          ],
+          [
+            "2026-12-13T11:43:00+00:00",
+            3.14
+          ],
+          [
+            "2026-12-13T11:44:00+00:00",
+            3.0
+          ],
+          [
+            "2026-12-13T11:52:00+00:00",
+            3.14
+          ],
+          [
+            "2026-12-13T11:53:00+00:00",
+            3.0
+          ],
+          [
+            "2026-12-13T11:54:00+00:00",
+            3.14
+          ],
+          [
+            "2026-12-13T14:39:00+00:00",
+            3.25
+          ],
+          [
+            "2026-12-13T14:40:00+00:00",
+            3.14
+          ],
+          [
+            "2026-12-13T16:09:00+00:00",
+            3.1
+          ],
+          [
+            "2026-12-13T20:11:00+00:00",
+            3.25
+          ],
+          [
+            "2026-12-13T21:13:00+00:00",
+            3.2
+          ],
+          [
+            "2026-12-13T21:14:00+00:00",
+            3.25
+          ],
+          [
+            "2026-12-13T21:15:00+00:00",
+            3.2
+          ],
+          [
+            "2026-12-13T21:20:00+00:00",
+            3.1
+          ],
+          [
+            "2026-12-13T21:22:00+00:00",
+            3.2
+          ],
+          [
+            "2026-12-13T21:23:00+00:00",
+            3.1
+          ],
+          [
+            "2026-12-13T21:30:00+00:00",
+            3.2
+          ],
+          [
+            "2026-12-13T21:34:00+00:00",
+            3.25
+          ],
+          [
+            "2026-12-13T21:36:00+00:00",
+            3.2
+          ],
+          [
+            "2026-12-13T21:37:00+00:00",
+            3.25
+          ]
+        ]
+      },
+      "2": {
+        "1xBet": [
+          [
+            "2026-12-08T23:57:00+00:00",
+            3.91
+          ],
+          [
+            "2026-12-09T01:38:00+00:00",
+            3.52
+          ],
+          [
+            "2026-12-09T04:31:00+00:00",
+            3.43
+          ],
+          [
+            "2026-12-09T04:35:00+00:00",
+            3.45
+          ],
+          [
+            "2026-12-10T03:03:00+00:00",
+            3.57
+          ],
+          [
+            "2026-12-10T12:40:00+00:00",
+            3.73
+          ],
+          [
+            "2026-12-10T12:58:00+00:00",
+            3.78
+          ],
+          [
+            "2026-12-10T13:07:00+00:00",
+            3.81
+          ],
+          [
+            "2026-12-10T14:30:00+00:00",
+            3.61
+          ],
+          [
+            "2026-12-13T08:23:00+00:00",
+            3.81
+          ],
+          [
+            "2026-12-13T17:16:00+00:00",
+            3.57
+          ],
+          [
+            "2026-12-13T20:10:00+00:00",
+            3.78
+          ],
+          [
+            "2026-12-13T21:16:00+00:00",
+            3.59
+          ],
+          [
+            "2026-12-13T21:34:00+00:00",
+            3.78
+          ],
+          [
+            "2026-12-13T21:56:00+00:00",
+            3.85
+          ]
+        ],
+        "Betano.pe": [
+          [
+            "2026-12-13T11:40:00+00:00",
+            4.15
+          ],
+          [
+            "2026-12-13T11:51:00+00:00",
+            4.05
+          ],
+          [
+            "2026-12-13T12:40:00+00:00",
+            3.75
+          ],
+          [
+            "2026-12-13T14:36:00+00:00",
+            3.7
+          ],
+          [
+            "2026-12-13T14:39:00+00:00",
+            3.75
+          ],
+          [
+            "2026-12-13T15:50:00+00:00",
+            3.8
+          ],
+          [
+            "2026-12-13T17:08:00+00:00",
+            3.85
+          ],
+          [
+            "2026-12-13T17:16:00+00:00",
+            3.9
+          ],
+          [
+            "2026-12-13T20:00:00+00:00",
+            3.85
+          ],
+          [
+            "2026-12-13T20:07:00+00:00",
+            3.95
+          ],
+          [
+            "2026-12-13T21:11:00+00:00",
+            3.8
+          ],
+          [
+            "2026-12-13T21:17:00+00:00",
+            3.85
+          ],
+          [
+            "2026-12-13T21:24:00+00:00",
+            3.8
+          ],
+          [
+            "2026-12-13T21:30:00+00:00",
+            3.9
+          ],
+          [
+            "2026-12-13T21:33:00+00:00",
+            4.05
+          ],
+          [
+            "2026-12-13T21:42:00+00:00",
+            4.15
+          ],
+          [
+            "2026-12-13T21:46:00+00:00",
+            4.25
+          ],
+          [
+            "2026-12-13T21:48:00+00:00",
+            4.15
+          ],
+          [
+            "2026-12-13T21:52:00+00:00",
+            3.95
+          ],
+          [
+            "2026-12-13T21:55:00+00:00",
+            3.9
+          ]
+        ],
+        "Betsson": [
+          [
+            "2026-12-10T13:33:00+00:00",
+            3.65
+          ],
+          [
+            "2026-12-10T14:28:00+00:00",
+            3.6
+          ],
+          [
+            "2026-12-10T14:33:00+00:00",
+            3.45
+          ],
+          [
+            "2026-12-10T23:23:00+00:00",
+            3.65
+          ],
+          [
+            "2026-12-11T08:53:00+00:00",
+            3.6
+          ],
+          [
+            "2026-12-12T02:03:00+00:00",
+            3.65
+          ],
+          [
+            "2026-12-12T02:08:00+00:00",
+            3.45
+          ],
+          [
+            "2026-12-12T04:43:00+00:00",
+            3.35
+          ],
+          [
+            "2026-12-12T06:23:00+00:00",
+            3.45
+          ],
+          [
+            "2026-12-12T13:53:00+00:00",
+            3.6
+          ],
+          [
+            "2026-12-12T16:13:00+00:00",
+            3.45
+          ],
+          [
+            "2026-12-13T08:48:00+00:00",
+            3.65
+          ],
+          [
+            "2026-12-13T08:58:00+00:00",
+            3.85
+          ],
+          [
+            "2026-12-13T12:43:00+00:00",
+            3.6
+          ],
+          [
+            "2026-12-13T20:13:00+00:00",
+            3.85
+          ],
+          [
+            "2026-12-13T21:13:00+00:00",
+            3.6
+          ],
+          [
+            "2026-12-13T21:33:00+00:00",
+            3.85
+          ],
+          [
+            "2026-12-13T21:43:00+00:00",
+            4.0
+          ],
+          [
+            "2026-12-13T21:53:00+00:00",
+            3.85
+          ],
+          [
+            "2026-12-13T21:58:00+00:00",
+            3.8
+          ]
+        ],
+        "CoolbetLATAM": [
+          [
+            "2026-12-09T17:27:00+00:00",
+            3.8
+          ],
+          [
+            "2026-12-10T02:29:00+00:00",
+            3.85
+          ],
+          [
+            "2026-12-11T14:01:00+00:00",
+            3.9
+          ],
+          [
+            "2026-12-13T13:48:00+00:00",
+            4.05
+          ]
+        ],
+        "DoradoBet": [
+          [
+            "2026-12-13T12:44:00+00:00",
+            3.8
+          ],
+          [
+            "2026-12-13T12:45:00+00:00",
+            3.5
+          ],
+          [
+            "2026-12-13T16:09:00+00:00",
+            3.6
+          ],
+          [
+            "2026-12-13T17:17:00+00:00",
+            3.75
+          ],
+          [
+            "2026-12-13T20:06:00+00:00",
+            3.6
+          ],
+          [
+            "2026-12-13T20:11:00+00:00",
+            3.66
+          ],
+          [
+            "2026-12-13T21:13:00+00:00",
+            3.5
+          ],
+          [
+            "2026-12-13T21:14:00+00:00",
+            3.66
+          ],
+          [
+            "2026-12-13T21:15:00+00:00",
+            3.5
+          ],
+          [
+            "2026-12-13T21:20:00+00:00",
+            3.6
+          ],
+          [
+            "2026-12-13T21:22:00+00:00",
+            3.5
+          ],
+          [
+            "2026-12-13T21:23:00+00:00",
+            3.6
+          ],
+          [
+            "2026-12-13T21:30:00+00:00",
+            3.5
+          ],
+          [
+            "2026-12-13T21:34:00+00:00",
+            3.8
+          ],
+          [
+            "2026-12-13T21:36:00+00:00",
+            3.5
+          ],
+          [
+            "2026-12-13T21:37:00+00:00",
+            3.8
+          ],
+          [
+            "2026-12-13T21:50:00+00:00",
+            4.0
+          ],
+          [
+            "2026-12-13T21:51:00+00:00",
+            3.8
+          ],
+          [
+            "2026-12-13T21:52:00+00:00",
+            4.0
+          ],
+          [
+            "2026-12-13T21:53:00+00:00",
+            3.8
+          ]
+        ]
+      }
+    }
+  },
+  "equipo": {
+    "busqueda": [
+      {
+        "nombre": "Alianza Lima",
+        "pais": "Perú",
+        "team_id": "tSWpiWmI"
+      },
+      {
+        "nombre": "Alianza Lima Sub-20",
+        "pais": "Perú",
+        "team_id": "Yu3NZGdD"
+      },
+      {
+        "nombre": "Alianza Lima F",
+        "pais": "Perú",
+        "team_id": "2wCee4dk"
+      }
+    ],
+    "ficha": {
+      "team_id": "tSWpiWmI",
+      "name": "Alianza Lima",
+      "full_name": "Club Alianza Lima",
+      "list_name": "Alianza Lima",
+      "sport": "football",
+      "country": "Perú",
+      "town": "Lima",
+      "venue": "Estadio Alejandro Villanueva",
+      "coach": "Guede Pablo",
+      "tournament": null,
+      "logo_url": "https://www.cuotasahora.com/proxy/serve/images/team-logo/Masculino/IaQblF9K-tE1csI3A.png",
+      "form": "L,W,W,D,W,L",
+      "over_2_5_pct": 33.0,
+      "btts_pct": 50.0,
+      "avg_goals_scored": 1.8,
+      "avg_goals_conceded": 0.8,
+      "team_url": "https://www.cuotasahora.com/football/team/alianza-lima/tSWpiWmI/",
+      "scraped_at": "2026-12-15T04:03:23.776557+00:00"
+    },
+    "partidos": [
+      {
+        "match_link": "https://www.cuotasahora.com/football/h2h/alianza-lima-tSWpiWmI/universitario-xhw3JTnU/#2320qqOp",
+        "kickoff_utc": "2026-12-13 22:00:00 UTC",
+        "tab": "results",
+        "home_team": "Alianza Lima",
+        "home_team_id": "tSWpiWmI",
+        "away_team": "Universitario",
+        "away_team_id": "xhw3JTnU",
+        "home_score": "1",
+        "away_score": "1",
+        "partial_results": "(0:0, 0:1, 6:5)",
+        "tournament": "Liga 1",
+        "league_url": "https://www.cuotasahora.com/football/peru/liga-1/",
+        "country": "Perú",
+        "sport": "football"
+      },
+      {
+        "match_link": "https://www.cuotasahora.com/football/h2h/alianza-lima-tSWpiWmI/universitario-xhw3JTnU/#WKBUl50N",
+        "kickoff_utc": "2026-12-08 23:00:00 UTC",
+        "tab": "results",
+        "home_team": "Universitario",
+        "home_team_id": "xhw3JTnU",
+        "away_team": "Alianza Lima",
+        "away_team_id": "tSWpiWmI",
+        "home_score": "0",
+        "away_score": "1",
+        "partial_results": "(0:0, 0:1)",
+        "tournament": "Liga 1",
+        "league_url": "https://www.cuotasahora.com/football/peru/liga-1/",
+        "country": "Perú",
+        "sport": "football"
+      },
+      {
+        "match_link": "https://www.cuotasahora.com/football/h2h/alianza-lima-tSWpiWmI/fc-cajamarca-0EDzFnkQ/#rJs43Ja5",
+        "kickoff_utc": "2026-11-21 20:30:00 UTC",
+        "tab": "results",
+        "home_team": "Alianza Lima",
+        "home_team_id": "tSWpiWmI",
+        "away_team": "FC Cajamarca",
+        "away_team_id": "0EDzFnkQ",
+        "home_score": "5",
+        "away_score": "0",
+        "partial_results": "(1:0, 4:0)",
+        "tournament": "Liga 1",
+        "league_url": "https://www.cuotasahora.com/football/peru/liga-1/",
+        "country": "Perú",
+        "sport": "football"
+      },
+      {
+        "match_link": "https://www.cuotasahora.com/football/h2h/alianza-lima-tSWpiWmI/los-chankas-hfMxvE6a/#jR3ytP1s",
+        "kickoff_utc": "2026-11-08 18:00:00 UTC",
+        "tab": "results",
+        "home_team": "Los Chankas",
+        "home_team_id": "hfMxvE6a",
+        "away_team": "Alianza Lima",
+        "away_team_id": "tSWpiWmI",
+        "home_score": "1",
+        "away_score": "1",
+        "partial_results": "(0:0, 1:1)",
+        "tournament": "Liga 1",
+        "league_url": "https://www.cuotasahora.com/football/peru/liga-1/",
+        "country": "Perú",
+        "sport": "football"
+      },
+      {
+        "match_link": "https://www.cuotasahora.com/football/h2h/alianza-lima-tSWpiWmI/cienciano-82OXAD3n/#OhV0oQMM",
+        "kickoff_utc": "2026-11-04 01:00:00 UTC",
+        "tab": "results",
+        "home_team": "Alianza Lima",
+        "home_team_id": "tSWpiWmI",
+        "away_team": "Cienciano",
+        "away_team_id": "82OXAD3n",
+        "home_score": "1",
+        "away_score": "0",
+        "partial_results": "(0:0, 1:0)",
+        "tournament": "Liga 1",
+        "league_url": "https://www.cuotasahora.com/football/peru/liga-1/",
+        "country": "Perú",
+        "sport": "football"
+      },
+      {
+        "match_link": "https://www.cuotasahora.com/football/h2h/alianza-lima-tSWpiWmI/sporting-cristal-rVwaK9XN/#2oktM9gB",
+        "kickoff_utc": "2026-10-29 20:30:00 UTC",
+        "tab": "results",
+        "home_team": "Sporting Cristal",
+        "home_team_id": "rVwaK9XN",
+        "away_team": "Alianza Lima",
+        "away_team_id": "tSWpiWmI",
+        "home_score": "3",
+        "away_score": "2",
+        "partial_results": "(2:2, 1:0)",
+        "tournament": "Liga 1",
+        "league_url": "https://www.cuotasahora.com/football/peru/liga-1/",
+        "country": "Perú",
+        "sport": "football"
+      },
+      {
+        "match_link": "https://www.cuotasahora.com/football/h2h/alianza-lima-tSWpiWmI/moquegua-OtSVKjtb/#EmyS7JY0",
+        "kickoff_utc": "2026-10-25 18:15:00 UTC",
+        "tab": "results",
+        "home_team": "Moquegua",
+        "home_team_id": "OtSVKjtb",
+        "away_team": "Alianza Lima",
+        "away_team_id": "tSWpiWmI",
+        "home_score": "0",
+        "away_score": "1",
+        "partial_results": "(0:0, 0:1)",
+        "tournament": "Liga 1",
+        "league_url": "https://www.cuotasahora.com/football/peru/liga-1/",
+        "country": "Perú",
+        "sport": "football"
+      },
+      {
+        "match_link": "https://www.cuotasahora.com/football/h2h/alianza-lima-tSWpiWmI/atletico-grau-6o4srhvP/#KK882OdL",
+        "kickoff_utc": "2026-10-18 01:30:00 UTC",
+        "tab": "results",
+        "home_team": "Alianza Lima",
+        "home_team_id": "tSWpiWmI",
+        "away_team": "Grau",
+        "away_team_id": "6o4srhvP",
+        "home_score": "3",
+        "away_score": "1",
+        "partial_results": "(1:1, 2:0)",
+        "tournament": "Liga 1",
+        "league_url": "https://www.cuotasahora.com/football/peru/liga-1/",
+        "country": "Perú",
+        "sport": "football"
+      },
+      {
+        "match_link": "https://www.cuotasahora.com/football/h2h/alianza-lima-tSWpiWmI/cusco-fc-zDuHd68m/#QPinjf7b",
+        "kickoff_utc": "2026-10-11 23:30:00 UTC",
+        "tab": "results",
+        "home_team": "Cusco",
+        "home_team_id": "zDuHd68m",
+        "away_team": "Alianza Lima",
+        "away_team_id": "tSWpiWmI",
+        "home_score": "1",
+        "away_score": "2",
+        "partial_results": "(0:1, 1:1)",
+        "tournament": "Liga 1",
+        "league_url": "https://www.cuotasahora.com/football/peru/liga-1/",
+        "country": "Perú",
+        "sport": "football"
+      },
+      {
+        "match_link": "https://www.cuotasahora.com/football/h2h/alianza-lima-tSWpiWmI/palestino-U35cjf75/#vsXgh0UF",
+        "kickoff_utc": "2026-10-01 01:00:00 UTC",
+        "tab": "results",
+        "home_team": "Alianza Lima (Per)",
+        "home_team_id": "tSWpiWmI",
+        "away_team": "Palestino (Chi)",
+        "away_team_id": "U35cjf75",
+        "home_score": "1",
+        "away_score": "2",
+        "partial_results": "(1:2, 0:0)",
+        "tournament": "Amistosos de Clubs",
+        "league_url": "https://www.cuotasahora.com/football/world/amistosos-de-clubs/",
+        "country": "Mundial",
+        "sport": "football"
+      }
+    ]
+  },
+  "comunidad": {
+    "partido": "Alianza Lima vs Universitario",
+    "resultado": "1-1",
+    "votos": {
+      "1": 60,
+      "X": 40,
+      "2": 0
+    },
+    "mercado": {
+      "1": 0.463758951308301,
+      "X": 0.2934832766488353,
+      "2": 0.24275777204286378
+    }
+  },
+  "alias": {
+    "n_alias": 8,
+    "ejemplos": [
+      {
+        "entrada": "Club Alianza Lima",
+        "normalizado": "alianza lima",
+        "exacto": "Alianza Lima",
+        "candidatos": [],
+        "comparaciones_bk": 0
+      },
+      {
+        "entrada": "ALIANZA LIMA FC",
+        "normalizado": "alianza lima",
+        "exacto": "Alianza Lima",
+        "candidatos": [],
+        "comparaciones_bk": 0
+      },
+      {
+        "entrada": "Alianza Lma",
+        "normalizado": "alianza lma",
+        "exacto": null,
+        "candidatos": [
+          "Alianza Lima (a 1)"
+        ],
+        "comparaciones_bk": 1
+      },
+      {
+        "entrada": "Universitareo",
+        "normalizado": "universitareo",
+        "exacto": null,
+        "candidatos": [
+          "Universitario (a 1)"
+        ],
+        "comparaciones_bk": 5
+      },
+      {
+        "entrada": "Sportin Cristal",
+        "normalizado": "sportin cristal",
+        "exacto": null,
+        "candidatos": [
+          "Sporting Cristal (a 1)"
+        ],
+        "comparaciones_bk": 5
+      },
+      {
+        "entrada": "Melgar",
+        "normalizado": "melgar",
+        "exacto": "Melgar",
+        "candidatos": [],
+        "comparaciones_bk": 0
+      }
+    ]
+  }
+}

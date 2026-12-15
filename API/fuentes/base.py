@@ -34,6 +34,18 @@ class Cuota:
     casa: str  # casa de apuestas
     resultado: str  # p. ej. "1", "X", "2", "odds_over"
     decimal: float
+    bloqueada: bool = False  # la casa ya no la ofrece (la fuente la muestra tachada)
+
+
+@dataclass(frozen=True)
+class Movimiento:
+    """Un punto del historial de una cuota: qué valía en cierto momento."""
+
+    submercado: str
+    casa: str
+    resultado: str
+    hora_utc: datetime
+    decimal: float
 
 
 @dataclass
@@ -50,6 +62,7 @@ class Partido:
     url: str
     origen: Origen
     cuotas: list[Cuota] = field(default_factory=list)
+    historial: list[Movimiento] = field(default_factory=list)
 
     @property
     def jugado(self) -> bool:

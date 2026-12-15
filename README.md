@@ -32,6 +32,7 @@ Version5/
 │   │   └── latencia.py     medición de extremo a extremo (RNF-01)
 │   ├── plataforma/cuentas.py usuarios, saldo, apuestas simuladas, liquidación y correcciones
 │   ├── web/app.html        página /app de la plataforma
+│   ├── web/favicon.svg     ícono de la pestaña (/favicon.ico)
 │   ├── usuarios.py         listar usuarios y nombrar administradores
 │   ├── programador.py      cola de consultas con montículo (heapq)
 │   ├── experimentos.py     informe de la secc. 10: cada estructura contra su versión ingenua
@@ -247,6 +248,28 @@ enlace con `/app` al final.
 - Solo funciona mientras la laptop, el servidor y el túnel estén prendidos.
 - Mientras el túnel esté abierto, cualquiera con el enlace puede registrarse. Se cierra con Ctrl+C.
 - La plataforma es una simulación con créditos ficticios y solo para mayores de 18 años; la página lo avisa.
+
+**Alternativa: localhost.run.** Si el túnel de Cloudflare falla (ver abajo), funciona con el SSH que ya trae
+Windows, sin instalar nada:
+
+```powershell
+ssh -o ServerAliveInterval=30 -R 80:127.0.0.1:8000 nokey@localhost.run
+```
+
+Muestra un enlace `https://….lhr.life`; igual que antes, se entra con `/app` al final. La opción
+`ServerAliveInterval=30` hace falta: sin ella la conexión se corta con «tunnel activity timeout». El plan
+gratuito es lento y el enlace también cambia en cada conexión.
+
+### Solución de problemas (probado el 15-12-2026)
+
+| Qué pasó | Causa | Qué hacer |
+|---|---|---|
+| `cloudflared : El término 'cloudflared' no se reconoce…` | La terminal se abrió antes de instalarlo y no ve el nuevo PATH. En la terminal de VS Code no basta con abrir otra pestaña. | Cerrar VS Code por completo y volver a abrirlo, o usar la ruta completa `& "C:\Program Files (x86)\cloudflared\cloudflared.exe" tunnel --url http://127.0.0.1:8000`. |
+| El enlace `trycloudflare.com` da `DNS_PROBE_FINISHED_NXDOMAIN`, también en el celular con datos | El nombre del túnel rápido no llegó a publicarse o tardó en propagarse; no es un problema de la red de quien entra. | Esperar un minuto y recargar; si sigue, reiniciar el túnel para obtener otro enlace. |
+| Al reiniciar, Cloudflare responde `429 Too Many Requests` | Los túneles rápidos sin cuenta tienen un límite de creaciones seguidas. | Esperar unos minutos antes de reintentar, o usar localhost.run. |
+| localhost.run se cierra con `tunnel activity timeout` | La conexión SSH queda inactiva y el servicio la corta. | Agregar `-o ServerAliveInterval=30`, como en el comando de arriba. |
+| El registro del servidor muestra `GET /favicon.ico 404` | El navegador pide el ícono de la pestaña. | Ya corregido: el servidor sirve `API/web/favicon.svg`. |
+| Los compañeros no entran con `http://127.0.0.1:8000` | `127.0.0.1` siempre es la propia computadora de quien lo abre. | Compartir el enlace del túnel, nunca `127.0.0.1`. |
 
 Más adelante se piensa pasar a un servidor 24/7 con dominio propio (candidato `kanchaperu.com`).
 

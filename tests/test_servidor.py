@@ -146,6 +146,13 @@ def test_fuentes_y_uso(entorno):
     assert uso["key_name"] == "pruebas" and uso["total_requests"] == 2 and uso["limit_per_minute"] == 120
 
 
+def test_pagina_e_icono_sin_clave(entorno):
+    cliente, _, _ = entorno
+    icono = cliente.get("/favicon.ico", headers={"X-API-Key": ""})
+    assert icono.status_code == 200 and icono.headers["content-type"].startswith("image/svg+xml")
+    assert 'rel="icon"' in cliente.get("/app").text
+
+
 def test_limite_de_peticiones_con_cubeta(entorno):
     cliente, _, reloj = entorno
     cliente.app.state.cubeta = CubetaFichas(capacidad=5, por_minuto=60, reloj=reloj)

@@ -294,7 +294,9 @@ class OddsPortalSelectors:
     # class regex: soupsieve matches class tokens exactly. See gotchas §18.
     ODDS_BLOCKED_SELECTOR = ".line-through"
     # Match the tooltip header by class: its text is localized on regional mirrors.
-    ODDS_MOVEMENT_HEADER = "h3.font-semibold.uppercase.leading-6"
+    # Cambio del proyecto (Version5): en diciembre de 2026 el tooltip cambió y su título ("Cuotas actuales")
+    # pasó a ser un div dentro de [role="tooltip"]. Se aceptan las dos formas.
+    ODDS_MOVEMENT_HEADER = 'h3.font-semibold.uppercase.leading-6, [role="tooltip"] div.font-bold.uppercase'
 
     # Submarket name — BeautifulSoup class
     SUBMARKET_CLEAN_NAME_CLASS = "max-sm:hidden"

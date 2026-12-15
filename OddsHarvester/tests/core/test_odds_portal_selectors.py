@@ -219,9 +219,23 @@ def test_period_scope_code_of_an_unknown_period_is_none():
 def test_odds_movement_header_is_language_independent():
     # Header text is i18n-translated on localized mirrors; match by class, not text.
     selector = OddsPortalSelectors.ODDS_MOVEMENT_HEADER
-    assert selector == "h3.font-semibold.uppercase.leading-6"
+    assert "h3.font-semibold.uppercase.leading-6" in selector
     assert ":text(" not in selector
     assert "Odds movement" not in selector
+    assert "Cuotas actuales" not in selector
+
+
+def test_odds_movement_header_finds_the_december_2026_tooltip():
+    """Cambio del proyecto: el tooltip nuevo titula con un div dentro de [role=tooltip]."""
+    from bs4 import BeautifulSoup
+
+    html = (
+        '<div role="tooltip"><div class="flex w-max flex-col gap-2">'
+        '<div class="text-[10px] font-bold uppercase">Cuotas actuales</div>'
+        '<div class="flex flex-row gap-3"></div></div></div>'
+    )
+    header = BeautifulSoup(html, "html.parser").select_one(OddsPortalSelectors.ODDS_MOVEMENT_HEADER)
+    assert header is not None and header.get_text() == "Cuotas actuales"
 
 
 class TestRedesignSelectors:

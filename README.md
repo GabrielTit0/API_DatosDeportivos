@@ -218,6 +218,38 @@ Reproduce un partido, lo sigue por WebSocket, corta la conexión a propósito y 
 Escribe `datos/latencia.json`. En esta PC: p50 de 15 ms y p95 de 279 ms en 249 mensajes, sin mensajes
 perdidos ni repetidos al reconectar.
 
+## Compartir Kancha por internet (túnel temporal)
+
+Para que otras personas entren a la plataforma desde cualquier red, sin servidor ni dominio, se usa un túnel
+gratuito de Cloudflare. No hace falta crear cuenta ni cambiar el código: el servidor sigue escuchando solo en
+`127.0.0.1` y la página `/app` ya usa `https` y `wss` cuando se abre por el túnel.
+
+Instalar una sola vez (luego cerrar y volver a abrir PowerShell):
+
+```powershell
+winget install --id Cloudflare.cloudflared
+```
+
+Cada vez que se quiera mostrar, con dos ventanas de PowerShell en la carpeta Version5:
+
+```powershell
+.venv\Scripts\python -m API.servidor
+```
+
+```powershell
+cloudflared tunnel --url http://127.0.0.1:8000
+```
+
+La segunda ventana muestra un enlace como `https://palabras-al-azar.trycloudflare.com`. Los demás entran a ese
+enlace con `/app` al final.
+
+- El enlace cambia cada vez que se reinicia el túnel, así que hay que volver a compartirlo.
+- Solo funciona mientras la laptop, el servidor y el túnel estén prendidos.
+- Mientras el túnel esté abierto, cualquiera con el enlace puede registrarse. Se cierra con Ctrl+C.
+- La plataforma es una simulación con créditos ficticios y solo para mayores de 18 años; la página lo avisa.
+
+Más adelante se piensa pasar a un servidor 24/7 con dominio propio (candidato `kanchaperu.com`).
+
 ## Demo
 
 ```powershell

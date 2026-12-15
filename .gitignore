@@ -12,3 +12,6 @@ datos/crudos/
 # Grabaciones HAR de las pruebas de integración de OddsHarvester (273 MB).
 # Las pruebas unitarias no las necesitan; las de integración se desactivan por defecto.
 OddsHarvester/tests/integration/fixtures/
+
+# Base de datos local de la API (se crea con python -m API.recolector)
+*.db

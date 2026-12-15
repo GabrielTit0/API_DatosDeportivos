@@ -1,0 +1,31 @@
+"""Base de datos de la API (SQLite por ahora; mismas tablas que el capítulo 7 del documento)."""
+
+from __future__ import annotations
+
+import os
+import sqlite3
+from pathlib import Path
+
+RUTA_POR_DEFECTO = Path(os.environ.get("API_DB", "datos/api.db"))
+_ESQUEMA = Path(__file__).with_name("esquema.sql")
+
+LIGAS = [
+    # id de OddsHarvester, nombre, país, nivel
+    ("peru-liga-1", "Liga 1", "Perú", 1),
+]
+
+
+def conectar(ruta: str | Path | None = None) -> sqlite3.Connection:
+    """Abre la base (la crea si no existe) con filas accesibles por nombre de columna."""
+    ruta = Path(ruta or RUTA_POR_DEFECTO)
+    if str(ruta) != ":memory:":
+        ruta.parent.mkdir(parents=True, exist_ok=True)
+    con = sqlite3.connect(ruta, check_same_thread=False)
+    con.row_factory = sqlite3.Row
+    con.execute("PRAGMA foreign_keys = ON")
+    con.executescript(_ESQUEMA.read_text(encoding="utf-8"))
+    con.executemany(
+        "INSERT OR IGNORE INTO leagues (id, nombre, pais, nivel, temporada_actual) VALUES (?, ?, ?, ?, 'current')", LIGAS
+    )
+    con.commit()
+    return con

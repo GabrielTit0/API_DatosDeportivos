@@ -100,6 +100,8 @@ class OddsHarvesterFuente(Fuente):
         self.zona = zona
         self.espejo = espejo
         self.opciones = opciones
+        # Respuestas originales de esta instancia, para que el recolector las guarde en raw_payloads.
+        self.crudos: list[dict[str, Any]] = []
 
     # ----------------------------------------------------------- interfaz Fuente
     async def proximos_partidos(self, liga: str, mercados: list[str] | None = None) -> list[Partido]:
@@ -187,22 +189,29 @@ class OddsHarvesterFuente(Fuente):
         )
         if resultado is None:
             raise RuntimeError(f"OddsHarvester no pudo completar '{comando}' (revisa el log).")
-        if guardar and self.carpeta_crudos is not None:
+        if guardar:
             self._guardar_crudo(comando, parametros, resultado.success)
         return resultado.success
 
     def _guardar_crudo(self, comando: str, parametros: dict[str, Any], filas: list[dict[str, Any]]) -> None:
-        self.carpeta_crudos.mkdir(parents=True, exist_ok=True)
         ahora = datetime.now(UTC)
-        archivo = self.carpeta_crudos / f"{ahora:%Y%m%dT%H%M%S%fZ}_{comando}.json"
         contenido = {
             "fuente": self.nombre,
             "version": oddsharvester.__version__,
+            "comando": comando,
             "obtenido_utc": ahora.isoformat(),
             "parametros": parametros,
             "filas": filas,
         }
-        archivo.write_text(json.dumps(contenido, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
+        self.crudos.append(contenido)
+        if self.carpeta_crudos is not None:
+            self.carpeta_crudos.mkdir(parents=True, exist_ok=True)
+            archivo = self.carpeta_crudos / f"{ahora:%Y%m%dT%H%M%S%fZ}_{comando}.json"
+            archivo.write_text(json.dumps(contenido, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
+
+    def desde_crudo(self, crudo: dict[str, Any], liga: str) -> Partido:
+        """Rehace un Partido desde una fila guardada (para reprocesar sin internet, RF-04)."""
+        return self._a_partido(crudo, liga)
 
     def _a_partido(self, crudo: dict[str, Any], liga: str) -> Partido:
         origen = Origen(

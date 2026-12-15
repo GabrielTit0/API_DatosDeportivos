@@ -16,14 +16,19 @@ Version5/
 │   │   ├── base.py                  interfaz Fuente + Partido, Cuota, Movimiento, Origen
 │   │   ├── oddsharvester_fuente.py  adaptador: llama a OddsHarvester desde Python
 │   │   └── __init__.py              fábrica crear_fuente("oddsharvester")
+│   ├── db/                 base de datos: esquema.sql (tablas del cap. 7) y repositorio.py (todo el SQL)
+│   ├── servidor/           API REST v1 con FastAPI: app.py, esquemas.py, seguridad.py (cubeta de fichas)
+│   ├── recolector.py       fuente -> base de datos (collector_runs, raw_payloads, odds_history)
+│   ├── claves.py           crear, listar y desactivar claves X-API-Key
 │   ├── analisis.py         mejor cuota, margen de cada casa, probabilidades, historial
 │   ├── normalizacion.py    alias de equipos: tabla hash + árbol BK (Levenshtein)
 │   ├── demo.py             demo completa (consola)
 │   ├── demo_html.py        página de la demo
 │   └── prueba_liga1.py     primera prueba con la Liga 1
-├── tests/test_api.py       pruebas sin red de API/
+├── tests/                  pruebas sin red: test_api.py (fuentes y análisis), test_servidor.py (base y API)
 └── datos/
     ├── crudos/             respuesta original de cada consulta (RF-04), no se sube
+    ├── api.db              base SQLite de la API, no se sube
     ├── demo.json           informe de la última demo
     ├── demo.html           página para presentar
     └── liga1_resultados.json
@@ -33,11 +38,53 @@ Version5/
 
 ```powershell
 uv venv --python 3.12 .venv
-$env:VIRTUAL_ENV = "$PWD\.venv"; uv pip install -e .\OddsHarvester "playwright==1.65.2" pytest pytest-asyncio boto3
+$env:VIRTUAL_ENV = "$PWD\.venv"; uv pip install -e .\OddsHarvester "playwright==1.65.2" pytest pytest-asyncio boto3 fastapi "uvicorn[standard]" httpx
 ```
 
 `-e` (editable) hace que cualquier cambio en `OddsHarvester/src` se use de inmediato, sin reinstalar.
 Playwright queda en 1.65.2 para usar el Chromium que ya está descargado en esta PC.
+
+## API REST (fase 3)
+
+Tres pasos, desde la carpeta Version5:
+
+```powershell
+.venv\Scripts\python -m API.recolector --partidos 12 --historial 2
+```
+
+```powershell
+.venv\Scripts\python -m API.claves crear "Grupo 2"
+```
+
+```powershell
+.venv\Scripts\python -m API.servidor
+```
+
+1. El recolector trae partidos y cuotas y los guarda en `datos/api.db`. Sin internet, `--desde-crudos` carga
+   las respuestas ya guardadas en `datos/crudos/`. Volver a correrlo no duplica nada: solo agrega cuotas que cambiaron.
+2. `claves crear` muestra una clave una sola vez (en la base solo queda su hash SHA-256).
+3. El servidor queda en http://127.0.0.1:8000. En http://127.0.0.1:8000/docs se prueban todas las rutas:
+   botón **Authorize**, pegar la clave, y **Try it out** en cada ruta.
+
+| Ruta | Qué devuelve |
+|---|---|
+| `GET /v1/leagues` | Ligas disponibles |
+| `GET /v1/leagues/{id}/matches` | Partidos, filtrables por `date_from`, `date_to`, `status` (NS, FT) y `team_id`; paginados con `limit` y `cursor` |
+| `GET /v1/matches/{id}` | Detalle, marcador y mercados disponibles |
+| `GET /v1/matches/{id}/odds?market=1x2` | Cuota vigente de cada casa, mejor cuota, probabilidad implícita, margen y arbitraje |
+| `GET /v1/matches/{id}/odds/history` | Historial de un mercado, filtrable por casa y por hora |
+| `GET /v1/teams?q=` | Búsqueda de equipos: alias exacto, prefijo y aproximada con árbol BK |
+| `GET /v1/sources` | Fuentes, si son de prototipo y su última ejecución |
+| `GET /v1/me/usage` | Consumo y límite de tu clave |
+| `GET /salud` | Estado del servicio (sin clave) |
+
+Reglas del capítulo 8 que ya cumple: cabecera `X-API-Key`; 120 peticiones por minuto con cubeta de fichas y
+cabeceras `RateLimit-*` (429 con `Retry-After` al pasarse); horas en UTC; cuotas decimales; origen en cada
+respuesta (`provenance`); errores con `codigo`, `mensaje` y `detalle`.
+
+Base de datos: SQLite por ahora, porque esta PC no tiene Docker ni PostgreSQL. Las tablas son las del capítulo 7
+(`API/db/esquema.sql`), así que pasar a PostgreSQL solo cambia la conexión. Todavía no incluye Redis, Celery,
+WebSocket, señales de valor, usuarios ni apuestas (fases 4 y 5).
 
 ## Demo
 
@@ -62,7 +109,7 @@ Primera prueba, más corta: `.venv\Scripts\python -m API.prueba_liga1`.
 
 ## Pruebas
 
-Pruebas de API/ (sin red):
+Pruebas de API/ y del servidor (sin red):
 
 ```powershell
 .venv\Scripts\python -m pytest -q tests

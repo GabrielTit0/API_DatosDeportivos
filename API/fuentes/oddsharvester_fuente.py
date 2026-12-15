@@ -147,6 +147,40 @@ class OddsHarvesterFuente(Fuente):
         resultado = await run_teams([team_id], **self._navegador())
         return resultado.success[0] if resultado.success else None
 
+    async def resultados_temporada(
+        self, liga: str, equipo_inicial: str, ruta_liga: str = "/peru/liga-1/", anio: int = 2026, paginas: int = 3
+    ) -> list[Partido]:
+        """Todos los resultados de la temporada, sin cuotas, recorriendo los equipos en anchura (BFS).
+
+        La búsqueda de un equipo da sus últimos partidos con marcador y los ids de los rivales; cada rival
+        nuevo de la misma liga entra a la cola. Así no hace falta conocer la lista de equipos de antemano.
+        Es mucho más rápido que abrir cada partido: 20 resultados por página.
+        """
+        from collections import deque
+
+        vistos, cola = {equipo_inicial}, deque([equipo_inicial])
+        partidos: dict[str, Partido] = {}
+        while cola:
+            filas = await self.partidos_de_equipo(cola.popleft(), paginas)
+            self._guardar_crudo("search_team", {"liga": liga}, filas)
+            for f in filas:
+                if ruta_liga not in (f.get("league_url") or "") or not (f.get("kickoff_utc") or "").startswith(str(anio)):
+                    continue
+                for rival in (f.get("home_team_id"), f.get("away_team_id")):
+                    if rival and rival not in vistos:
+                        vistos.add(rival)
+                        cola.append(rival)
+                if f.get("home_score") in (None, "") or f.get("tab") != "results":
+                    continue
+                crudo = {
+                    "scraped_date": None, "match_date": f["kickoff_utc"], "season": "current",
+                    "match_link": f["match_link"], "home_team": f["home_team"], "away_team": f["away_team"],
+                    "home_score": f["home_score"], "away_score": f["away_score"],
+                }
+                partido = self._a_partido(crudo, liga)
+                partidos[partido.url.split("#")[-1]] = partido
+        return sorted(partidos.values(), key=lambda p: p.inicio_utc or datetime.min.replace(tzinfo=UTC))
+
     async def comunidad(self, enlace: str) -> dict[str, Any]:
         """Votos de los usuarios de OddsPortal para cada resultado de un partido."""
         return await run_match_community(enlace, **self._navegador())

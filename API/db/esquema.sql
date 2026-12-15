@@ -108,3 +108,32 @@ CREATE TABLE IF NOT EXISTS api_keys (
     peticiones  INTEGER NOT NULL DEFAULT 0,
     ultimo_uso  TEXT
 );
+
+-- Fase 4: motor de valor. Son datos derivados: se recalculan desde odds_history y matches
+-- cada vez que corre API.valor.procesador, así que cada cálculo reemplaza al anterior.
+CREATE TABLE IF NOT EXISTS model_fits (
+    id           INTEGER PRIMARY KEY,
+    league_id    TEXT NOT NULL REFERENCES leagues(id),
+    modelo       TEXT NOT NULL,                 -- "dixon-coles"
+    hasta_utc    TEXT NOT NULL,                 -- solo usa partidos anteriores a esta hora
+    partidos     INTEGER NOT NULL,
+    parametros   TEXT NOT NULL,                 -- JSON: mu, ventaja_local, rho, ataque, defensa
+    calculado_utc TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS value_signals (
+    id            INTEGER PRIMARY KEY,
+    tipo          TEXT NOT NULL CHECK (tipo IN ('arbitrage', 'ev', 'alert')),
+    match_id      INTEGER NOT NULL REFERENCES matches(id),
+    market_id     INTEGER NOT NULL REFERENCES markets(id),
+    bookmaker_id  INTEGER REFERENCES bookmakers(id),   -- NULL en arbitraje (mezcla casas)
+    resultado     TEXT,                                -- NULL en arbitraje (todos los resultados)
+    detectada_utc TEXT NOT NULL,
+    hasta_utc     TEXT,                                -- fin de la alerta o del arbitraje
+    valor         REAL NOT NULL,                       -- ganancia, EV o variación, según el tipo
+    detalle       TEXT NOT NULL,                       -- JSON con los números que la explican
+    model_fit_id  INTEGER REFERENCES model_fits(id),
+    calculado_utc TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS ix_senales_tipo_hora ON value_signals (tipo, detectada_utc);
+CREATE INDEX IF NOT EXISTS ix_senales_partido ON value_signals (match_id);

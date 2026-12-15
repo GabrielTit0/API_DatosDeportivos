@@ -18,6 +18,14 @@ Version5/
 │   │   └── __init__.py              fábrica crear_fuente("oddsharvester")
 │   ├── db/                 base de datos: esquema.sql (tablas del cap. 7) y repositorio.py (todo el SQL)
 │   ├── servidor/           API REST v1 con FastAPI: app.py, esquemas.py, seguridad.py (cubeta de fichas)
+│   ├── valor/              motor de valor (fase 4)
+│   │   ├── cuotas.py       mejor cuota incremental, arbitraje, Shin, valor esperado, Kelly
+│   │   ├── alertas.py      ventana con dos colas dobles monótonas
+│   │   ├── modelo.py       modelo de goles de Poisson con corrección de Dixon y Coles
+│   │   └── procesador.py   base de datos -> value_signals y model_fits
+│   ├── programador.py      cola de consultas con montículo (heapq)
+│   ├── experimentos.py     informe de la secc. 10: cada estructura contra su versión ingenua
+│   ├── experimentos_html.py página del informe
 │   ├── recolector.py       fuente -> base de datos (collector_runs, raw_payloads, odds_history)
 │   ├── claves.py           crear, listar y desactivar claves X-API-Key
 │   ├── analisis.py         mejor cuota, margen de cada casa, probabilidades, historial
@@ -25,12 +33,14 @@ Version5/
 │   ├── demo.py             demo completa (consola)
 │   ├── demo_html.py        página de la demo
 │   └── prueba_liga1.py     primera prueba con la Liga 1
-├── tests/                  pruebas sin red: test_api.py (fuentes y análisis), test_servidor.py (base y API)
+├── tests/                  pruebas sin red: test_api.py, test_servidor.py y test_valor.py
 └── datos/
     ├── crudos/             respuesta original de cada consulta (RF-04), no se sube
     ├── api.db              base SQLite de la API, no se sube
     ├── demo.json           informe de la última demo
     ├── demo.html           página para presentar
+    ├── experimentos.json   medidas del informe de experimentos
+    ├── experimentos.html   informe de experimentos con gráficos
     └── liga1_resultados.json
 ```
 
@@ -38,7 +48,7 @@ Version5/
 
 ```powershell
 uv venv --python 3.12 .venv
-$env:VIRTUAL_ENV = "$PWD\.venv"; uv pip install -e .\OddsHarvester "playwright==1.65.2" pytest pytest-asyncio boto3 fastapi "uvicorn[standard]" httpx
+$env:VIRTUAL_ENV = "$PWD\.venv"; uv pip install -e .\OddsHarvester "playwright==1.65.2" pytest pytest-asyncio boto3 fastapi "uvicorn[standard]" httpx scipy
 ```
 
 `-e` (editable) hace que cualquier cambio en `OddsHarvester/src` se use de inmediato, sin reinstalar.
@@ -84,7 +94,51 @@ respuesta (`provenance`); errores con `codigo`, `mensaje` y `detalle`.
 
 Base de datos: SQLite por ahora, porque esta PC no tiene Docker ni PostgreSQL. Las tablas son las del capítulo 7
 (`API/db/esquema.sql`), así que pasar a PostgreSQL solo cambia la conexión. Todavía no incluye Redis, Celery,
-WebSocket, señales de valor, usuarios ni apuestas (fases 4 y 5).
+WebSocket, usuarios ni apuestas (fase 5).
+
+## Motor de valor (fase 4)
+
+Dos pasos más, después de los de la API:
+
+```powershell
+.venv\Scripts\python -m API.recolector --temporada
+```
+
+```powershell
+.venv\Scripts\python -m API.valor.procesador
+```
+
+1. `--temporada` trae los resultados de toda la temporada (310 partidos de 2026, sin cuotas) en unos 25 minutos.
+   Empieza por un equipo y recorre a sus rivales en anchura (BFS), así que no necesita la lista de equipos.
+2. El procesador vuelve a recorrer el historial de cada mercado en orden de hora, como si llegara en vivo, y guarda
+   las señales en `value_signals`:
+   - **Arbitraje:** la suma S de 1/mejor cuota baja de 1. Guarda desde cuándo, hasta cuándo, la ganancia
+     segura (1/S − 1) y cuánto apostar a cada resultado.
+   - **Alerta de movimiento:** en una ventana de 10 minutos, (máx − mín)/mín supera el 8 % (`--minutos`, `--umbral`).
+   - **Valor esperado (+EV):** el modelo de Dixon y Coles da una probabilidad p y la mejor cuota c cumple
+     p·c − 1 ≥ 5 % (`--ev`). Para cada partido el modelo se ajusta solo con los partidos jugados antes,
+     así un partido ya jugado se evalúa como si no se supiera el resultado, y la señal dice si acertó.
+
+| Ruta | Qué devuelve |
+|---|---|
+| `GET /v1/signals?type=arbitrage\|ev\|alert` | Señales, filtrables por `match_id`, paginadas con `limit` y `cursor` |
+| `GET /v1/matches/{id}/prediction?market=1x2` | Probabilidad del modelo frente a la del mercado (proporcional y Shin), goles esperados, marcador más probable, valor esperado y Kelly |
+| `GET /v1/leagues/{id}/ratings` | Ataque, defensa y fuerza de cada equipo, y la ventaja de local |
+
+El modelo es sencillo: una sola ventaja de local para toda la liga y sin otros datos que los goles.
+Sus señales +EV dicen dónde el modelo y el mercado no coinciden, no que la apuesta vaya a ganar.
+HPI y xG no se incluyen porque OddsHarvester no entrega estadísticas por partido.
+
+### Informe de experimentos
+
+```powershell
+.venv\Scripts\python -m API.experimentos
+```
+
+Mide cada estructura contra su versión ingenua con n = 10², 10³, 10⁴ y 10⁵ (unos 2 minutos; `--rapido` solo
+llega a 10³) y escribe `datos/experimentos.html`, con un gráfico log-log y una tabla por experimento: alias exacto,
+alias aproximado (árbol BK), historial con y sin índice, mejor cuota, arbitraje, ventana de alertas, montículo
+de consultas y límite de peticiones.
 
 ## Demo
 

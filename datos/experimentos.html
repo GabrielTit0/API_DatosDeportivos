@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informe de experimentos: estructuras de datos</title><style>
+.viz-root { color-scheme: light; --surface-1:#ffffff; --surface-2:#f6f6f4; --text-primary:#191919;
+  --text-secondary:#666666; --grid:#e6e6e6; --series-1:#257de0; --series-2:#f47230; }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .viz-root { color-scheme: dark;
+  --surface-1:#191919; --surface-2:#222222; --text-primary:#efefef; --text-secondary:#9c9c9c; --grid:#333333;
+  --series-1:#338ced; --series-2:#e76624; } }
+body { margin:0; background:var(--surface-1); }
+.viz-root { background:var(--surface-1); color:var(--text-primary); font:15px/1.5 system-ui, sans-serif;
+  max-width:1180px; margin:0 auto; padding:28px 24px 48px; }
+h1 { font-size:26px; margin:0 0 6px; } h2 { font-size:18px; margin:0 0 2px; }
+.sub { color:var(--text-secondary); margin:0 0 24px; max-width:860px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(540px, 1fr)); gap:20px; }
+.card { background:var(--surface-2); border-radius:12px; padding:16px 18px; }
+.meta { color:var(--text-secondary); font-size:13px; margin:0 0 8px; }
+.leyenda { display:flex; gap:16px; font-size:13px; color:var(--text-secondary); margin:4px 0 6px; flex-wrap:wrap; }
+.leyenda span::before { content:""; display:inline-block; width:14px; height:3px; border-radius:2px;
+  margin-right:6px; vertical-align:middle; background:var(--c); }
+.leyenda .teo::before { background:repeating-linear-gradient(90deg, var(--text-secondary) 0 4px, transparent 4px 7px); }
+svg text { font:12px system-ui, sans-serif; fill:var(--text-secondary); }
+svg .etq { fill:var(--text-primary); font-weight:600; }
+table { border-collapse:collapse; width:100%; font-size:13px; margin-top:8px; font-variant-numeric:tabular-nums; }
+th, td { text-align:right; padding:3px 6px; border-bottom:1px solid var(--grid); }
+th:first-child, td:first-child { text-align:left; } th { color:var(--text-secondary); font-weight:500; }
+.conclusion { font-size:14px; margin:8px 0 0; }
+details { margin-top:6px; font-size:13px; color:var(--text-secondary); }
+circle:hover { r:6; }
+</style></head>
+<body><main class="viz-root">
+<h1>Informe de experimentos: estructuras de datos</h1>
+<p class="sub">Cada estructura del proyecto contra su versión ingenua (documento del proyecto, secc. 10).
+Tiempo medio por operación, el mejor de 3 repeticiones, en escala logarítmica en ambos ejes: una recta
+horizontal es costo constante y una recta de pendiente 1 es costo lineal. Las líneas punteadas son la
+curva teórica escalada al primer punto. Datos generados a partir de los nombres y cuotas reales de la
+Liga 1. Medido el 2026-12-15T14:25:10+00:00 (UTC).</p>
+<div class="grid">
+<section class="card">
+<h2>Alias exacto</h2>
+<p class="meta">Normalización · teoría: O(1) contra O(n)</p>
+<div class="leyenda"><span style="--c:var(--series-1)">Tabla hash (dict)</span>
+<span style="--c:var(--series-2)">Búsqueda lineal en lista</span><span class="teo">curva teórica</span></div>
+<svg viewBox="0 0 560 300" width="100%" role="img" aria-label="Alias exacto"><line x1="64" x2="440" y1="256.0" y2="256.0" stroke="var(--grid)"/><text x="56" y="260.0" text-anchor="end">0.01 µs</text><line x1="64" x2="440" y1="208.0" y2="208.0" stroke="var(--grid)"/><text x="56" y="212.0" text-anchor="end">0.10 µs</text><line x1="64" x2="440" y1="160.0" y2="160.0" stroke="var(--grid)"/><text x="56" y="164.0" text-anchor="end">1.00 µs</text><line x1="64" x2="440" y1="112.0" y2="112.0" stroke="var(--grid)"/><text x="56" y="116.0" text-anchor="end">10 µs</text><line x1="64" x2="440" y1="64.0" y2="64.0" stroke="var(--grid)"/><text x="56" y="68.0" text-anchor="end">100 µs</text><line x1="64" x2="440" y1="16.0" y2="16.0" stroke="var(--grid)"/><text x="56" y="20.0" text-anchor="end">1.0 ms</text><text x="64.0" y="274" text-anchor="middle">10²</text><text x="189.3" y="274" text-anchor="middle">10³</text><text x="314.7" y="274" text-anchor="middle">10⁴</text><text x="440.0" y="274" text-anchor="middle">10⁵</text><text x="252.0" y="294" text-anchor="middle">n = alias (escala log)</text><polyline points="64.0,239.8 189.3,239.8 314.7,239.8 440.0,239.8" fill="none" stroke="var(--text-secondary)" stroke-width="1.2" stroke-dasharray="4 3" opacity=".7"/><polyline points="64.0,239.8 189.3,234.2 314.7,232.8 440.0,230.9" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round"/><circle cx="64.0" cy="239.8" r="4.5" fill="var(--series-1)" stroke="var(--surface-2)" stroke-width="2"><title>Tabla hash (dict)
+n = 100: 0.02 µs por operación</title></circle><circle cx="189.3" cy="234.2" r="4.5" fill="var(--series-1)" stroke="var(--surface-2)" stroke-width="2"><title>Tabla hash (dict)
+n = 1,000: 0.03 µs por operación</title></circle><circle cx="314.7" cy="232.8" r="4.5" fill="var(--series-1)" stroke="var(--surface-2)" stroke-width="2"><title>Tabla hash (dict)
+n = 10,000: 0.03 µs por operación</title></circle><circle cx="440.0" cy="230.9" r="4.5" fill="var(--series-1)" stroke="var(--surface-2)" stroke-width="2"><title>Tabla hash (dict)
+n = 100,000: 0.03 µs por operación</title></circle><polyline points="64.0,179.8 189.3,131.8 314.7,83.8 440.0,35.8" fill="none" stroke="var(--text-secondary)" stroke-width="1.2" stroke-dasharray="4 3" opacity=".7"/><polyline points="64.0,179.8 189.3,133.6 314.7,85.5 440.0,34.2" fill="none" stroke="var(--series-2)" stroke-width="2" stroke-linejoin="round"/><circle cx="64.0" cy="179.8" r="4.5" fill="var(--series-2)" stroke="var(--surface-2)" stroke-width="2"><title>Búsqueda lineal en lista
+n = 100: 0.39 µs por operación</title></circle><circle cx="189.3" cy="133.6" r="4.5" fill="var(--series-2)" stroke="var(--surface-2)" stroke-width="2"><title>Búsqueda lineal en lista
+n = 1,000: 3.55 µs por operación</title></circle><circle cx="314.7" cy="85.5" r="4.5" fill="var(--series-2)" stroke="var(--surface-2)" stroke-width="2"><title>Búsqueda lineal en lista
+n = 10,000: 36 µs por operación</title></circle><circle cx="440.0" cy="34.2" r="4.5" fill="var(--series-2)" stroke="var(--surface-2)" stroke-width="2"><title>Búsqueda lineal en lista
+n = 100,000: 418 µs por operación</title></circle><text class="etq" x="450" y="38.2">Ingenua</text><text class="etq" x="450" y="234.9">Estructura</text></svg>
+<p class="conclusion">Con n = 100,000, la estructura es <b>12,553 veces</b> más rápida.
+Exponente medido: 0.06 contra 1.01 (0 = constante, 1 = lineal).</p>
+<table><thead><tr><th>n</th><th>Estructura</th><th>Ingenua</th><th>Ventaja</th></tr></thead>
+<tbody><tr><td>100</td><td>0.02 µs</td><td>0.39 µs</td><td>17.8×</td></tr><tr><td>1,000</td><td>0.03 µs</td><td>3.55 µs</td><td>124.7×</td></tr><tr><td>10,000</td><td>0.03 µs</td><td>36 µs</td><td>1,169.7×</td></tr><tr><td>100,000</td><td>0.03 µs</td><td>418 µs</td><td>12,553.1×</td></tr></tbody></table>
+</section>
+<section class="card">
+<h2>Alias aproximado (distancia ≤ 2)</h2>
+<p class="meta">Normalización · teoría: O(n^a) contra O(n)</p>
+<div class="leyenda"><span style="--c:var(--series-1)">Árbol BK</span>
+<span style="--c:var(--series-2)">Levenshtein contra todos los alias</span><span class="teo">curva teórica</span></div>
+<svg viewBox="0 0 560 300" width="100%" role="img" aria-label="Alias aproximado (distancia ≤ 2)"><line x1="64" x2="440" y1="256.0" y2="256.0" stroke="var(--grid)"/><text x="56" y="260.0" text-anchor="end">1.0 ms</text><line x1="64" x2="440" y1="176.0" y2="176.0" stroke="var(--grid)"/><text x="56" y="180.0" text-anchor="end">10.0 ms</text><line x1="64" x2="440" y1="96.0" y2="96.0" stroke="var(--grid)"/><text x="56" y="100.0" text-anchor="end">100 ms</text><line x1="64" x2="440" y1="16.0" y2="16.0" stroke="var(--grid)"/><text x="56" y="20.0" text-anchor="end">1,000 ms</text><text x="64.0" y="274" text-anchor="middle">10²</text><text x="252.0" y="274" text-anchor="middle">10³</text><text x="440.0" y="274" text-anchor="middle">10⁴</text><text x="252.0" y="294" text-anchor="middle">n = alias (escala log)</text><polyline points="64.0,252.7 252.0,194.1 440.0,130.7" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round"/><circle cx="64.0" cy="252.7" r="4.5" fill="var(--series-1)" stroke="var(--surface-2)" stroke-width="2"><title>Árbol BK
+n = 100: 1.1 ms por operación</title></circle><circle cx="252.0" cy="194.1" r="4.5" fill="var(--series-1)" stroke="var(--surface-2)" stroke-width="2"><title>Árbol BK
+n = 1,000: 5.9 ms por operación</title></circle><circle cx="440.0" cy="130.7" r="4.5" fill="var(--series-1)" stroke="var(--surface-2)" stroke-width="2"><title>Árbol BK
+n = 10,000: 36.8 ms por operación</title></circle><polyline points="64.0,194.3 252.0,114.3 440.0,34.3" fill="none" stroke="var(--text-secondary)" stroke-width="1.2" stroke-dasharray="4 3" opacity=".7"/><polyline points="64.0,194.3 252.0,109.7 440.0,25.1" fill="none" stroke="var(--series-2)" stroke-width="2" stroke-linejoin="round"/><circle cx="64.0" cy="194.3" r="4.5" fill="var(--series-2)" stroke="var(--surface-2)" stroke-width="2"><title>Levenshtein contra todos los alias
+n = 100: 5.9 ms por operación</title></circle><circle cx="252.0" cy="109.7" r="4.5" fill="var(--series-2)" stroke="var(--surface-2)" stroke-width="2"><title>Levenshtein contra todos los alias
+n = 1,000: 67.4 ms por operación</title></circle><circle cx="440.0" cy="25.1" r="4.5" fill="var(--series-2)" stroke="var(--surface-2)" stroke-width="2"><title>Levenshtein contra todos los alias
+n = 10,000: 769 ms por operación</title></circle><text class="etq" x="450" y="29.1">Ingenua</text><text class="etq" x="450" y="134.7">Estructura</text></svg>
+<p class="conclusion">Con n = 10,000, la estructura es <b>21 veces</b> más rápida.
+Exponente medido: 0.76 contra 1.06 (0 = constante, 1 = lineal).</p>
+<table><thead><tr><th>n</th><th>Estructura</th><th>Ingenua</th><th>Ventaja</th><th>Comparaciones BK</th></tr></thead>
+<tbody><tr><td>100</td><td>1.1 ms</td><td>5.9 ms</td><td>5.4×</td><td>20 de 100</td></tr><tr><td>1,000</td><td>5.9 ms</td><td>67.4 ms</td><td>11.4×</td><td>98 de 1,000</td></tr><tr><td>10,000</td><td>36.8 ms</td><td>769 ms</td><td>20.9×</td><td>593 de 10,000</td></tr></tbody></table>
+</section>
+<section class="card">
+<h2>Historial: 20 cuotas de un mercado desde una hora</h2>
+<p class="meta">Almacenamiento · teoría: O(log n) contra O(n)</p>
+<div class="leyenda"><span style="--c:var(--series-1)">Índice B (market_id, observada_utc)</span>
+<span style="--c:var(--series-2)">Tabla sin índice</span><span class="teo">curva teórica</span></div>
+<svg viewBox="0 0 560 300" width="100%" role="img" aria-label="Historial: 20 cuotas de un mercado desde una hora"><line x1="64" x2="440" y1="256.0" y2="256.0" stroke="var(--grid)"/><text x="56" y="260.0" text-anchor="end">1.00 µs</text><line x1="64" x2="440" y1="196.0" y2="196.0" stroke="var(--grid)"/><text x="56" y="200.0" text-anchor="end">10 µs</text><line x1="64" x2="440" y1="136.0" y2="136.0" stroke="var(--grid)"/><text x="56" y="140.0" text-anchor="end">100 µs</text><line x1="64" x2="440" y1="76.0" y2="76.0" stroke="var(--grid)"/><text x="56" y="80.0" text-anchor="end">1.0 ms</text><line x1="64" x2="440" y1="16.0" y2="16.0" stroke="var(--grid)"/><text x="56" y="20.0" text-anchor="end">10.0 ms</text><text x="64.0" y="274" text-anchor="middle">10²</text><text x="189.3" y="274" text-anchor="middle">10³</text><text x="314.7" y="274" text-anchor="middle">10⁴</text><text x="440.0" y="274" text-anchor="middle">10⁵</text><text x="252.0" y="294" text-anchor="middle">n = filas de historial (escala log)</text><polyline points="64.0,234.4 189.3,223.8 314.7,216.3 440.0,210.5" fill="none" stroke="var(--text-secondary)" stroke-width="1.2" stroke-dasharray="4 3" opacity=".7"/><polyline points="64.0,234.4 189.3,202.6 314.7,174.5 440.0,170.6" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round"/><circle cx="64.0" cy="234.4" r="4.5" fill="var(--series-1)" stroke="var(--surface-2)" stroke-width="2"><title>Índice B (market_id, observada_utc)
+n = 100: 2.29 µs por operación</title></circle><circle cx="189.3" cy="202.6" r="4.5" fill="var(--series-1)" stroke="var(--surface-2)" stroke-width="2"><title>Índice B (market_id, observada_utc)
+n = 1,000: 7.77 µs por operación</title></circle><circle cx="314.7" cy="174.5" r="4.5" fill="var(--series-1)" stroke="var(--surface-2)" stroke-width="2"><title>Índice B (market_id, observada_utc)
+n = 10,000: 23 µs por operación</title></circle><circle cx="440.0" cy="170.6" r="4.5" fill="var(--series-1)" stroke="var(--surface-2)" stroke-width="2"><title>Índice B (market_id, observada_utc)
+n = 100,000: 26 µs por operación</title></circle><polyline points="64.0,203.9 189.3,143.9 314.7,83.9 440.0,23.9" fill="none" stroke="var(--text-secondary)" stroke-width="1.2" stroke-dasharray="4 3" opacity=".7"/><polyline points="64.0,203.9 189.3,159.3 314.7,103.4 440.0,46.0" fill="none" stroke="var(--series-2)" stroke-width="2" stroke-linejoin="round"/><circle cx="64.0" cy="203.9" r="4.5" fill="var(--series-2)" stroke="var(--surface-2)" stroke-width="2"><title>Tabla sin índice
+n = 100: 7.38 µs por operación</title></circle><circle cx="189.3" cy="159.3" r="4.5" fill="var(--series-2)" stroke="var(--surface-2)" stroke-width="2"><title>Tabla sin índice
+n = 1,000: 41 µs por operación</title></circle><circle cx="314.7" cy="103.4" r="4.5" fill="var(--series-2)" stroke="var(--surface-2)" stroke-width="2"><title>Tabla sin índice
+n = 10,000: 350 µs por operación</title></circle><circle cx="440.0" cy="46.0" r="4.5" fill="var(--series-2)" stroke="var(--surface-2)" stroke-width="2"><title>Tabla sin índice
+n = 100,000: 3.2 ms por operación</title></circle><text class="etq" x="450" y="50.0">Ingenua</text><text class="etq" x="450" y="174.6">Estructura</text></svg>
+<p class="conclusion">Con n = 100,000, la estructura es <b>120 veces</b> más rápida.
+Exponente medido: 0.35 contra 0.88 (0 = constante, 1 = lineal).</p>
+<table><thead><tr><th>n</th><th>Estructura</th><th>Ingenua</th><th>Ventaja</th></tr></thead>
+<tbody><tr><td>100</td><td>2.29 µs</td><td>7.38 µs</td><td>3.2×</td></tr><tr><td>1,000</td><td>7.77 µs</td><td>41 µs</td><td>5.3×</td></tr><tr><td>10,000</td><td>23 µs</td><td>350 µs</td><td>15.3×</td></tr><tr><td>100,000</td><td>26 µs</td><td>3.2 ms</td><td>119.6×</td></tr></tbody></table><details><summary>Plan de SQLite (EXPLAIN QUERY PLAN)</summary><p>Con índice: <code>SEARCH odds_history USING INDEX ix (market_id=? AND observada_utc&gt;?)</code><br>Sin índice: <code>SCAN odds_history | USE TEMP B-TREE FOR ORDER BY</code></p></details>
+</section>
+<section class="card">
+<h2>Mejor cuota tras cada cambio</h2>
+<p class="meta">Motor de valor · teoría: O(1) contra O(n)</p>
+<div class="leyenda"><span style="--c:var(--series-1)">Máximos por resultado, O(1) y O(b) si baja la mejor</span>
+<span style="--c:var(--series-2)">Recalcular todos los máximos, O(r·b)</span><span class="teo">curva teórica</span></div>
+<svg viewBox="0 0 560 300" width="100%" role="img" aria-label="Mejor cuota tras cada cambio"><line x1="64" x2="440" y1="256.0" y2="256.0" stroke="var(--grid)"/><text x="56" y="260.0" text-anchor="end">0.10 µs</text><line x1="64" x2="440" y1="216.0" y2="216.0" stroke="var(--grid)"/><text x="56" y="220.0" text-anchor="end">1.00 µs</text><line x1="64" x2="440" y1="176.0" y2="176.0" stroke="var(--grid)"/><text x="56" y="180.0" text-anchor="end">10 µs</text><line x1="64" x2="440" y1="136.0" y2="136.0" stroke="var(--grid)"/><text x="56" y="140.0" text-anchor="end">100 µs</text><line x1="64" x2="440" y1="96.0" y2="96.0" stroke="var(--grid)"/><text x="56" y="100.0" text-anchor="end">1.0 ms</text><line x1="64" x2="440" y1="56.0" y2="56.0" stroke="var(--grid)"/><text x="56" y="60.0" text-anchor="end">10.0 ms</text><line x1="64" x2="440" y1="16.0" y2="16.0" stroke="var(--grid)"/><text x="56" y="20.0" text-anchor="end">100 ms</text><text x="64.0" y="274" text-anchor="middle">10²</text><text x="189.3" y="274" text-anchor="middle">10³</text><text x="314.7" y="274" text-anchor="middle">10⁴</text><text x="440.0" y="274" text-anchor="middle">10⁵</text><text x="252.0" y="294" text-anchor="middle">n = casas (escala log)</text><polyline points="64.0,238.1 189.3,238.1 314.7,238.1 440.0,238.1" fill="none" stroke="var(--text-secondary)" stroke-width="1.2" stroke-dasharray="4 3" opacity=".7"/><polyline points="64.0,238.1 189.3,236.6 314.7,241.4 440.0,224.8" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round"/><circle cx="64.0" cy="238.1" r="4.5" fill="var(--series-1)" stroke="var(--surface-2)" stroke-width="2"><title>Máximos por resultado, O(1) y O(b) si baja la mejor
+n = 100: 0.28 µs por operación</title></circle><circle cx="189.3" cy="236.6" r="4.5" fill="var(--series-1)" stroke="var(--surface-2)" stroke-width="2"><title>Máximos por resultado, O(1) y O(b) si baja la mejor
+n = 1,000: 0.30 µs por operación</title></circle><circle cx="314.7" cy="241.4" r="4.5" fill="var(--series-1)" stroke="var(--surface-2)" stroke-width="2"><title>Máximos por resultado, O(1) y O(b) si baja la mejor
+n = 10,000: 0.23 µs por operación</title></circle><circle cx="440.0" cy="224.8" r="4.5" fill="var(--series-1)" stroke="var(--surface-2)" stroke-width="2"><title>Máximos por resultado, O(1) y O(b) si baja la mejor
+n = 100,000: 0.60 µs por operación</title></circle><polyline points="64.0,163.3 189.3,123.3 314.7,83.3 440.0,43.3" fill="none" stroke="var(--text-secondary)" stroke-width="1.2" stroke-dasharray="4 3" opacity=".7"/><polyline points="64.0,163.3 189.3,124.6 314.7,84.8 440.0,44.8" fill="none" stroke="var(--series-2)" stroke-width="2" stroke-linejoin="round"/><circle cx="64.0" cy="163.3" r="4.5" fill="var(--series-2)" stroke="var(--surface-2)" stroke-width="2"><title>Recalcular todos los máximos, O(r·b)
+n = 100: 21 µs por operación</title></circle><circle cx="189.3" cy="124.6" r="4.5" fill="var(--series-2)" stroke="var(--surface-2)" stroke-width="2"><title>Recalcular todos los máximos, O(r·b)
+n = 1,000: 193 µs por operación</title></circle><circle cx="314.7" cy="84.8" r="4.5" fill="var(--series-2)" stroke="var(--surface-2)" stroke-width="2"><title>Recalcular todos los máximos, O(r·b)
+n = 10,000: 1.9 ms por operación</title></circle><circle cx="440.0" cy="44.8" r="4.5" fill="var(--series-2)" stroke="var(--surface-2)" stroke-width="2"><title>Recalcular todos los máximos, O(r·b)
+n = 100,000: 19.0 ms por operación</title></circle><text class="etq" x="450" y="48.8">Ingenua</text><text class="etq" x="450" y="228.8">Estructura</text></svg>
+<p class="conclusion">Con n = 100,000, la estructura es <b>31,519 veces</b> más rápida.
+Exponente medido: 0.11 contra 0.99 (0 = constante, 1 = lineal).</p>
+<table><thead><tr><th>n</th><th>Estructura</th><th>Ingenua</th><th>Ventaja</th><th>Cambios O(b)</th></tr></thead>
+<tbody><tr><td>100</td><td>0.28 µs</td><td>21 µs</td><td>73.9×</td><td>1.23 %</td></tr><tr><td>1,000</td><td>0.30 µs</td><td>193 µs</td><td>631.9×</td><td>0.17 %</td></tr><tr><td>10,000</td><td>0.23 µs</td><td>1.9 ms</td><td>8,245.6×</td><td>0.0 %</td></tr><tr><td>100,000</td><td>0.60 µs</td><td>19.0 ms</td><td>31,519.5×</td><td>0.0 %</td></tr></tbody></table>
+</section>
+<section class="card">
+<h2>Arbitraje tras cada cambio</h2>
+<p class="meta">Motor de valor · teoría: O(1) contra O(n)</p>
+<div class="leyenda"><span style="--c:var(--series-1)">Una pasada sobre los máximos del mercado que cambió, O(r)</span>
+<span style="--c:var(--series-2)">Revisar todos los mercados</span><span class="teo">curva teórica</span></div>
+<svg viewBox="0 0 560 300" width="100%" role="img" aria-label="Arbitraje tras cada cambio"><line x1="64" x2="440" y1="256.0" y2="256.0" stroke="var(--grid)"/><text x="56" y="260.0" text-anchor="end">1.00 µs</text><line x1="64" x2="440" y1="216.0" y2="216.0" stroke="var(--grid)"/><text x="56" y="220.0" text-anchor="end">10 µs</text><line x1="64" x2="440" y1="176.0" y2="176.0" stroke="var(--grid)"/><text x="56" y="180.0" text-anchor="end">100 µs</text><line x1="64" x2="440" y1="136.0" y2="136.0" stroke="var(--grid)"/><text x="56" y="140.0" text-anchor="end">1.0 ms</text><line x1="64" x2="440" y1="96.0" y2="96.0" stroke="var(--grid)"/><text x="56" y="100.0" text-anchor="end">10.0 ms</text><line x1="64" x2="440" y1="56.0" y2="56.0" stroke="var(--grid)"/><text x="56" y="60.0" text-anchor="end">100 ms</text><line x1="64" x2="440" y1="16.0" y2="16.0" stroke="var(--grid)"/><text x="56" y="20.0" text-anchor="end">1,000 ms</text><text x="64.0" y="274" text-anchor="middle">10²</text><text x="189.3" y="274" text-anchor="middle">10³</text><text x="314.7" y="274" text-anchor="middle">10⁴</text><text x="440.0" y="274" text-anchor="middle">10⁵</text><text x="252.0" y="294" text-anchor="middle">n = mercados (escala log)</text><polyline points="64.0,245.8 189.3,245.8 314.7,245.8 440.0,245.8" fill="none" stroke="var(--text-secondary)" stroke-width="1.2" stroke-dasharray="4 3" opacity=".7"/><polyline points="64.0,245.8 189.3,245.3 314.7,245.3 440.0,245.4" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round"/><circle cx="64.0" cy="245.8" r="4.5" fill="var(--series-1)" stroke="var(--surface-2)" stroke-width="2"><title>Una pasada sobre los máximos del mercado que cambió, O(r)
+n = 100: 1.80 µs por operación</title></circle><circle cx="189.3" cy="245.3" r="4.5" fill="var(--series-1)" stroke="var(--surface-2)" stroke-width="2"><title>Una pasada sobre los máximos del mercado que cambió, O(r)
+n = 1,000: 1.85 µs por operación</title></circle><circle cx="314.7" cy="245.3" r="4.5" fill="var(--series-1)" stroke="var(--surface-2)" stroke-width="2"><title>Una pasada sobre los máximos del mercado que cambió, O(r)
+n = 10,000: 1.86 µs por operación</title></circle><circle cx="440.0" cy="245.4" r="4.5" fill="var(--series-1)" stroke="var(--surface-2)" stroke-width="2"><title>Una pasada sobre los máximos del mercado que cambió, O(r)
+n = 100,000: 1.84 µs por operación</title></circle><polyline points="64.0,170.3 189.3,130.3 314.7,90.3 440.0,50.3" fill="none" stroke="var(--text-secondary)" stroke-width="1.2" stroke-dasharray="4 3" opacity=".7"/><polyline points="64.0,170.3 189.3,130.3 314.7,88.8 440.0,48.6" fill="none" stroke="var(--series-2)" stroke-width="2" stroke-linejoin="round"/><circle cx="64.0" cy="170.3" r="4.5" fill="var(--series-2)" stroke="var(--surface-2)" stroke-width="2"><title>Revisar todos los mercados
+n = 100: 139 µs por operación</title></circle><circle cx="189.3" cy="130.3" r="4.5" fill="var(--series-2)" stroke="var(--surface-2)" stroke-width="2"><title>Revisar todos los mercados
+n = 1,000: 1.4 ms por operación</title></circle><circle cx="314.7" cy="88.8" r="4.5" fill="var(--series-2)" stroke="var(--surface-2)" stroke-width="2"><title>Revisar todos los mercados
+n = 10,000: 15.1 ms por operación</title></circle><circle cx="440.0" cy="48.6" r="4.5" fill="var(--series-2)" stroke="var(--surface-2)" stroke-width="2"><title>Revisar todos los mercados
+n = 100,000: 153 ms por operación</title></circle><text class="etq" x="450" y="52.6">Ingenua</text><text class="etq" x="450" y="249.4">Estructura</text></svg>
+<p class="conclusion">Con n = 100,000, la estructura es <b>83,373 veces</b> más rápida.
+Exponente medido: 0.00 contra 1.01 (0 = constante, 1 = lineal).</p>
+<table><thead><tr><th>n</th><th>Estructura</th><th>Ingenua</th><th>Ventaja</th></tr></thead>
+<tbody><tr><td>100</td><td>1.80 µs</td><td>139 µs</td><td>77.4×</td></tr><tr><td>1,000</td><td>1.85 µs</td><td>1.4 ms</td><td>752.8×</td></tr><tr><td>10,000</td><td>1.86 µs</td><td>15.1 ms</td><td>8,141.4×</td></tr><tr><td>100,000</td><td>1.84 µs</td><td>153 ms</td><td>83,373.0×</td></tr></tbody></table>
+</section>
+<section class="card">
+<h2>Máximo y mínimo de la ventana de alertas</h2>
+<p class="meta">Motor de valor · teoría: O(1) contra O(n)</p>
+<div class="leyenda"><span style="--c:var(--series-1)">Dos colas dobles monótonas, O(1) amortizado</span>
+<span style="--c:var(--series-2)">Recorrer la ventana completa, O(w)</span><span class="teo">curva teórica</span></div>
+<svg viewBox="0 0 560 300" width="100%" role="img" aria-label="Máximo y mínimo de la ventana de alertas"><line x1="64" x2="440" y1="256.0" y2="256.0" stroke="var(--grid)"/><text x="56" y="260.0" text-anchor="end">1.00 µs</text><line x1="64" x2="440" y1="196.0" y2="196.0" stroke="var(--grid)"/><text x="56" y="200.0" text-anchor="end">10 µs</text><line x1="64" x2="440" y1="136.0" y2="136.0" stroke="var(--grid)"/><text x="56" y="140.0" text-anchor="end">100 µs</text><line x1="64" x2="440" y1="76.0" y2="76.0" stroke="var(--grid)"/><text x="56" y="80.0" text-anchor="end">1.0 ms</text><line x1="64" x2="440" y1="16.0" y2="16.0" stroke="var(--grid)"/><text x="56" y="20.0" text-anchor="end">10.0 ms</text><text x="64.0" y="274" text-anchor="middle">10²</text><text x="189.3" y="274" text-anchor="middle">10³</text><text x="314.7" y="274" text-anchor="middle">10⁴</text><text x="440.0" y="274" text-anchor="middle">10⁵</text><text x="252.0" y="294" text-anchor="middle">n = cambios dentro de la ventana (escala log)</text><polyline points="64.0,250.5 189.3,250.5 314.7,250.5 440.0,250.5" fill="none" stroke="var(--text-secondary)" stroke-width="1.2" stroke-dasharray="4 3" opacity=".7"/><polyline points="64.0,250.5 189.3,251.1 314.7,252.2 440.0,250.3" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round"/><circle cx="64.0" cy="250.5" r="4.5" fill="var(--series-1)" stroke="var(--surface-2)" stroke-width="2"><title>Dos colas dobles monótonas, O(1) amortizado
+n = 100: 1.23 µs por operación</title></circle><circle cx="189.3" cy="251.1" r="4.5" fill="var(--series-1)" stroke="var(--surface-2)" stroke-width="2"><title>Dos colas dobles monótonas, O(1) amortizado
+n = 1,000: 1.21 µs por operación</title></circle><circle cx="314.7" cy="252.2" r="4.5" fill="var(--series-1)" stroke="var(--surface-2)" stroke-width="2"><title>Dos colas dobles monótonas, O(1) amortizado
+n = 10,000: 1.16 µs por operación</title></circle><circle cx="440.0" cy="250.3" r="4.5" fill="var(--series-1)" stroke="var(--surface-2)" stroke-width="2"><title>Dos colas dobles monótonas, O(1) amortizado
+n = 100,000: 1.25 µs por operación</title></circle><polyline points="64.0,198.9 189.3,138.9 314.7,78.9 440.0,18.9" fill="none" stroke="var(--text-secondary)" stroke-width="1.2" stroke-dasharray="4 3" opacity=".7"/><polyline points="64.0,198.9 189.3,143.0 314.7,83.5 440.0,23.1" fill="none" stroke="var(--series-2)" stroke-width="2" stroke-linejoin="round"/><circle cx="64.0" cy="198.9" r="4.5" fill="var(--series-2)" stroke="var(--surface-2)" stroke-width="2"><title>Recorrer la ventana completa, O(w)
+n = 100: 8.94 µs por operación</title></circle><circle cx="189.3" cy="143.0" r="4.5" fill="var(--series-2)" stroke="var(--surface-2)" stroke-width="2"><title>Recorrer la ventana completa, O(w)
+n = 1,000: 76 µs por operación</title></circle><circle cx="314.7" cy="83.5" r="4.5" fill="var(--series-2)" stroke="var(--surface-2)" stroke-width="2"><title>Recorrer la ventana completa, O(w)
+n = 10,000: 750 µs por operación</title></circle><circle cx="440.0" cy="23.1" r="4.5" fill="var(--series-2)" stroke="var(--surface-2)" stroke-width="2"><title>Recorrer la ventana completa, O(w)
+n = 100,000: 7.6 ms por operación</title></circle><text class="etq" x="450" y="27.1">Ingenua</text><text class="etq" x="450" y="254.3">Estructura</text></svg>
+<p class="conclusion">Con n = 100,000, la estructura es <b>6,097 veces</b> más rápida.
+Exponente medido: 0.00 contra 0.98 (0 = constante, 1 = lineal).</p>
+<table><thead><tr><th>n</th><th>Estructura</th><th>Ingenua</th><th>Ventaja</th></tr></thead>
+<tbody><tr><td>100</td><td>1.23 µs</td><td>8.94 µs</td><td>7.2×</td></tr><tr><td>1,000</td><td>1.21 µs</td><td>76 µs</td><td>63.2×</td></tr><tr><td>10,000</td><td>1.16 µs</td><td>750 µs</td><td>646.7×</td></tr><tr><td>100,000</td><td>1.25 µs</td><td>7.6 ms</td><td>6,097.1×</td></tr></tbody></table>
+</section>
+<section class="card">
+<h2>Siguiente consulta a programar</h2>
+<p class="meta">Ingesta · teoría: O(log n) contra O(n)</p>
+<div class="leyenda"><span style="--c:var(--series-1)">Montículo binario, O(log m)</span>
+<span style="--c:var(--series-2)">Recorrer todas las tareas, O(m)</span><span class="teo">curva teórica</span></div>
+<svg viewBox="0 0 560 300" width="100%" role="img" aria-label="Siguiente consulta a programar"><line x1="64" x2="440" y1="256.0" y2="256.0" stroke="var(--grid)"/><text x="56" y="260.0" text-anchor="end">0.10 µs</text><line x1="64" x2="440" y1="208.0" y2="208.0" stroke="var(--grid)"/><text x="56" y="212.0" text-anchor="end">1.00 µs</text><line x1="64" x2="440" y1="160.0" y2="160.0" stroke="var(--grid)"/><text x="56" y="164.0" text-anchor="end">10 µs</text><line x1="64" x2="440" y1="112.0" y2="112.0" stroke="var(--grid)"/><text x="56" y="116.0" text-anchor="end">100 µs</text><line x1="64" x2="440" y1="64.0" y2="64.0" stroke="var(--grid)"/><text x="56" y="68.0" text-anchor="end">1.0 ms</text><line x1="64" x2="440" y1="16.0" y2="16.0" stroke="var(--grid)"/><text x="56" y="20.0" text-anchor="end">10.0 ms</text><text x="64.0" y="274" text-anchor="middle">10²</text><text x="189.3" y="274" text-anchor="middle">10³</text><text x="314.7" y="274" text-anchor="middle">10⁴</text><text x="440.0" y="274" text-anchor="middle">10⁵</text><text x="252.0" y="294" text-anchor="middle">n = tareas (escala log)</text><polyline points="64.0,212.7 189.3,204.3 314.7,198.3 440.0,193.6" fill="none" stroke="var(--text-secondary)" stroke-width="1.2" stroke-dasharray="4 3" opacity=".7"/><polyline points="64.0,212.7 189.3,200.0 314.7,186.4 440.0,172.0" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round"/><circle cx="64.0" cy="212.7" r="4.5" fill="var(--series-1)" stroke="var(--surface-2)" stroke-width="2"><title>Montículo binario, O(log m)
+n = 100: 0.80 µs por operación</title></circle><circle cx="189.3" cy="200.0" r="4.5" fill="var(--series-1)" stroke="var(--surface-2)" stroke-width="2"><title>Montículo binario, O(log m)
+n = 1,000: 1.47 µs por operación</title></circle><circle cx="314.7" cy="186.4" r="4.5" fill="var(--series-1)" stroke="var(--surface-2)" stroke-width="2"><title>Montículo binario, O(log m)
+n = 10,000: 2.82 µs por operación</title></circle><circle cx="440.0" cy="172.0" r="4.5" fill="var(--series-1)" stroke="var(--surface-2)" stroke-width="2"><title>Montículo binario, O(log m)
+n = 100,000: 5.62 µs por operación</title></circle><polyline points="64.0,184.0 189.3,136.0 314.7,88.0 440.0,40.0" fill="none" stroke="var(--text-secondary)" stroke-width="1.2" stroke-dasharray="4 3" opacity=".7"/><polyline points="64.0,184.0 189.3,137.5 314.7,85.2 440.0,35.1" fill="none" stroke="var(--series-2)" stroke-width="2" stroke-linejoin="round"/><circle cx="64.0" cy="184.0" r="4.5" fill="var(--series-2)" stroke="var(--surface-2)" stroke-width="2"><title>Recorrer todas las tareas, O(m)
+n = 100: 3.16 µs por operación</title></circle><circle cx="189.3" cy="137.5" r="4.5" fill="var(--series-2)" stroke="var(--surface-2)" stroke-width="2"><title>Recorrer todas las tareas, O(m)
+n = 1,000: 29 µs por operación</title></circle><circle cx="314.7" cy="85.2" r="4.5" fill="var(--series-2)" stroke="var(--surface-2)" stroke-width="2"><title>Recorrer todas las tareas, O(m)
+n = 10,000: 362 µs por operación</title></circle><circle cx="440.0" cy="35.1" r="4.5" fill="var(--series-2)" stroke="var(--surface-2)" stroke-width="2"><title>Recorrer todas las tareas, O(m)
+n = 100,000: 4.0 ms por operación</title></circle><text class="etq" x="450" y="39.1">Ingenua</text><text class="etq" x="450" y="176.0">Estructura</text></svg>
+<p class="conclusion">Con n = 100,000, la estructura es <b>710 veces</b> más rápida.
+Exponente medido: 0.28 contra 1.03 (0 = constante, 1 = lineal).</p>
+<table><thead><tr><th>n</th><th>Estructura</th><th>Ingenua</th><th>Ventaja</th></tr></thead>
+<tbody><tr><td>100</td><td>0.80 µs</td><td>3.16 µs</td><td>4.0×</td></tr><tr><td>1,000</td><td>1.47 µs</td><td>29 µs</td><td>20.0×</td></tr><tr><td>10,000</td><td>2.82 µs</td><td>362 µs</td><td>128.3×</td></tr><tr><td>100,000</td><td>5.62 µs</td><td>4.0 ms</td><td>710.3×</td></tr></tbody></table>
+</section>
+<section class="card">
+<h2>Límite de peticiones por clave</h2>
+<p class="meta">API · teoría: O(1) contra O(n)</p>
+<div class="leyenda"><span style="--c:var(--series-1)">Cubeta de fichas, O(1)</span>
+<span style="--c:var(--series-2)">Contar las peticiones del último minuto en una lista</span><span class="teo">curva teórica</span></div>
+<svg viewBox="0 0 560 300" width="100%" role="img" aria-label="Límite de peticiones por clave"><line x1="64" x2="440" y1="256.0" y2="256.0" stroke="var(--grid)"/><text x="56" y="260.0" text-anchor="end">0.10 µs</text><line x1="64" x2="440" y1="208.0" y2="208.0" stroke="var(--grid)"/><text x="56" y="212.0" text-anchor="end">1.00 µs</text><line x1="64" x2="440" y1="160.0" y2="160.0" stroke="var(--grid)"/><text x="56" y="164.0" text-anchor="end">10 µs</text><line x1="64" x2="440" y1="112.0" y2="112.0" stroke="var(--grid)"/><text x="56" y="116.0" text-anchor="end">100 µs</text><line x1="64" x2="440" y1="64.0" y2="64.0" stroke="var(--grid)"/><text x="56" y="68.0" text-anchor="end">1.0 ms</text><line x1="64" x2="440" y1="16.0" y2="16.0" stroke="var(--grid)"/><text x="56" y="20.0" text-anchor="end">10.0 ms</text><text x="64.0" y="274" text-anchor="middle">10²</text><text x="189.3" y="274" text-anchor="middle">10³</text><text x="314.7" y="274" text-anchor="middle">10⁴</text><text x="440.0" y="274" text-anchor="middle">10⁵</text><text x="252.0" y="294" text-anchor="middle">n = peticiones por minuto (escala log)</text><polyline points="64.0,210.2 189.3,210.2 314.7,210.2 440.0,210.2" fill="none" stroke="var(--text-secondary)" stroke-width="1.2" stroke-dasharray="4 3" opacity=".7"/><polyline points="64.0,210.2 189.3,210.1 314.7,210.9 440.0,209.8" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round"/><circle cx="64.0" cy="210.2" r="4.5" fill="var(--series-1)" stroke="var(--surface-2)" stroke-width="2"><title>Cubeta de fichas, O(1)
+n = 100: 0.90 µs por operación</title></circle><circle cx="189.3" cy="210.1" r="4.5" fill="var(--series-1)" stroke="var(--surface-2)" stroke-width="2"><title>Cubeta de fichas, O(1)
+n = 1,000: 0.90 µs por operación</title></circle><circle cx="314.7" cy="210.9" r="4.5" fill="var(--series-1)" stroke="var(--surface-2)" stroke-width="2"><title>Cubeta de fichas, O(1)
+n = 10,000: 0.87 µs por operación</title></circle><circle cx="440.0" cy="209.8" r="4.5" fill="var(--series-1)" stroke="var(--surface-2)" stroke-width="2"><title>Cubeta de fichas, O(1)
+n = 100,000: 0.92 µs por operación</title></circle><polyline points="64.0,173.6 189.3,125.6 314.7,77.6 440.0,29.6" fill="none" stroke="var(--text-secondary)" stroke-width="1.2" stroke-dasharray="4 3" opacity=".7"/><polyline points="64.0,173.6 189.3,127.8 314.7,81.1 440.0,28.4" fill="none" stroke="var(--series-2)" stroke-width="2" stroke-linejoin="round"/><circle cx="64.0" cy="173.6" r="4.5" fill="var(--series-2)" stroke="var(--surface-2)" stroke-width="2"><title>Contar las peticiones del último minuto en una lista
+n = 100: 5.20 µs por operación</title></circle><circle cx="189.3" cy="127.8" r="4.5" fill="var(--series-2)" stroke="var(--surface-2)" stroke-width="2"><title>Contar las peticiones del último minuto en una lista
+n = 1,000: 47 µs por operación</title></circle><circle cx="314.7" cy="81.1" r="4.5" fill="var(--series-2)" stroke="var(--surface-2)" stroke-width="2"><title>Contar las peticiones del último minuto en una lista
+n = 10,000: 441 µs por operación</title></circle><circle cx="440.0" cy="28.4" r="4.5" fill="var(--series-2)" stroke="var(--surface-2)" stroke-width="2"><title>Contar las peticiones del último minuto en una lista
+n = 100,000: 5.5 ms por operación</title></circle><text class="etq" x="450" y="32.4">Ingenua</text><text class="etq" x="450" y="213.8">Estructura</text></svg>
+<p class="conclusion">Con n = 100,000, la estructura es <b>6,016 veces</b> más rápida.
+Exponente medido: 0.00 contra 1.01 (0 = constante, 1 = lineal).</p>
+<table><thead><tr><th>n</th><th>Estructura</th><th>Ingenua</th><th>Ventaja</th></tr></thead>
+<tbody><tr><td>100</td><td>0.90 µs</td><td>5.20 µs</td><td>5.8×</td></tr><tr><td>1,000</td><td>0.90 µs</td><td>47 µs</td><td>52.0×</td></tr><tr><td>10,000</td><td>0.87 µs</td><td>441 µs</td><td>505.7×</td></tr><tr><td>100,000</td><td>0.92 µs</td><td>5.5 ms</td><td>6,015.7×</td></tr></tbody></table>
+</section>
+</div>
+<p class="sub" style="margin-top:20px">Pendiente: la tabla de transiciones del ciclo de vida del partido
+y la reconexión con Redis Streams se miden en la fase 5, cuando existan.</p>
+</main></body></html>

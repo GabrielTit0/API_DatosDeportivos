@@ -7,6 +7,8 @@ Documentación interactiva: http://127.0.0.1:8000/docs
 
 # Sin "from __future__ import annotations": FastAPI necesita leer los tipos de las funciones internas
 # (por ejemplo Depends(autenticar)) en el momento de definirlas.
+import json
+import math
 import sqlite3
 from datetime import UTC, datetime
 from typing import Annotated
@@ -23,6 +25,8 @@ from API.db.repositorio import Repositorio
 from API.fuentes import FUENTES
 from API.servidor import esquemas as E
 from API.servidor.seguridad import CubetaFichas
+from API.valor.cuotas import kelly, proporcional, shin, valor_esperado
+from API.valor.modelo import ModeloDixonColes
 
 LIMITE_POR_MINUTO = 120
 SITIO_DE_FUENTE = {"oddsharvester": "oddsportal"}
@@ -83,7 +87,7 @@ def _utc(fecha: datetime | None) -> str | None:
 def crear_app(ruta_db: str | None = None, cubeta: CubetaFichas | None = None) -> FastAPI:
     app = FastAPI(
         title="API de Datos Deportivos (Liga 1)",
-        version="0.3.0",
+        version="0.4.0",
         description="Partidos, resultados y cuotas de la Liga 1 de Perú, normalizados (cuotas decimales, horas UTC) "
         "y con el origen de cada dato. Todas las rutas /v1 piden la cabecera `X-API-Key`.",
         responses={k: {"model": E.Error} for k in (401, 403, 404, 422, 429)},
@@ -261,6 +265,83 @@ def crear_app(ruta_db: str | None = None, cubeta: CubetaFichas | None = None) ->
         return {"key_name": fila["nombre"], "plan": fila["plan"], "limit_per_minute": LIMITE_POR_MINUTO,
                 "remaining": app.state.cubeta.consultar(fila["id"]), "total_requests": fila["peticiones"],
                 "last_used": fila["ultimo_uso"]}
+
+    # ------------------------------------------------------------ fase 4: motor de valor
+    def _modelo(fila: sqlite3.Row) -> ModeloDixonColes:
+        return ModeloDixonColes(**json.loads(fila["parametros"]))
+
+    @v1.get("/signals", response_model=E.SignalPage, tags=["valor"],
+            summary="Señales de valor: arbitrajes, apuestas +EV y alertas de movimiento")
+    async def senales(
+        type: Annotated[str | None, Query(pattern="^(arbitrage|ev|alert)$")] = None,
+        match_id: int | None = None,
+        limit: Annotated[int, Query(ge=1, le=100)] = 20,
+        cursor: str | None = None,
+    ):
+        try:
+            filas, siguiente = repo().senales(type, match_id, limit, cursor)
+        except (ValueError, TypeError):
+            raise ErrorAPI(400, "El cursor no es válido") from None
+        return {"next_cursor": siguiente, "items": [{
+            "id": f["id"], "type": f["tipo"], "match_id": f["match_id"], "match": f"{f['local']} vs {f['visita']}",
+            "kickoff_utc": f["inicio_utc"], "market": f["mercado"], "bookmaker": f["casa"], "outcome": f["resultado"],
+            "detected_at": f["detectada_utc"], "until": f["hasta_utc"], "value": f["valor"],
+            "detail": json.loads(f["detalle"]), "model_fit_id": f["model_fit_id"]} for f in filas]}
+
+    @v1.get("/matches/{match_id}/prediction", response_model=E.Prediction, tags=["valor"],
+            summary="Pronóstico del modelo Dixon y Coles frente al mercado, con valor esperado y Kelly")
+    async def pronostico(match_id: int, market: Annotated[str, Query(pattern="^(1x2|over_under_2_5|btts)$")] = "1x2"):
+        p = _partido_o_404(match_id)
+        fila = repo().modelo(p["league_id"], p["inicio_utc"])
+        if fila is None:
+            raise ErrorAPI(404, "Todavía no hay un modelo ajustado con partidos anteriores a este",
+                           {"sugerencia": "python -m API.recolector --temporada y luego python -m API.valor.procesador"})
+        modelo = _modelo(fila)
+        if not modelo.conoce(p["local"], p["visita"]):
+            raise ErrorAPI(404, "El modelo no conoce a alguno de los dos equipos")
+        probs = modelo.probabilidades(p["local"], p["visita"])[market]
+        lam, gam = modelo.goles_esperados(p["local"], p["visita"])
+        i, j, pm = modelo.marcador_probable(p["local"], p["visita"])
+        mejores: dict[str, tuple[float, str]] = {}
+        mercado = repo().mercado(match_id, market)
+        for f in repo().cuotas_vigentes(mercado["id"]) if mercado else []:
+            if not f["bloqueada"] and f["cuota_decimal"] > mejores.get(f["resultado"], (0, ""))[0]:
+                mejores[f["resultado"]] = (f["cuota_decimal"], f["casa"])
+        completo = set(mejores) == set(probs)
+        prop = proporcional({r: c for r, (c, _) in mejores.items()}) if completo else {}
+        sh, z = shin({r: c for r, (c, _) in mejores.items()}) if completo else ({}, None)
+        salida = {}
+        for r, pr in probs.items():
+            c, casa = mejores.get(r, (None, None))
+            salida[r] = {
+                "model": round(pr, 4), "market_proportional": round(prop[r], 4) if r in prop else None,
+                "market_shin": round(sh[r], 4) if r in sh else None, "best_odds": c, "bookmaker": casa,
+                "fair_odds": round(1 / pr, 3), "expected_value": round(valor_esperado(pr, c), 4) if c else None,
+                "kelly": round(kelly(pr, c), 4) if c else None,
+            }
+        return {"match_id": match_id, "market": market, "model": fila["modelo"], "model_fit_id": fila["id"],
+                "trained_until": fila["hasta_utc"], "trained_matches": fila["partidos"],
+                "expected_goals": {"home": round(lam, 3), "away": round(gam, 3)},
+                "most_likely_score": {"home": i, "away": j, "probability": round(pm, 4)},
+                "shin_z": round(z, 4) if z is not None else None, "outcomes": _ordenado(salida)}
+
+    @v1.get("/leagues/{league_id}/ratings", response_model=E.Ratings, tags=["valor"],
+            summary="Fuerza de cada equipo según el último modelo ajustado")
+    async def fuerzas(league_id: str):
+        if repo().liga(league_id) is None:
+            raise ErrorAPI(404, f"No existe la liga {league_id}")
+        fila = repo().modelo(league_id)
+        if fila is None:
+            raise ErrorAPI(404, "Todavía no hay un modelo ajustado para esta liga")
+        m = _modelo(fila)
+        equipos = [{"team": e, "attack": round(m.ataque[e], 4), "defense": round(m.defensa[e], 4),
+                    "strength": round(m.ataque[e] - m.defensa[e], 4),
+                    "goals_for_vs_average": round(math.exp(m.mu + m.ataque[e]), 3),
+                    "goals_against_vs_average": round(math.exp(m.mu + m.defensa[e]), 3)} for e in m.equipos]
+        equipos.sort(key=lambda t: -t["strength"])
+        return {"league_id": league_id, "model_fit_id": fila["id"], "trained_until": fila["hasta_utc"],
+                "trained_matches": fila["partidos"], "home_advantage": round(math.exp(m.ventaja_local), 4),
+                "rho": round(m.rho, 4), "teams": equipos}
 
     app.include_router(v1)
     return app

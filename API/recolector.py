@@ -4,6 +4,7 @@ Ejecutar desde la carpeta Version5:
     .venv\\Scripts\\python -m API.recolector                      # últimos 10 partidos de la Liga 1
     .venv\\Scripts\\python -m API.recolector --partidos 30 --historial 3
     .venv\\Scripts\\python -m API.recolector --desde-crudos        # sin internet: reprocesa datos/crudos/*.json
+    .venv\\Scripts\\python -m API.recolector --temporada          # todos los resultados de la temporada (sin cuotas)
 
 Cada ejecución queda en collector_runs y cada respuesta original en raw_payloads (RF-04, RNF-03).
 """
@@ -25,6 +26,7 @@ from API.fuentes import OddsHarvesterFuente, crear_fuente
 LIGA = "peru-liga-1"
 PAIS = "Perú"
 MERCADOS = ["1x2", "over_under_2_5", "btts"]
+EQUIPO_INICIAL = "tSWpiWmI"  # Alianza Lima en OddsPortal: desde él se recorren todos los rivales
 
 
 async def recolectar(repo: Repositorio, partidos: int, historial: int, liga: str = LIGA) -> dict:
@@ -52,6 +54,23 @@ async def recolectar(repo: Repositorio, partidos: int, historial: int, liga: str
     return {"ejecucion": run_id, "partidos": len(lista), "cuotas_nuevas": filas}
 
 
+async def temporada(repo: Repositorio, liga: str = LIGA) -> dict:
+    """Resultados de toda la temporada (para ajustar el modelo de goles), sin cuotas."""
+    fuente: OddsHarvesterFuente = crear_fuente("oddsharvester")
+    run_id = repo.iniciar_ejecucion(fuente.nombre, oddsharvester.__version__)
+    try:
+        partidos = await fuente.resultados_temporada(liga, EQUIPO_INICIAL)
+        for p in partidos:
+            repo.guardar_partido(p, run_id, PAIS)
+        for crudo in fuente.crudos:
+            repo.guardar_crudo(run_id, crudo)
+        repo.terminar_ejecucion(run_id, "ok", len(partidos))
+    except Exception as e:
+        repo.terminar_ejecucion(run_id, "error", 0, f"{type(e).__name__}: {e}")
+        raise
+    return {"ejecucion": run_id, "resultados": len(partidos)}
+
+
 def desde_crudos(repo: Repositorio, carpeta: Path, liga: str = LIGA) -> dict:
     """Reprocesa las respuestas originales guardadas en archivos, sin internet."""
     fuente = OddsHarvesterFuente(carpeta_crudos=None)
@@ -60,6 +79,8 @@ def desde_crudos(repo: Repositorio, carpeta: Path, liga: str = LIGA) -> dict:
     partidos = filas = 0
     for archivo in archivos:
         crudo = json.loads(archivo.read_text(encoding="utf-8"))
+        if crudo.get("comando") == "search_team":  # filas de búsqueda: mezclan ligas; se reprocesan con --temporada
+            continue
         for fila in crudo.get("filas", []):
             if "home_team" not in fila:  # filas de "solo enlaces"
                 continue
@@ -76,6 +97,7 @@ def main() -> None:
     parser.add_argument("--partidos", type=int, default=10, help="resultados de la temporada a traer (10)")
     parser.add_argument("--historial", type=int, default=1, help="partidos más recientes con historial de cuotas (1)")
     parser.add_argument("--desde-crudos", action="store_true", help="reprocesar datos/crudos sin internet")
+    parser.add_argument("--temporada", action="store_true", help="todos los resultados de la temporada, sin cuotas")
     parser.add_argument("--db", help="ruta de la base (por defecto datos/api.db)")
     args = parser.parse_args()
     logging.basicConfig(level=logging.ERROR)
@@ -83,6 +105,8 @@ def main() -> None:
     repo = Repositorio(conectar(args.db))
     if args.desde_crudos:
         resumen = desde_crudos(repo, Path("datos/crudos"))
+    elif args.temporada:
+        resumen = asyncio.run(temporada(repo))
     else:
         resumen = asyncio.run(recolectar(repo, args.partidos, args.historial))
     print("Listo:", resumen)

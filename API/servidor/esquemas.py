@@ -132,3 +132,68 @@ class Usage(BaseModel):
     remaining: int
     total_requests: int
     last_used: str | None
+
+
+# ---------------------------------------------------------------- fase 4: motor de valor
+class Signal(BaseModel):
+    id: int
+    type: str = Field(description="arbitrage, ev (valor esperado positivo) o alert (movimiento brusco)")
+    match_id: int
+    match: str = Field(examples=["Alianza Lima vs Universitario"])
+    kickoff_utc: str | None
+    market: str
+    bookmaker: str | None = Field(description="null en arbitraje: mezcla casas")
+    outcome: str | None = Field(description="null en arbitraje: cubre todos los resultados")
+    detected_at: str = Field(description="Hora UTC de la cuota que produjo la señal")
+    until: str | None = Field(description="Fin del arbitraje o de la alerta; null si seguía abierta")
+    value: float = Field(description="arbitrage: ganancia segura por unidad; ev: p·c − 1; alert: (máx − mín)/mín")
+    detail: dict[str, Any]
+    model_fit_id: int | None = None
+
+
+class SignalPage(BaseModel):
+    items: list[Signal]
+    next_cursor: str | None
+
+
+class OutcomeValue(BaseModel):
+    model: float = Field(description="Probabilidad del modelo Dixon y Coles")
+    market_proportional: float | None = Field(description="De la mejor cuota, quitando el margen en proporción")
+    market_shin: float | None = Field(description="De la mejor cuota, por el método de Shin")
+    best_odds: float | None
+    bookmaker: str | None
+    fair_odds: float = Field(description="1 / probabilidad del modelo")
+    expected_value: float | None = Field(description="p·c − 1 con la mejor cuota")
+    kelly: float | None = Field(description="Fracción de Kelly, solo informativa")
+
+
+class Prediction(BaseModel):
+    match_id: int
+    market: str
+    model: str = Field(examples=["dixon-coles"])
+    model_fit_id: int
+    trained_until: str = Field(description="El modelo solo usó partidos anteriores a esta hora")
+    trained_matches: int
+    expected_goals: dict[str, float]
+    most_likely_score: dict[str, Any]
+    shin_z: float | None = Field(description="Fracción de apuestas informadas según Shin")
+    outcomes: dict[str, OutcomeValue]
+
+
+class TeamRating(BaseModel):
+    team: str
+    attack: float = Field(description="Mayor = marca más")
+    defense: float = Field(description="Menor = recibe menos")
+    strength: float = Field(description="ataque − defensa")
+    goals_for_vs_average: float = Field(description="Goles que marcaría ante un rival promedio, en cancha neutral")
+    goals_against_vs_average: float
+
+
+class Ratings(BaseModel):
+    league_id: str
+    model_fit_id: int
+    trained_until: str
+    trained_matches: int
+    home_advantage: float = Field(description="exp(v): cuánto multiplica los goles jugar de local")
+    rho: float = Field(description="Corrección de Dixon y Coles para marcadores bajos")
+    teams: list[TeamRating]

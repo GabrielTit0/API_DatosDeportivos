@@ -1,0 +1,297 @@
+{
+  "fecha_utc": "2026-12-15T14:25:10+00:00",
+  "tamanos": [
+    100,
+    1000,
+    10000,
+    100000
+  ],
+  "experimentos": [
+    {
+      "id": "alias_exacto",
+      "titulo": "Alias exacto",
+      "modulo": "Normalización",
+      "n": "alias",
+      "estructura": "Tabla hash (dict)",
+      "ingenua": "Búsqueda lineal en lista",
+      "teoria": [
+        "1",
+        "n"
+      ],
+      "filas": [
+        {
+          "n": 100,
+          "estructura": 0.0217,
+          "ingenua": 0.3865
+        },
+        {
+          "n": 1000,
+          "estructura": 0.0285,
+          "ingenua": 3.5546
+        },
+        {
+          "n": 10000,
+          "estructura": 0.0305,
+          "ingenua": 35.6755
+        },
+        {
+          "n": 100000,
+          "estructura": 0.0333,
+          "ingenua": 418.0167
+        }
+      ]
+    },
+    {
+      "id": "alias_aproximado",
+      "titulo": "Alias aproximado (distancia ≤ 2)",
+      "modulo": "Normalización",
+      "n": "alias",
+      "estructura": "Árbol BK",
+      "ingenua": "Levenshtein contra todos los alias",
+      "teoria": [
+        "n^a",
+        "n"
+      ],
+      "max_n": 10000,
+      "filas": [
+        {
+          "n": 100,
+          "estructura": 1098.751,
+          "ingenua": 5903.017,
+          "comparaciones_estructura": 19.8,
+          "comparaciones_ingenua": 100
+        },
+        {
+          "n": 1000,
+          "estructura": 5932.465,
+          "ingenua": 67364.313,
+          "comparaciones_estructura": 97.7,
+          "comparaciones_ingenua": 1000
+        },
+        {
+          "n": 10000,
+          "estructura": 36813.8067,
+          "ingenua": 768951.6733,
+          "comparaciones_estructura": 592.8,
+          "comparaciones_ingenua": 10000
+        }
+      ]
+    },
+    {
+      "id": "historial",
+      "titulo": "Historial: 20 cuotas de un mercado desde una hora",
+      "modulo": "Almacenamiento",
+      "n": "filas de historial",
+      "estructura": "Índice B (market_id, observada_utc)",
+      "ingenua": "Tabla sin índice",
+      "teoria": [
+        "log n",
+        "n"
+      ],
+      "filas": [
+        {
+          "n": 100,
+          "estructura": 2.294,
+          "plan_estructura": "SEARCH odds_history USING INDEX ix (market_id=? AND observada_utc>?)",
+          "ingenua": 7.3773,
+          "plan_ingenua": "SCAN odds_history | USE TEMP B-TREE FOR ORDER BY"
+        },
+        {
+          "n": 1000,
+          "estructura": 7.772,
+          "plan_estructura": "SEARCH odds_history USING INDEX ix (market_id=? AND observada_utc>?)",
+          "ingenua": 40.818,
+          "plan_ingenua": "SCAN odds_history | USE TEMP B-TREE FOR ORDER BY"
+        },
+        {
+          "n": 10000,
+          "estructura": 22.815,
+          "plan_estructura": "SEARCH odds_history USING INDEX ix (market_id=? AND observada_utc>?)",
+          "ingenua": 349.78,
+          "plan_ingenua": "SCAN odds_history | USE TEMP B-TREE FOR ORDER BY"
+        },
+        {
+          "n": 100000,
+          "estructura": 26.456,
+          "plan_estructura": "SEARCH odds_history USING INDEX ix (market_id=? AND observada_utc>?)",
+          "ingenua": 3165.162,
+          "plan_ingenua": "SCAN odds_history | USE TEMP B-TREE FOR ORDER BY"
+        }
+      ]
+    },
+    {
+      "id": "mejor_cuota",
+      "titulo": "Mejor cuota tras cada cambio",
+      "modulo": "Motor de valor",
+      "n": "casas",
+      "estructura": "Máximos por resultado, O(1) y O(b) si baja la mejor",
+      "ingenua": "Recalcular todos los máximos, O(r·b)",
+      "teoria": [
+        "1",
+        "n"
+      ],
+      "filas": [
+        {
+          "n": 100,
+          "estructura": 0.2805,
+          "ingenua": 20.7231,
+          "recalculos_pct": 1.23
+        },
+        {
+          "n": 1000,
+          "estructura": 0.305,
+          "ingenua": 192.7428,
+          "recalculos_pct": 0.17
+        },
+        {
+          "n": 10000,
+          "estructura": 0.2313,
+          "ingenua": 1907.2,
+          "recalculos_pct": 0.0
+        },
+        {
+          "n": 100000,
+          "estructura": 0.6033,
+          "ingenua": 19015.7,
+          "recalculos_pct": 0.0
+        }
+      ]
+    },
+    {
+      "id": "arbitraje",
+      "titulo": "Arbitraje tras cada cambio",
+      "modulo": "Motor de valor",
+      "n": "mercados",
+      "estructura": "Una pasada sobre los máximos del mercado que cambió, O(r)",
+      "ingenua": "Revisar todos los mercados",
+      "teoria": [
+        "1",
+        "n"
+      ],
+      "filas": [
+        {
+          "n": 100,
+          "estructura": 1.7963,
+          "ingenua": 138.9766
+        },
+        {
+          "n": 1000,
+          "estructura": 1.8482,
+          "ingenua": 1391.3939
+        },
+        {
+          "n": 10000,
+          "estructura": 1.856,
+          "ingenua": 15110.502
+        },
+        {
+          "n": 100000,
+          "estructura": 1.8367,
+          "ingenua": 153131.17
+        }
+      ]
+    },
+    {
+      "id": "alertas",
+      "titulo": "Máximo y mínimo de la ventana de alertas",
+      "modulo": "Motor de valor",
+      "n": "cambios dentro de la ventana",
+      "estructura": "Dos colas dobles monótonas, O(1) amortizado",
+      "ingenua": "Recorrer la ventana completa, O(w)",
+      "teoria": [
+        "1",
+        "n"
+      ],
+      "filas": [
+        {
+          "n": 100,
+          "estructura": 1.2339,
+          "ingenua": 8.9351
+        },
+        {
+          "n": 1000,
+          "estructura": 1.2089,
+          "ingenua": 76.3518
+        },
+        {
+          "n": 10000,
+          "estructura": 1.159,
+          "ingenua": 749.5793
+        },
+        {
+          "n": 100000,
+          "estructura": 1.2467,
+          "ingenua": 7601.31
+        }
+      ]
+    },
+    {
+      "id": "programacion",
+      "titulo": "Siguiente consulta a programar",
+      "modulo": "Ingesta",
+      "n": "tareas",
+      "estructura": "Montículo binario, O(log m)",
+      "ingenua": "Recorrer todas las tareas, O(m)",
+      "teoria": [
+        "log n",
+        "n"
+      ],
+      "filas": [
+        {
+          "n": 100,
+          "estructura": 0.7977,
+          "ingenua": 3.1616
+        },
+        {
+          "n": 1000,
+          "estructura": 1.4712,
+          "ingenua": 29.3597
+        },
+        {
+          "n": 10000,
+          "estructura": 2.8225,
+          "ingenua": 362.1065
+        },
+        {
+          "n": 100000,
+          "estructura": 5.62,
+          "ingenua": 3991.9933
+        }
+      ]
+    },
+    {
+      "id": "limites",
+      "titulo": "Límite de peticiones por clave",
+      "modulo": "API",
+      "n": "peticiones por minuto",
+      "estructura": "Cubeta de fichas, O(1)",
+      "ingenua": "Contar las peticiones del último minuto en una lista",
+      "teoria": [
+        "1",
+        "n"
+      ],
+      "filas": [
+        {
+          "n": 100,
+          "estructura": 0.8978,
+          "ingenua": 5.2044
+        },
+        {
+          "n": 1000,
+          "estructura": 0.9022,
+          "ingenua": 46.9522
+        },
+        {
+          "n": 10000,
+          "estructura": 0.872,
+          "ingenua": 441.0085
+        },
+        {
+          "n": 100000,
+          "estructura": 0.9167,
+          "ingenua": 5514.5767
+        }
+      ]
+    }
+  ]
+}

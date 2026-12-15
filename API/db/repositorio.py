@@ -320,6 +320,47 @@ class Repositorio:
             "SELECT * FROM collector_runs WHERE fuente = ? ORDER BY id DESC LIMIT 1", (fuente,)
         ).fetchone()
 
+    # ---------------------------------------------------------- fase 4: motor de valor
+    def senales(
+        self, tipo: str | None = None, match_id: int | None = None, limite: int = 20, cursor: str | None = None
+    ) -> tuple[list[sqlite3.Row], str | None]:
+        """Señales de valor, de la más reciente a la más antigua, con el mismo cursor que los partidos."""
+        condiciones, valores = ["1 = 1"], []
+        if tipo:
+            condiciones.append("s.tipo = ?")
+            valores.append(tipo)
+        if match_id:
+            condiciones.append("s.match_id = ?")
+            valores.append(match_id)
+        if cursor:
+            condiciones.append("(s.detectada_utc, s.id) < (?, ?)")
+            valores += list(cursor_decodificar(cursor))
+        filas = self.con.execute(
+            f"""SELECT s.*, k.clave AS mercado, b.nombre AS casa, tl.nombre_oficial AS local, tv.nombre_oficial AS visita,
+                       m.inicio_utc
+                FROM value_signals s JOIN markets k ON k.id = s.market_id JOIN matches m ON m.id = s.match_id
+                JOIN teams tl ON tl.id = m.local_id JOIN teams tv ON tv.id = m.visita_id
+                LEFT JOIN bookmakers b ON b.id = s.bookmaker_id
+                WHERE {' AND '.join(condiciones)} ORDER BY s.detectada_utc DESC, s.id DESC LIMIT ?""",
+            (*valores, limite + 1),
+        ).fetchall()
+        siguiente = None
+        if len(filas) > limite:
+            filas = filas[:limite]
+            siguiente = cursor_codificar(filas[-1]["detectada_utc"], filas[-1]["id"])
+        return filas, siguiente
+
+    def modelo(self, league_id: str, hasta: str | None = None) -> sqlite3.Row | None:
+        """El modelo ajustado más reciente que solo usa partidos anteriores a `hasta` (o el último de todos)."""
+        if hasta:
+            return self.con.execute(
+                """SELECT * FROM model_fits WHERE league_id = ? AND substr(hasta_utc, 1, 10) <= substr(?, 1, 10)
+                   ORDER BY hasta_utc DESC LIMIT 1""", (league_id, hasta)).fetchone()
+        return self.con.execute(
+            "SELECT * FROM model_fits WHERE league_id = ? ORDER BY hasta_utc DESC LIMIT 1", (league_id,)
+        ).fetchone()
+
     def conteos(self) -> dict[str, int]:
-        tablas = ["matches", "teams", "bookmakers", "markets", "odds_history", "raw_payloads", "collector_runs"]
+        tablas = ["matches", "teams", "bookmakers", "markets", "odds_history", "raw_payloads", "collector_runs",
+                  "value_signals", "model_fits"]
         return {t: self.con.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] for t in tablas}

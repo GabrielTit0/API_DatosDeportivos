@@ -1,0 +1,14 @@
+# Entorno y cachés de Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.coverage
+
+# Respuestas originales de cada consulta (se regeneran al ejecutar)
+datos/crudos/
+
+# Grabaciones HAR de las pruebas de integración de OddsHarvester (273 MB).
+# Las pruebas unitarias no las necesitan; las de integración se desactivan por defecto.
+OddsHarvester/tests/integration/fixtures/

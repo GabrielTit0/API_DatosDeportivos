@@ -17,6 +17,7 @@ from API.tiempo_real.estados import TRANSICIONES
 from API.tiempo_real.reproduccion import LIGA_REPRODUCCION
 
 PAGINA = Path(__file__).resolve().parent.parent / "web" / "app.html"
+ICONO = PAGINA.with_name("favicon.svg")
 AVISO = "Simulación académica con créditos ficticios, sin dinero real. Solo para mayores de 18 años."
 
 
@@ -219,3 +220,8 @@ def registrar(app: FastAPI, v1: APIRouter, autenticar, ErrorAPI, partido_o_404) 
     @app.get("/app", include_in_schema=False)
     async def pagina():
         return FileResponse(PAGINA, media_type="text/html")
+
+    @app.get("/favicon.ico", include_in_schema=False)
+    async def icono():
+        # Los navegadores piden /favicon.ico en cada página: sin esta ruta el registro muestra un 404.
+        return FileResponse(ICONO, media_type="image/svg+xml")

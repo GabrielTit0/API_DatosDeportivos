@@ -164,6 +164,10 @@ Con el servidor levantado (`.venv\Scripts\python -m API.servidor`), abre **http:
 3. Durante la previa puedes apostar. Al empezar el partido los mercados se suspenden, porque no hay cuotas en vivo.
 4. Al final el partido pasa a FT y luego a SETTLED, y las apuestas se liquidan solas.
 
+Cada usuario nuevo ve al registrarse un **recorrido guiado** de 9 pasos que resalta cada parte de la página
+(partidos, reproducciones, marcador, cuotas, boleto, señales, saldo y apuestas). Puede reproducir un partido
+durante el recorrido para verlo en vivo, y repetirlo cuando quiera con el botón «Recorrido».
+
 Las cuotas y el marcador final son reales. Los minutos de los goles y las horas de los estados son simulados, y
 la página lo dice. Con la opción del VAR se agrega un gol que después se anula, para mostrar GOAL_CANCELLED.
 Cada reproducción es una copia del partido en la liga «Reproducciones (demo)», así no se mezcla con los datos

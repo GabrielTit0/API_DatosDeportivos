@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="/favicon.ico">
 <script>if (localStorage.getItem("tema") === "oscuro") document.documentElement.dataset.tema = "oscuro";</script>
-<title>Liga 1 en vivo · Plataforma simulada</title>
+<title>Kancha · Liga 1 en vivo (simulación)</title>
 <style>
 /* Colores de la página. Para cambiarlos, edita estos dos bloques: modo claro y modo oscuro. */
 :root { color-scheme: light;
@@ -47,7 +47,7 @@ header { display: flex; align-items: center; gap: 18px; padding: 14px 28px; posi
 .logo { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 18px;
   background: var(--accent); }
 header h1 { font: 700 21px/1 var(--num); margin: 0; }
-header h1 span { color: var(--accent); }
+header h1 span { color: var(--accent); font-size: 14px; margin-left: 4px; white-space: nowrap; }
 .aviso { font-size: 12px; color: var(--gold); background: var(--gold-soft); border: 1px solid transparent; padding: 4px 12px; border-radius: 999px; }
 #tema { margin-left: auto; }
 header .cuenta { display: flex; gap: 14px; align-items: center; color: var(--muted); }
@@ -309,7 +309,7 @@ input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
 </head>
 <body>
 <header>
-  <div class="marca"><div class="logo">⚽</div><h1>Liga 1 <span>en vivo</span></h1></div>
+  <div class="marca"><div class="logo">⚽</div><h1>Kancha <span>Liga 1 en vivo</span></h1></div>
   <span class="aviso">Simulación académica · créditos ficticios · solo +18</span>
   <button class="btn chico" id="tema" type="button"></button>
   <div class="cuenta oculto" id="cuenta">
@@ -551,7 +551,9 @@ function pintarResumen(bets) {
 
 // ------------------------------------------------------------ partidos
 let partidos = [], filtro = "jugados";
-const FILTROS = { jugados: ["Jugados", (p) => !!p.score], proximos: ["Por jugarse", (p) => !p.score], todos: ["Todos", () => true] };
+// El servidor no manda el marcador final de un partido jugado: se descubre al reproducirlo.
+const yaJugado = (p) => p.status === "FT" || p.status === "SETTLED";
+const FILTROS = { jugados: ["Jugados", yaJugado], proximos: ["Por jugarse", (p) => !yaJugado(p)], todos: ["Todos", () => true] };
 const sinTildes = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 async function cargarJugados() {
   try { partidos = (await api("/v1/leagues/peru-liga-1/matches?with_odds=true&limit=100")).items; }
@@ -575,11 +577,11 @@ function pintarJugados() {
   $("jugados").innerHTML = visibles.length ? "" : `<div class="nota">${partidos.length ? "Ningún partido coincide. Prueba otro equipo u otro filtro." : "No hay partidos con cuotas. Corre el recolector."}</div>`;
   for (const p of visibles) {
     const d = document.createElement("div"); d.className = "item";
-    d.innerHTML = `<div class="duelo"><div class="eq">${escudo(p.home.name)}<span>${p.home.name}</span><b>${p.score ? p.score.home : ""}</b></div>
-      <div class="eq">${escudo(p.away.name)}<span>${p.away.name}</span><b>${p.score ? p.score.away : ""}</b></div><small>${lima.format(new Date(p.kickoff_utc))}</small></div>
-      <div class="lado">${p.score ? '<button class="btn primario chico repro">▶ Reproducir</button>' : '<span class="chip espera">Por jugarse</span>'}<button class="btn chico verCuotas">Cuotas</button></div>`;
+    d.innerHTML = `<div class="duelo"><div class="eq">${escudo(p.home.name)}<span>${p.home.name}</span></div>
+      <div class="eq">${escudo(p.away.name)}<span>${p.away.name}</span></div><small>${lima.format(new Date(p.kickoff_utc))}${yaJugado(p) ? "<br>Resultado oculto" : ""}</small></div>
+      <div class="lado">${yaJugado(p) ? '<button class="btn primario chico repro">▶ Reproducir</button>' : '<span class="chip espera">Por jugarse</span>'}<button class="btn chico verCuotas">Cuotas</button></div>`;
     d.querySelector(".verCuotas").onclick = () => analizar(p.id, p.home.name, p.away.name);
-    if (p.score) d.querySelector(".repro").onclick = async (ev) => {
+    if (yaJugado(p)) d.querySelector(".repro").onclick = async (ev) => {
       ev.target.disabled = true;
       try {
         const rep = await api("/v1/replays", { method: "POST", body: JSON.stringify({ match_id: p.id, speed: +$("velocidad").value, prematch_seconds: +$("previa").value, var: $("var").checked }) });
@@ -682,7 +684,7 @@ function pintarMarcador() {
   const texto = `${foto.score.home} - ${foto.score.away}`, g = $("goles");
   if (g.textContent !== texto && g.dataset.partido == actual) { g.classList.remove("gol"); void g.offsetWidth; g.classList.add("gol"); }
   g.textContent = texto; g.dataset.partido = actual;
-  document.title = `${foto.match.home} ${foto.score.home}-${foto.score.away} ${foto.match.away}`;
+  document.title = `${foto.match.home} ${foto.score.home}-${foto.score.away} ${foto.match.away} · Kancha`;
 }
 function pintarReloj() {
   if (!foto) return;
@@ -880,10 +882,10 @@ setInterval(() => { if ($("analisis").open && an.id === actual && foto?.markets[
 const recorrido = (() => {
   const enVivo = "Aparece cuando eliges un partido. Pulsa «Siguiente» y luego «Reproducir» en la lista.";
   const PASOS = [
-    { icono: "⚽", titulo: "¡Bienvenido a Liga 1 en vivo!",
+    { icono: "⚽", titulo: "¡Bienvenido a Kancha!",
       texto: "Tienes <b>1000 créditos ficticios</b> para apostar en partidos reales de la Liga 1, con sus cuotas reales. En un minuto te muestro cómo funciona la página." },
     { sel: () => $("jugados").closest(".panel"), titulo: "Elige un partido",
-      texto: "Son partidos ya jugados, con las cuotas que tuvieron. Pulsa «Reproducir» en el que quieras. En <b>Opciones de la reproducción</b> cambias la velocidad, la previa de cuotas y el gol anulado por VAR.",
+      texto: "Son partidos ya jugados, con las cuotas que tuvieron. El <b>resultado está oculto</b> para que apuestes sin conocerlo. Pulsa «Reproducir» en el que quieras. En <b>Opciones de la reproducción</b> cambias la velocidad, la previa de cuotas y el gol anulado por VAR.",
       accion: { texto: "▶ Reproducir el primero para seguir el recorrido", hacer: reproducirPrimero } },
     { sel: () => $("reproducciones").closest(".panel"), titulo: "Tus reproducciones",
       texto: "Cada partido que reproduces queda aquí. <b>En curso</b> parpadea mientras se juega; con «Ver» vuelves a cualquiera, aunque ya haya terminado." },

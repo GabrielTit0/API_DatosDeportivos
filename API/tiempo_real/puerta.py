@@ -110,6 +110,10 @@ class Puerta:
                 continue
             if match_id in conexion.partidos:
                 continue
+            if conexion.identidad[0] == "usuario" and self.centro.reservado(match_id):
+                conexion.cola.put_nowait({"type": "error", "code": "resultado_oculto",
+                                          "message": "Reproduce el partido para ver cómo terminó"})
+                continue
             if self.suscripciones.get(conexion.identidad, 0) >= self.max_suscripciones:
                 conexion.cola.put_nowait({"type": "error", "code": "limite_suscripciones",
                                           "message": f"Máximo {self.max_suscripciones} suscripciones por clave"})

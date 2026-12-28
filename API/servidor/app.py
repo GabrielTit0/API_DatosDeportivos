@@ -27,8 +27,8 @@ from API.db.repositorio import Repositorio
 from API.fuentes import FUENTES
 from API.servidor import esquemas as E
 from API.plataforma.cuentas import ErrorPlataforma, Plataforma
-from API.servidor.seguridad import CubetaFichas
-from API.tiempo_real.centro import CentroPartidos
+from API.servidor.seguridad import CubetaFichas, LimiteIntentos
+from API.tiempo_real.centro import CentroPartidos, resultado_reservado
 from API.tiempo_real.estados import TransicionInvalida
 from API.tiempo_real.flujo import FlujoEventos
 from API.tiempo_real.puerta import Puerta
@@ -64,8 +64,11 @@ def _provenance(fila: sqlite3.Row) -> dict:
     }
 
 
-def _partido(fila: sqlite3.Row) -> dict:
+def _partido(fila: sqlite3.Row, ocultar_final: bool = False) -> dict:
+    """Con `ocultar_final`, un partido real ya terminado va sin marcador: quien apuesta en su reproducción
+    no debe conocer el resultado. Las reproducciones sí muestran el suyo, porque se está emitiendo."""
     jugado = fila["goles_local"] is not None and fila["goles_visita"] is not None
+    oculto = ocultar_final and resultado_reservado(fila["league_id"], fila["estado"])
     return {
         "id": fila["id"],
         "league_id": fila["league_id"],
@@ -74,7 +77,7 @@ def _partido(fila: sqlite3.Row) -> dict:
         "away": {"id": fila["visita_id"], "name": fila["visita"]},
         "kickoff_utc": fila["inicio_utc"],
         "status": fila["estado"],
-        "score": {"home": fila["goles_local"], "away": fila["goles_visita"]} if jugado else None,
+        "score": {"home": fila["goles_local"], "away": fila["goles_visita"]} if jugado and not oculto else None,
         "url": fila["url"],
         "provenance": _provenance(fila),
     }
@@ -116,6 +119,7 @@ def crear_app(ruta_db: str | None = None, cubeta: CubetaFichas | None = None) ->
     con = app.state.repo.con
     app.state.flujo = FlujoEventos()
     app.state.plataforma = Plataforma(con)
+    app.state.intentos = LimiteIntentos()
     app.state.centro = CentroPartidos(con, app.state.flujo, app.state.plataforma)
     app.state.puerta = Puerta(app.state.centro, app.state.flujo)
     app.state.plataforma.estado_mercado = app.state.centro.estado_mercado
@@ -150,6 +154,7 @@ def crear_app(ruta_db: str | None = None, cubeta: CubetaFichas | None = None) ->
         return app.state.repo
 
     async def autenticar(
+        request: Request,
         response: Response,
         x_api_key: Annotated[str | None, Security(ESQUEMA_CLAVE)] = None,
         sesion: Annotated[HTTPAuthorizationCredentials | None, Security(ESQUEMA_SESION)] = None,
@@ -168,6 +173,7 @@ def crear_app(ruta_db: str | None = None, cubeta: CubetaFichas | None = None) ->
             if clave is None:
                 raise ErrorAPI(403, "La clave no existe o está desactivada")
             cuenta = clave["id"]
+        request.state.con_sesion = clave is None  # la plataforma web no recibe los marcadores finales
         decision = app.state.cubeta.tomar(cuenta)
         cabeceras = {"RateLimit-Limit": str(LIMITE_POR_MINUTO), "RateLimit-Remaining": str(decision.restantes),
                      "RateLimit-Reset": str(decision.reinicio_s)}
@@ -199,6 +205,7 @@ def crear_app(ruta_db: str | None = None, cubeta: CubetaFichas | None = None) ->
     @v1.get("/leagues/{league_id}/matches", response_model=E.MatchPage, tags=["partidos"],
             summary="Partidos de una liga, del más reciente al más antiguo")
     async def partidos_de_liga(
+        request: Request,
         league_id: str,
         date_from: Annotated[datetime | None, Query(description="Desde (incluida), UTC si no lleva zona")] = None,
         date_to: Annotated[datetime | None, Query(description="Hasta (excluida)")] = None,
@@ -215,7 +222,7 @@ def crear_app(ruta_db: str | None = None, cubeta: CubetaFichas | None = None) ->
                                                with_odds)
         except (ValueError, TypeError):
             raise ErrorAPI(400, "El cursor no es válido") from None
-        return {"items": [_partido(f) for f in filas], "next_cursor": siguiente}
+        return {"items": [_partido(f, request.state.con_sesion) for f in filas], "next_cursor": siguiente}
 
     def _partido_o_404(match_id: int) -> sqlite3.Row:
         fila = repo().partido(match_id)
@@ -231,11 +238,11 @@ def crear_app(ruta_db: str | None = None, cubeta: CubetaFichas | None = None) ->
         return mercado
 
     @v1.get("/matches/{match_id}", response_model=E.MatchDetail, tags=["partidos"], summary="Detalle de un partido")
-    async def partido(match_id: int):
+    async def partido(request: Request, match_id: int):
         fila = _partido_o_404(match_id)
         mercados = [{"key": m["clave"], "name": m["tipo"], "period": m["periodo"], "status": m["estado"]}
                     for m in repo().mercados(match_id)]
-        return {**_partido(fila), "markets": mercados}
+        return {**_partido(fila, request.state.con_sesion), "markets": mercados}
 
     @v1.get("/matches/{match_id}/odds", response_model=E.MatchOdds, tags=["cuotas"],
             summary="Cuotas vigentes por casa, mejor cuota, probabilidad implícita, margen y arbitraje")
@@ -327,6 +334,7 @@ def crear_app(ruta_db: str | None = None, cubeta: CubetaFichas | None = None) ->
     @v1.get("/signals", response_model=E.SignalPage, tags=["valor"],
             summary="Señales de valor: arbitrajes, apuestas +EV y alertas de movimiento")
     async def senales(
+        request: Request,
         type: Annotated[str | None, Query(pattern="^(arbitrage|ev|alert)$")] = None,
         match_id: int | None = None,
         limit: Annotated[int, Query(ge=1, le=100)] = 20,
@@ -336,11 +344,12 @@ def crear_app(ruta_db: str | None = None, cubeta: CubetaFichas | None = None) ->
             filas, siguiente = repo().senales(type, match_id, limit, cursor)
         except (ValueError, TypeError):
             raise ErrorAPI(400, "El cursor no es válido") from None
+        reservado = {"resultado_real", "acerto"} if request.state.con_sesion else set()  # delatan cómo terminó
         return {"next_cursor": siguiente, "items": [{
             "id": f["id"], "type": f["tipo"], "match_id": f["match_id"], "match": f"{f['local']} vs {f['visita']}",
             "kickoff_utc": f["inicio_utc"], "market": f["mercado"], "bookmaker": f["casa"], "outcome": f["resultado"],
             "detected_at": f["detectada_utc"], "until": f["hasta_utc"], "value": f["valor"],
-            "detail": json.loads(f["detalle"]), "model_fit_id": f["model_fit_id"]} for f in filas]}
+            "detail": {k: v for k, v in json.loads(f["detalle"]).items() if k not in reservado}, "model_fit_id": f["model_fit_id"]} for f in filas]}
 
     @v1.get("/matches/{match_id}/prediction", response_model=E.Prediction, tags=["valor"],
             summary="Pronóstico del modelo Dixon y Coles frente al mercado, con valor esperado y Kelly")

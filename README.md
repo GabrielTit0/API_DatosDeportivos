@@ -161,6 +161,8 @@ Con el servidor levantado (`.venv\Scripts\python -m API.servidor`), abre **http:
    deposita ni se retira dinero.
 2. Elige un partido jugado y pulsa **Reproducir**. Sus cuotas reales se vuelven a emitir por WebSocket en
    1 a 4 minutos de previa y luego se juega el partido a la velocidad elegida (60× = 1,5 minutos).
+   La lista no muestra el resultado final, y la API tampoco lo entrega a una sesión de la plataforma (con una clave
+   `X-API-Key` sí), para que nadie apueste sabiendo cómo terminó.
 3. Durante la previa puedes apostar. Al empezar el partido los mercados se suspenden, porque no hay cuotas en vivo.
 4. Al final el partido pasa a FT y luego a SETTLED, y las apuestas se liquidan solas.
 
@@ -194,7 +196,7 @@ Los mensajes son `odds`, `status`, `event`, `market`, `signal` (arbitraje, alert
 
 | Ruta | Qué hace |
 |---|---|
-| `POST /v1/auth/register`, `/login`, `/logout` | Cuentas y sesiones (contraseña con scrypt, token guardado como hash) |
+| `POST /v1/auth/register`, `/login`, `/logout` | Cuentas y sesiones (contraseña con scrypt, token guardado como hash). Tras 5 contraseñas fallidas de un correo responde 429 y permite un intento por minuto |
 | `GET /v1/wallet` | Saldo, movimientos y límites |
 | `POST /v1/bets`, `GET /v1/bets` | Apostar (entre 1 y 200 créditos, 500 por día) y ver mis apuestas |
 | `GET /v1/matches/{id}/events` | Goles, VAR y cambios de estado del partido |

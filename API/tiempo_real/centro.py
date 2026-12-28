@@ -40,6 +40,11 @@ class Reloj:
         return int(self.minuto + (time.monotonic() - self.desde) * self.minutos_por_s)
 
 
+def resultado_reservado(league_id: str, estado: str) -> bool:
+    """Un partido real ya terminado: su resultado no se muestra a quien puede apostar en su reproducción."""
+    return estado in ("FT", "SETTLED") and league_id != "demo-replay"
+
+
 class CentroPartidos:
     def __init__(self, con: sqlite3.Connection, flujo: FlujoEventos, plataforma: Plataforma):
         self.con = con
@@ -188,6 +193,10 @@ class CentroPartidos:
             if f["resultado"] not in mejores or f["cuota_decimal"] > mejores[f["resultado"]]["odds"]:
                 mejores[f["resultado"]] = {"odds": f["cuota_decimal"], "bookmaker": f["casa"]}
         return dict(sorted(mejores.items(), key=lambda kv: ORDEN.get(kv[0], 9)))
+
+    def reservado(self, match_id: int) -> bool:
+        liga = self.con.execute("SELECT league_id FROM matches WHERE id = ?", (match_id,)).fetchone()["league_id"]
+        return resultado_reservado(liga, self.ciclo(match_id).estado)
 
     def foto(self, match_id: int) -> dict[str, Any]:
         """Lo que recibe un cliente al suscribirse: estado, marcador, minuto, cuotas vigentes y señales."""

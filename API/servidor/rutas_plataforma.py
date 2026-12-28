@@ -18,6 +18,7 @@ from API.tiempo_real.reproduccion import LIGA_REPRODUCCION
 
 PAGINA = Path(__file__).resolve().parent.parent / "web" / "app.html"
 ICONO = PAGINA.with_name("favicon.svg")
+DATOS = PAGINA.parents[2] / "datos"  # aquí deja sus resultados python -m API.experimentos
 AVISO = "Simulación académica con créditos ficticios, sin dinero real. Solo para mayores de 18 años."
 
 
@@ -229,6 +230,19 @@ def registrar(app: FastAPI, v1: APIRouter, autenticar, ErrorAPI, partido_o_404) 
     @app.get("/app", include_in_schema=False)
     async def pagina():
         return FileResponse(PAGINA, media_type="text/html")
+
+    @app.get("/app/experimentos.json", include_in_schema=False)
+    async def experimentos_json():
+        return _experimentos("experimentos.json", "application/json")
+
+    @app.get("/app/experimentos", include_in_schema=False)
+    async def experimentos_html():
+        return _experimentos("experimentos.html", "text/html")
+
+    def _experimentos(nombre: str, tipo: str) -> FileResponse:
+        if not (DATOS / nombre).exists():
+            raise ErrorAPI(404, "Todavía no hay tiempos medidos: ejecuta python -m API.experimentos")
+        return FileResponse(DATOS / nombre, media_type=tipo, headers={"Cache-Control": "no-cache"})  # se vuelve a medir a veces
 
     @app.get("/favicon.ico", include_in_schema=False)
     async def icono():

@@ -13,6 +13,7 @@ Los parámetros se ajustan por máxima verosimilitud (scipy, L-BFGS-B).
 from __future__ import annotations
 
 import math
+from collections import Counter
 from dataclasses import dataclass, field
 from datetime import datetime
 
@@ -21,6 +22,7 @@ from scipy.optimize import minimize
 from scipy.stats import poisson
 
 MAX_GOLES = 10  # la matriz de marcadores va de 0-0 a 10-10
+MIN_PARTIDOS_EQUIPO = 10  # con menos partidos de un equipo (p. ej. recién ascendido) no se dan señales de valor
 
 
 @dataclass
@@ -51,6 +53,7 @@ class ModeloDixonColes:
     rho: float = 0.0
     partidos: int = 0
     log_verosimilitud: float = 0.0
+    partidos_equipo: dict[str, int] = field(default_factory=dict)
 
     @classmethod
     def ajustar(cls, resultados: list[Resultado], xi: float = 0.0019, hoy: datetime | None = None) -> ModeloDixonColes:
@@ -90,6 +93,7 @@ class ModeloDixonColes:
             defensa=dict(zip(equipos, d.tolist())),
             mu=float(mu), ventaja_local=float(v), rho=float(rho),
             partidos=len(resultados), log_verosimilitud=-float(sol.fun),
+            partidos_equipo=dict(Counter(e for r in resultados for e in (r.local, r.visitante))),
         )
 
     def goles_esperados(self, local: str, visitante: str) -> tuple[float, float]:
@@ -127,3 +131,7 @@ class ModeloDixonColes:
 
     def conoce(self, *equipos: str) -> bool:
         return all(e in self.ataque for e in equipos)
+
+    def confiable(self, *equipos: str) -> bool:
+        """El modelo vio suficientes partidos de cada equipo como para comparar su probabilidad con el mercado."""
+        return all(self.partidos_equipo.get(e, 0) >= MIN_PARTIDOS_EQUIPO for e in equipos)

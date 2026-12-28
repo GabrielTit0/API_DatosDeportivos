@@ -6,12 +6,14 @@ import os
 import sqlite3
 from pathlib import Path
 
+from API.ligas import LIGAS as CATALOGO
+
 RUTA_POR_DEFECTO = Path(os.environ.get("API_DB", "datos/api.db"))
 _ESQUEMA = Path(__file__).with_name("esquema.sql")
 
 LIGAS = [
-    # id de OddsHarvester, nombre, país, nivel
-    ("peru-liga-1", "Liga 1", "Perú", 1),
+    # id, nombre, país, nivel: salen del catálogo (API/ligas.py)
+    *((liga.id, liga.nombre, liga.pais, liga.nivel) for liga in CATALOGO.values()),
     # Copias de partidos jugados que se vuelven a emitir como si fueran en vivo (modo de reproducción).
     # Van en una liga aparte para no mezclarse con los datos reales ni con el modelo.
     ("demo-replay", "Reproducciones (demo)", "Perú", 1),

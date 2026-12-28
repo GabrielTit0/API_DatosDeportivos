@@ -1,11 +1,16 @@
 {
-  "fecha_utc": "2026-12-15T15:31:27+00:00",
+  "fecha_utc": "2026-12-28T03:32:16+00:00",
   "tamanos": [
     100,
     1000,
     10000,
     100000
   ],
+  "datos": {
+    "ligas": 9,
+    "equipos": 203,
+    "cuotas": 112544
+  },
   "experimentos": [
     {
       "id": "alias_exacto",
@@ -21,23 +26,23 @@
       "filas": [
         {
           "n": 100,
-          "estructura": 0.0239,
-          "ingenua": 0.3935
+          "estructura": 0.0242,
+          "ingenua": 0.3778
         },
         {
           "n": 1000,
-          "estructura": 0.0292,
-          "ingenua": 3.6837
+          "estructura": 0.0288,
+          "ingenua": 3.6064
         },
         {
           "n": 10000,
-          "estructura": 0.033,
-          "ingenua": 36.1395
+          "estructura": 0.03,
+          "ingenua": 35.604
         },
         {
           "n": 100000,
           "estructura": 0.0333,
-          "ingenua": 423.7567
+          "ingenua": 449.23
         }
       ]
     },
@@ -56,23 +61,23 @@
       "filas": [
         {
           "n": 100,
-          "estructura": 1485.261,
-          "ingenua": 5593.113,
-          "comparaciones_estructura": 30.0,
+          "estructura": 1770.312,
+          "ingenua": 5637.779,
+          "comparaciones_estructura": 35.0,
           "comparaciones_ingenua": 100
         },
         {
           "n": 1000,
-          "estructura": 9648.08,
-          "ingenua": 261601.026,
-          "comparaciones_estructura": 106.4,
+          "estructura": 9836.108,
+          "ingenua": 60784.555,
+          "comparaciones_estructura": 174.1,
           "comparaciones_ingenua": 1000
         },
         {
           "n": 10000,
-          "estructura": 64416.7133,
-          "ingenua": 1748102.36,
-          "comparaciones_estructura": 617.7,
+          "estructura": 90329.07,
+          "ingenua": 678775.8467,
+          "comparaciones_estructura": 1345.9,
           "comparaciones_ingenua": 10000
         }
       ]
@@ -91,30 +96,30 @@
       "filas": [
         {
           "n": 100,
-          "estructura": 2.2647,
+          "estructura": 2.1707,
           "plan_estructura": "SEARCH odds_history USING INDEX ix (market_id=? AND observada_utc>?)",
-          "ingenua": 7.6397,
+          "ingenua": 7.7897,
           "plan_ingenua": "SCAN odds_history | USE TEMP B-TREE FOR ORDER BY"
         },
         {
           "n": 1000,
-          "estructura": 7.8,
+          "estructura": 7.6367,
           "plan_estructura": "SEARCH odds_history USING INDEX ix (market_id=? AND observada_utc>?)",
-          "ingenua": 41.575,
+          "ingenua": 41.6607,
           "plan_ingenua": "SCAN odds_history | USE TEMP B-TREE FOR ORDER BY"
         },
         {
           "n": 10000,
-          "estructura": 22.526,
+          "estructura": 23.2507,
           "plan_estructura": "SEARCH odds_history USING INDEX ix (market_id=? AND observada_utc>?)",
-          "ingenua": 347.7917,
+          "ingenua": 350.771,
           "plan_ingenua": "SCAN odds_history | USE TEMP B-TREE FOR ORDER BY"
         },
         {
           "n": 100000,
-          "estructura": 26.046,
+          "estructura": 26.01,
           "plan_estructura": "SEARCH odds_history USING INDEX ix (market_id=? AND observada_utc>?)",
-          "ingenua": 3175.03,
+          "ingenua": 3288.628,
           "plan_ingenua": "SCAN odds_history | USE TEMP B-TREE FOR ORDER BY"
         }
       ]
@@ -133,26 +138,26 @@
       "filas": [
         {
           "n": 100,
-          "estructura": 0.2775,
-          "ingenua": 20.755,
-          "recalculos_pct": 1.17
+          "estructura": 0.2556,
+          "ingenua": 20.9167,
+          "recalculos_pct": 0.97
         },
         {
           "n": 1000,
-          "estructura": 0.3501,
-          "ingenua": 191.7358,
-          "recalculos_pct": 0.23
+          "estructura": 0.295,
+          "ingenua": 196.2593,
+          "recalculos_pct": 0.17
         },
         {
           "n": 10000,
-          "estructura": 0.2357,
-          "ingenua": 1903.0743,
+          "estructura": 0.23,
+          "ingenua": 1960.1733,
           "recalculos_pct": 0.0
         },
         {
           "n": 100000,
-          "estructura": 0.5767,
-          "ingenua": 19108.2333,
+          "estructura": 0.71,
+          "ingenua": 20690.1,
           "recalculos_pct": 0.0
         }
       ]
@@ -171,23 +176,23 @@
       "filas": [
         {
           "n": 100,
-          "estructura": 1.8102,
-          "ingenua": 140.5936
+          "estructura": 1.8289,
+          "ingenua": 138.7198
         },
         {
           "n": 1000,
-          "estructura": 2.4171,
-          "ingenua": 1407.2429
+          "estructura": 1.9888,
+          "ingenua": 1394.6734
         },
         {
           "n": 10000,
-          "estructura": 1.847,
-          "ingenua": 15350.234
+          "estructura": 1.811,
+          "ingenua": 15185.731
         },
         {
           "n": 100000,
-          "estructura": 1.84,
-          "ingenua": 156399.9333
+          "estructura": 1.7767,
+          "ingenua": 156598.5467
         }
       ]
     },
@@ -205,23 +210,23 @@
       "filas": [
         {
           "n": 100,
-          "estructura": 1.2138,
-          "ingenua": 9.1691
+          "estructura": 1.2003,
+          "ingenua": 8.9237
         },
         {
           "n": 1000,
-          "estructura": 1.1525,
-          "ingenua": 75.6309
+          "estructura": 1.1716,
+          "ingenua": 74.762
         },
         {
           "n": 10000,
-          "estructura": 0.727,
-          "ingenua": 564.9883
+          "estructura": 1.183,
+          "ingenua": 769.7107
         },
         {
           "n": 100000,
-          "estructura": 0.8433,
-          "ingenua": 5380.47
+          "estructura": 1.2733,
+          "ingenua": 8468.8867
         }
       ]
     },
@@ -239,23 +244,23 @@
       "filas": [
         {
           "n": 100,
-          "estructura": 0.5784,
-          "ingenua": 2.3453
+          "estructura": 0.7919,
+          "ingenua": 3.2403
         },
         {
           "n": 1000,
-          "estructura": 1.0929,
-          "ingenua": 19.3583
+          "estructura": 1.4633,
+          "ingenua": 29.5598
         },
         {
           "n": 10000,
-          "estructura": 1.812,
-          "ingenua": 248.345
+          "estructura": 2.7205,
+          "ingenua": 368.49
         },
         {
           "n": 100000,
-          "estructura": 4.7533,
-          "ingenua": 4096.3767
+          "estructura": 5.48,
+          "ingenua": 4206.38
         }
       ]
     },
@@ -273,23 +278,23 @@
       "filas": [
         {
           "n": 100,
-          "estructura": 0.0529,
-          "ingenua": 1.2265
+          "estructura": 0.058,
+          "ingenua": 1.1871
         },
         {
           "n": 1000,
-          "estructura": 0.0543,
-          "ingenua": 12.6853
+          "estructura": 0.0553,
+          "ingenua": 12.9696
         },
         {
           "n": 10000,
-          "estructura": 0.058,
-          "ingenua": 111.3725
+          "estructura": 0.0545,
+          "ingenua": 106.3635
         },
         {
           "n": 100000,
-          "estructura": 0.06,
-          "ingenua": 1448.0367
+          "estructura": 0.0667,
+          "ingenua": 1325.1967
         }
       ]
     },
@@ -307,23 +312,23 @@
       "filas": [
         {
           "n": 100,
-          "estructura": 1.8768,
-          "ingenua": 0.5715
+          "estructura": 1.8942,
+          "ingenua": 0.537
         },
         {
           "n": 1000,
-          "estructura": 1.9182,
-          "ingenua": 3.7105
+          "estructura": 1.9025,
+          "ingenua": 3.6887
         },
         {
           "n": 10000,
-          "estructura": 1.969,
-          "ingenua": 37.335
+          "estructura": 1.918,
+          "ingenua": 37.323
         },
         {
           "n": 100000,
-          "estructura": 1.9367,
-          "ingenua": 670.18
+          "estructura": 1.9733,
+          "ingenua": 769.86
         }
       ]
     },
@@ -341,23 +346,23 @@
       "filas": [
         {
           "n": 100,
-          "estructura": 0.9107,
-          "ingenua": 5.3144
+          "estructura": 0.8913,
+          "ingenua": 5.1235
         },
         {
           "n": 1000,
-          "estructura": 0.8993,
-          "ingenua": 47.3211
+          "estructura": 0.8937,
+          "ingenua": 48.2613
         },
         {
           "n": 10000,
-          "estructura": 0.889,
-          "ingenua": 436.5845
+          "estructura": 0.887,
+          "ingenua": 441.9305
         },
         {
           "n": 100000,
           "estructura": 0.9233,
-          "ingenua": 4039.21
+          "ingenua": 5225.8567
         }
       ]
     }

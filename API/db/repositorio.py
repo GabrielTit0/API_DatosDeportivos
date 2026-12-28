@@ -12,6 +12,7 @@ from typing import Any
 from urllib.parse import urldefrag
 
 from API.fuentes import Partido
+from API.ligas import NOMBRES_OFICIALES
 from API.normalizacion import TablaAlias, normalizar
 
 
@@ -65,25 +66,41 @@ class Repositorio:
                 crudo["fuente"],
                 run_id,
                 crudo["obtenido_utc"],
-                enlaces[0] if len(enlaces) == 1 else None,
+                enlaces[0] if len(enlaces) == 1 else crudo.get("url"),
                 json.dumps(crudo, ensure_ascii=False, default=str),
             ),
         )
 
     def equipo_id(self, nombre: str, fuente: str, pais: str | None = None) -> int:
-        """Busca el equipo por su alias normalizado; si no existe, lo crea con ese alias aceptado."""
+        """Busca el equipo por su alias normalizado; si no existe, lo crea con ese alias aceptado.
+
+        Con varias ligas, dos clubes de países distintos pueden llamarse igual (Arsenal de Inglaterra y de
+        Argentina). El segundo se guarda con el país en el alias («arsenal argentina»), para no mezclarlos.
+        """
         alias = normalizar(nombre)
-        fila = self.con.execute(
-            "SELECT team_id FROM id_mappings WHERE alias_normalizado = ? AND fuente = ?", (alias, fuente)
-        ).fetchone()
-        if fila:
-            return fila["team_id"]
-        team_id = self.con.execute("INSERT INTO teams (nombre_oficial, pais) VALUES (?, ?)", (nombre, pais)).lastrowid
+        alias_pais = f"{alias} {normalizar(pais)}" if pais else alias
+        homonimo = False
+        for clave in dict.fromkeys((alias, alias_pais)):  # dos búsquedas por clave primaria como mucho
+            fila = self.con.execute(
+                """SELECT a.team_id, t.pais FROM id_mappings a JOIN teams t ON t.id = a.team_id
+                   WHERE a.alias_normalizado = ? AND a.fuente = ?""", (clave, fuente)
+            ).fetchone()
+            if fila and (pais is None or fila["pais"] is None or fila["pais"] == pais):
+                return fila["team_id"]
+            homonimo = homonimo or fila is not None
+        oficial = NOMBRES_OFICIALES.get((pais, nombre), nombre)
+        team_id = self.con.execute(
+            "INSERT INTO teams (nombre_oficial, pais) VALUES (?, ?)",
+            (f"{oficial} ({pais})" if homonimo else oficial, pais)).lastrowid
         self.con.execute(
             "INSERT INTO id_mappings (alias_normalizado, fuente, team_id, estado, revisado_por)"
             " VALUES (?, ?, ?, 'aceptado', 'recolector')",
-            (alias, fuente, team_id),
+            (alias_pais if homonimo else alias, fuente, team_id),
         )
+        if oficial != nombre:  # también se encuentra por su nombre completo
+            self.con.execute(
+                "INSERT OR IGNORE INTO id_mappings (alias_normalizado, fuente, team_id, estado, revisado_por)"
+                " VALUES (?, ?, ?, 'aceptado', 'catalogo')", (normalizar(oficial), fuente, team_id))
         return team_id
 
     def agregar_alias(self, alias: str, fuente: str, team_id: int, estado: str = "aceptado", revisor: str = "admin"):
@@ -189,8 +206,11 @@ class Repositorio:
     # ================================================================ lectura
     def ligas(self) -> list[sqlite3.Row]:
         return self.con.execute(
-            """SELECT l.*, COUNT(m.id) AS partidos FROM leagues l LEFT JOIN matches m ON m.league_id = l.id
-               GROUP BY l.id ORDER BY l.id = 'demo-replay', l.nivel, l.id"""  # las reproducciones al final
+            """SELECT l.*, COUNT(m.id) AS partidos,
+                      (SELECT u.temporada FROM matches u WHERE u.league_id = l.id AND u.temporada IS NOT NULL
+                       ORDER BY u.inicio_utc DESC LIMIT 1) AS ultima_temporada
+               FROM leagues l LEFT JOIN matches m ON m.league_id = l.id
+               GROUP BY l.id ORDER BY l.id = 'demo-replay', l.rowid"""  # en el orden del catálogo; reproducciones al final
         ).fetchall()
 
     def liga(self, league_id: str) -> sqlite3.Row | None:
@@ -209,11 +229,15 @@ class Repositorio:
         limite: int = 20,
         cursor: str | None = None,
         con_cuotas: bool = False,
+        temporada: str | None = None,
     ) -> tuple[list[sqlite3.Row], str | None]:
         """Partidos del más reciente al más antiguo, con paginación por cursor (clave compuesta inicio, id)."""
         condiciones, valores = ["m.league_id = ?"], [league_id]
         if con_cuotas:
             condiciones.append("EXISTS (SELECT 1 FROM markets k WHERE k.match_id = m.id)")
+        if temporada:
+            condiciones.append("m.temporada = ?")
+            valores.append(temporada)
         if desde:
             condiciones.append("m.inicio_utc >= ?")
             valores.append(desde)
@@ -303,7 +327,8 @@ class Repositorio:
         if len(encontrados) < limite:
             arbol, por_alias = self._arbol_alias()
             for d, a in arbol.buscar(clave, tolerancia=2):
-                agregar(self.con.execute("SELECT * FROM teams WHERE id = ?", (por_alias[a],)).fetchall(), "aproximada", d)
+                for team_id in por_alias[a]:
+                    agregar(self.con.execute("SELECT * FROM teams WHERE id = ?", (team_id,)).fetchall(), "aproximada", d)
         return list(encontrados.values())[:limite]
 
     def _arbol_alias(self):
@@ -311,10 +336,10 @@ class Repositorio:
         total = self.con.execute("SELECT COUNT(*) FROM id_mappings WHERE estado = 'aceptado'").fetchone()[0]
         if getattr(self, "_arbol_cache", (None, -1))[1] != total:
             tabla = TablaAlias()
-            por_alias = {}
+            por_alias: dict[str, list[int]] = {}  # un alias puede venir de dos fuentes
             for f in self.con.execute("SELECT alias_normalizado, team_id FROM id_mappings WHERE estado = 'aceptado'"):
                 tabla.arbol.insertar(f["alias_normalizado"])
-                por_alias[f["alias_normalizado"]] = f["team_id"]
+                por_alias.setdefault(f["alias_normalizado"], []).append(f["team_id"])
             self._arbol_cache = ((tabla.arbol, por_alias), total)
         return self._arbol_cache[0]
 

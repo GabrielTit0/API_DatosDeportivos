@@ -4,8 +4,8 @@ r"""Informe de experimentos (documento, secc. 10): cada estructura contra su ver
     .venv\Scripts\python -m API.experimentos --rapido     # solo 10² y 10³, para probar
 
 Cada experimento crece n, mide el tiempo medio por operación (el mejor de 3 repeticiones) y lo guarda
-junto a la curva teórica. Los datos se generan a partir de los nombres y las cuotas reales de la
-Liga 1 que hay en la base, para que las distribuciones se parezcan a las reales.
+junto a la curva teórica. Los datos se generan a partir de los nombres y las cuotas reales de todas
+las ligas que hay en la base, para que las distribuciones se parezcan a las reales.
 Escribe datos/experimentos.json y datos/experimentos.html.
 """
 
@@ -40,10 +40,17 @@ class Semilla:
         self.nombres = ["Alianza Lima", "Universitario", "Sporting Cristal", "Melgar", "Cienciano", "Cusco FC",
                         "Sport Huancayo", "ADT", "Alianza Atlético", "Comerciantes Unidos", "Los Chankas"]
         self.cuotas = [1.4, 1.9, 2.3, 3.1, 3.4, 4.5, 6.0]
+        self.ligas = 0  # 0 = sin base: se usan los datos de ejemplo de arriba
         if ruta_db and ruta_db.exists():
             con = sqlite3.connect(ruta_db)
-            self.nombres = [r[0] for r in con.execute("SELECT nombre_oficial FROM teams")] or self.nombres
-            self.cuotas = [r[0] for r in con.execute("SELECT cuota_decimal FROM odds_history")] or self.cuotas
+            self.nombres = [r[0] for r in con.execute("SELECT nombre_oficial FROM teams ORDER BY id")] or self.nombres
+            # Las reproducciones son copias de partidos que ya están: contarlas repetiría sus cuotas.
+            filas = con.execute(
+                """SELECT m.league_id, o.cuota_decimal FROM odds_history o JOIN markets k ON k.id = o.market_id
+                   JOIN matches m ON m.id = k.match_id WHERE m.league_id <> 'demo-replay' ORDER BY o.id""").fetchall()
+            con.close()
+            self.cuotas = [cuota for _, cuota in filas] or self.cuotas
+            self.ligas = len({liga for liga, _ in filas})
         self.palabras = sorted({p for n in self.nombres for p in normalizar(n).split()})
 
     def alias(self, n: int, rnd: random.Random) -> list[str]:
@@ -402,7 +409,9 @@ EXPERIMENTOS = [
 
 def correr(tamanos: list[int], ruta_db: Path | None, salida: Path) -> dict:
     semilla = Semilla(ruta_db)
-    informe = {"fecha_utc": datetime.now(UTC).isoformat(timespec="seconds"), "tamanos": tamanos, "experimentos": []}
+    informe = {"fecha_utc": datetime.now(UTC).isoformat(timespec="seconds"), "tamanos": tamanos,
+               "datos": {"ligas": semilla.ligas, "equipos": len(semilla.nombres), "cuotas": len(semilla.cuotas)},
+               "experimentos": []}
     for e in EXPERIMENTOS:
         filas = []
         for n in [t for t in tamanos if t <= e.get("max_n", math.inf)]:

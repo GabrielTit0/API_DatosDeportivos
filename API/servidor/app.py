@@ -37,7 +37,7 @@ from API.valor.cuotas import kelly, proporcional, shin, valor_esperado
 from API.valor.modelo import ModeloDixonColes
 
 LIMITE_POR_MINUTO = 120
-SITIO_DE_FUENTE = {"oddsharvester": "oddsportal"}
+SITIO_DE_FUENTE = {"oddsharvester": "oddsportal", "football-data": "football-data.co.uk"}
 ORDEN_RESULTADOS = {"1": 0, "X": 1, "2": 2, "odds_over": 0, "odds_under": 1, "btts_yes": 0, "btts_no": 1}
 # Declarada como esquema de seguridad para que /docs muestre el botón "Authorize".
 ESQUEMA_CLAVE = APIKeyHeader(name="X-API-Key", auto_error=False,
@@ -105,9 +105,9 @@ def crear_app(ruta_db: str | None = None, cubeta: CubetaFichas | None = None) ->
             tarea.cancel()
 
     app = FastAPI(
-        title="API de Datos Deportivos (Liga 1)",
+        title="API de Datos Deportivos (Kancha)",
         version="0.5.0",
-        description="Partidos, resultados y cuotas de la Liga 1 de Perú, normalizados (cuotas decimales, horas UTC) "
+        description="Partidos, resultados y cuotas de la Liga 1 de Perú y otras ligas de fútbol, normalizados (cuotas decimales, horas UTC) "
         "y con el origen de cada dato. Las rutas de datos piden la cabecera `X-API-Key` (o el token de sesión de la "
         "plataforma). La plataforma de apuestas es una **simulación con créditos ficticios, sin dinero real**.",
         responses={k: {"model": E.Error} for k in (401, 403, 404, 422, 429)},
@@ -200,7 +200,7 @@ def crear_app(ruta_db: str | None = None, cubeta: CubetaFichas | None = None) ->
     @v1.get("/leagues", response_model=list[E.League], tags=["ligas"], summary="Ligas disponibles")
     async def ligas():
         return [{"id": f["id"], "name": f["nombre"], "country": f["pais"], "level": f["nivel"],
-                 "current_season": f["temporada_actual"], "matches": f["partidos"]} for f in repo().ligas()]
+                 "current_season": f["ultima_temporada"] or f["temporada_actual"], "matches": f["partidos"]} for f in repo().ligas()]
 
     @v1.get("/leagues/{league_id}/matches", response_model=E.MatchPage, tags=["partidos"],
             summary="Partidos de una liga, del más reciente al más antiguo")
@@ -212,6 +212,7 @@ def crear_app(ruta_db: str | None = None, cubeta: CubetaFichas | None = None) ->
         status: Annotated[str | None, Query(pattern="^[A-Z_0-9]{2,15}$", description="NS, LIVE_1H, HT, FT, SETTLED...")] = None,
         team_id: int | None = None,
         with_odds: Annotated[bool, Query(description="Solo partidos con cuotas")] = False,
+        season: Annotated[str | None, Query(max_length=20, description="Una temporada, como `current_season` de la liga")] = None,
         limit: Annotated[int, Query(ge=1, le=100)] = 20,
         cursor: str | None = None,
     ):
@@ -219,7 +220,7 @@ def crear_app(ruta_db: str | None = None, cubeta: CubetaFichas | None = None) ->
             raise ErrorAPI(404, f"No existe la liga {league_id}")
         try:
             filas, siguiente = repo().partidos(league_id, _utc(date_from), _utc(date_to), status, team_id, limit, cursor,
-                                               with_odds)
+                                               with_odds, season)
         except (ValueError, TypeError):
             raise ErrorAPI(400, "El cursor no es válido") from None
         return {"items": [_partido(f, request.state.con_sesion) for f in filas], "next_cursor": siguiente}
@@ -373,14 +374,15 @@ def crear_app(ruta_db: str | None = None, cubeta: CubetaFichas | None = None) ->
         completo = set(mejores) == set(probs)
         prop = proporcional({r: c for r, (c, _) in mejores.items()}) if completo else {}
         sh, z = shin({r: c for r, (c, _) in mejores.items()}) if completo else ({}, None)
+        comparable = modelo.confiable(p["local"], p["visita"])  # con pocos partidos, el valor esperado engaña
         salida = {}
         for r, pr in probs.items():
             c, casa = mejores.get(r, (None, None))
             salida[r] = {
                 "model": round(pr, 4), "market_proportional": round(prop[r], 4) if r in prop else None,
                 "market_shin": round(sh[r], 4) if r in sh else None, "best_odds": c, "bookmaker": casa,
-                "fair_odds": round(1 / pr, 3), "expected_value": round(valor_esperado(pr, c), 4) if c else None,
-                "kelly": round(kelly(pr, c), 4) if c else None,
+                "fair_odds": round(1 / pr, 3), "expected_value": round(valor_esperado(pr, c), 4) if c and comparable else None,
+                "kelly": round(kelly(pr, c), 4) if c and comparable else None,
             }
         return {"match_id": match_id, "market": market, "model": fila["modelo"], "model_fit_id": fila["id"],
                 "trained_until": fila["hasta_utc"], "trained_matches": fila["partidos"],

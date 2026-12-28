@@ -146,6 +146,9 @@ Exponente medido: {pe:.2f} contra {pi:.2f} (0 = constante, 1 = lineal).</p>
 
 
 def escribir_html(informe: dict, ruta: Path) -> None:
+    datos = informe["datos"]
+    origen = (f"los {datos['equipos']} equipos y las {datos['cuotas']} cuotas reales de {datos['ligas']} ligas"
+              if datos["ligas"] else "nombres y cuotas de ejemplo")
     tarjetas = "\n".join(_tarjeta(e) for e in informe["experimentos"] if e["filas"])
     ruta.write_text(f"""<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -153,10 +156,9 @@ def escribir_html(informe: dict, ruta: Path) -> None:
 <body><main class="viz-root">
 <h1>Informe de experimentos: estructuras de datos</h1>
 <p class="sub">Cada estructura del proyecto contra su versión ingenua (documento del proyecto, secc. 10).
-Tiempo medio por operación, el mejor de 3 repeticiones, en escala logarítmica en ambos ejes: una recta
+Tiempo medio por operación, el mejor de 3 repeticiones (el alias aproximado se mide una sola vez), en escala logarítmica en ambos ejes: una recta
 horizontal es costo constante y una recta de pendiente 1 es costo lineal. Las líneas punteadas son la
-curva teórica escalada al primer punto. Datos generados a partir de los nombres y cuotas reales de la
-Liga 1. Medido el {html.escape(informe['fecha_utc'])} (UTC).</p>
+curva teórica escalada al primer punto. Datos generados a partir de {origen}. Medido el {html.escape(informe['fecha_utc'])} (UTC).</p>
 <div class="grid">
 {tarjetas}
 </div>

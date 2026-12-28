@@ -1,6 +1,7 @@
 r"""Calcula las señales de valor a partir de lo que ya está en la base y las guarda en value_signals.
 
     .venv\Scripts\python -m API.valor.procesador                 # umbrales del documento
+    .venv\Scripts\python -m API.valor.procesador --liga spain-laliga   # solo una liga
     .venv\Scripts\python -m API.valor.procesador --ev 0.05 --umbral 0.08 --minutos 10
 
 Para cada mercado se vuelve a recorrer su historial de cuotas en orden de hora, como si llegara en vivo:
@@ -24,6 +25,7 @@ from typing import Any
 
 from API.db import conectar
 from API.db.repositorio import ahora, iso
+from API.ligas import LIGAS
 from API.valor.alertas import DetectorMovimientos
 from API.valor.cuotas import MejoresCuotas, arbitraje, kelly, shin, valor_esperado
 from API.valor.modelo import ModeloDixonColes, Resultado
@@ -44,7 +46,7 @@ class Procesador:
         self.minutos = minutos
         self.umbral = umbral
         self.senales: list[dict[str, Any]] = []
-        self.modelos: dict[str, tuple[int | None, ModeloDixonColes | None]] = {}  # caché por fecha de corte
+        self.modelos: dict[tuple[str, str], tuple[int | None, ModeloDixonColes | None]] = {}  # caché por (liga, día)
         self.casas = {r["nombre"]: r["id"] for r in con.execute("SELECT id, nombre FROM bookmakers")}
 
     # ------------------------------------------------------------ datos
@@ -60,12 +62,13 @@ class Procesador:
     def modelo_hasta(self, liga: str, corte: str) -> tuple[int | None, ModeloDixonColes | None]:
         """Modelo ajustado con los partidos que empezaron antes de `corte` (por día, para reusarlo)."""
         dia = corte[:10]
-        if dia in self.modelos:
-            return self.modelos[dia]
+        clave = (liga, dia)  # cada liga tiene su propio modelo
+        if clave in self.modelos:
+            return self.modelos[clave]
         filas = [r for r in self._resultados(liga) if r["inicio_utc"][:10] < dia]
         if len(filas) < MIN_PARTIDOS_MODELO:
-            self.modelos[dia] = (None, None)
-            return self.modelos[dia]
+            self.modelos[clave] = (None, None)
+            return self.modelos[clave]
         resultados = [
             Resultado(r["local"], r["visita"], r["goles_local"], r["goles_visita"], _fecha(r["inicio_utc"])) for r in filas
         ]
@@ -74,11 +77,13 @@ class Procesador:
             "INSERT INTO model_fits (league_id, modelo, hasta_utc, partidos, parametros, calculado_utc) VALUES (?,?,?,?,?,?)",
             (liga, "dixon-coles", corte, modelo.partidos, json.dumps(asdict(modelo)), ahora()),
         ).lastrowid
-        self.modelos[dia] = (fit_id, modelo)
-        return self.modelos[dia]
+        self.modelos[clave] = (fit_id, modelo)
+        return self.modelos[clave]
 
     # ------------------------------------------------------------ señales
     def procesar(self, liga: str = LIGA) -> dict[str, int]:
+        self.senales = []  # las de esta liga: cada liga se guarda por separado
+        self.modelos = {}
         with self.con:
             self.con.execute("DELETE FROM value_signals WHERE match_id IN (SELECT id FROM matches WHERE league_id = ?)", (liga,))
             self.con.execute("DELETE FROM model_fits WHERE league_id = ?", (liga,))
@@ -164,7 +169,7 @@ class Procesador:
 
     def _valor(self, liga, partido, mercado, filas) -> None:
         fit_id, modelo = self.modelo_hasta(liga, partido["inicio_utc"])
-        if modelo is None or not modelo.conoce(partido["local"], partido["visita"]):
+        if modelo is None or not modelo.confiable(partido["local"], partido["visita"]):
             return
         probs = modelo.probabilidades(partido["local"], partido["visita"]).get(mercado["clave"])
         if not probs:
@@ -200,9 +205,13 @@ def main() -> None:
     parser.add_argument("--ev", type=float, default=0.05, help="EV mínimo para señalar una cuota (0.05 = 5 %%)")
     parser.add_argument("--minutos", type=float, default=10, help="ventana de las alertas (10)")
     parser.add_argument("--umbral", type=float, default=0.08, help="variación que dispara una alerta (0.08)")
+    parser.add_argument("--liga", action="append", choices=list(LIGAS), help="solo esta liga (se puede repetir)")
     args = parser.parse_args()
     con = conectar(args.db)
-    print(json.dumps(Procesador(con, args.ev, args.minutos, args.umbral).procesar(), ensure_ascii=False))
+    procesador = Procesador(con, args.ev, args.minutos, args.umbral)
+    con_partidos = {r["league_id"] for r in con.execute("SELECT DISTINCT league_id FROM matches")}
+    for liga in args.liga or [x for x in LIGAS if x in con_partidos]:
+        print(f"{LIGAS[liga].nombre} ({LIGAS[liga].pais}):", json.dumps(procesador.procesar(liga), ensure_ascii=False))
 
 
 if __name__ == "__main__":

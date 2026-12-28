@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="/favicon.ico">
 <script>if (localStorage.getItem("tema") === "oscuro") document.documentElement.dataset.tema = "oscuro";</script>
-<title>Kancha · Liga 1 en vivo (simulación)</title>
+<title>Kancha · Fútbol en vivo (simulación)</title>
 <style>
 /* Colores de la página. Para cambiarlos, edita estos dos bloques: modo claro y modo oscuro. */
 :root { color-scheme: light;
@@ -49,11 +49,14 @@ header { display: flex; align-items: center; gap: 18px; padding: 14px 28px; posi
 header h1 { font: 700 21px/1 var(--num); margin: 0; }
 header h1 span { color: var(--accent); font-size: 14px; margin-left: 4px; white-space: nowrap; }
 .aviso { font-size: 12px; color: var(--gold); background: var(--gold-soft); border: 1px solid transparent; padding: 4px 12px; border-radius: 999px; }
-#tema { margin-left: auto; }
+#botonComo { margin-left: auto; }
 header .cuenta { display: flex; gap: 14px; align-items: center; color: var(--muted); }
 .saldoBox { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 14px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line-2); }
 .saldoBox .saldo { color: var(--accent); font: 700 17px/1 var(--num); letter-spacing: .3px; }
 .saldoBox small { color: var(--muted); font-size: 12px; }
+header .btn { white-space: nowrap; } .logo { flex: none; }
+@media (max-width: 1400px) { #correo, #tema span { display: none; } }
+@media (max-width: 1040px) { header { flex-wrap: wrap; } }
 
 /* ---------- estructura */
 main { display: grid; grid-template-columns: 330px minmax(460px, 1fr) 330px; gap: 20px; padding: 22px 28px 48px; max-width: 1560px; margin: 0 auto; align-items: start; }
@@ -120,7 +123,7 @@ input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
 
 /* ---------- buscador de partidos */
 .buscador { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
-.buscador input { width: 100%; padding: 10px 12px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--bg-2); outline: none; }
+.buscador input, .buscador select { width: 100%; padding: 10px 12px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--bg-2); outline: none; }
 .filtros { display: flex; gap: 6px; flex-wrap: wrap; }
 .filtros button { border: 1px solid var(--line-2); background: var(--panel-2); color: var(--muted); border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 600; cursor: pointer; transition: .15s; }
 .filtros button:hover { color: var(--text); border-color: var(--accent); }
@@ -287,12 +290,28 @@ input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
 #filtrosApuestas { margin-bottom: 14px; }
 .tituloFeed { display: flex; justify-content: space-between; align-items: center; margin: 24px 0 12px; } .tituloFeed h2 { margin: 0; }
 
+/* ---------- cómo funciona */
+.como-tamano { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 16px 0 4px; }
+.funcion { border-bottom: 1px solid var(--line); }
+.funcion summary { display: flex; align-items: center; gap: 12px; padding: 12px 4px; cursor: pointer; list-style: none; }
+.funcion summary::-webkit-details-marker { display: none; }
+.funcion summary::before { content: "▸"; color: var(--dim); transition: transform .15s; } .funcion[open] summary::before { transform: rotate(90deg); }
+.funcion summary:hover b { color: var(--accent); }
+.funcion .que { flex: 1; min-width: 0; } .funcion .que b { display: block; font-size: 15px; } .funcion .que small { color: var(--muted); font-size: 12.5px; }
+.veces { text-align: right; white-space: nowrap; color: var(--muted); font-size: 12px; } .veces b { display: block; font: 700 20px/1.1 var(--num); color: var(--accent); } .veces.pierde b { color: var(--warn); }
+.detalle { padding: 0 4px 18px 26px; } .detalle p { margin: 0 0 12px; } .detalle p.nota { margin: 10px 0 0; }
+.contra { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.contra div { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-size: 13px; } .contra div:first-child { border-color: var(--accent); }
+.contra small { display: block; color: var(--muted); } .contra strong { display: block; margin-bottom: 4px; font-size: 14px; }
+.detalle .tabla tr.elegida td { background: var(--accent-soft); font-weight: 700; }
+@media (max-width: 760px) { .contra { grid-template-columns: 1fr; } .detalle { padding-left: 4px; } .funcion summary { padding: 12px 0; } }
+
 @media (max-width: 820px) { .acceso { grid-template-columns: 1fr; margin: 16px; }
   .portada { padding: 24px; } .portada::before, .portada ul { display: none; } .portada h2 { font-size: 30px; max-width: none; margin: 0 0 8px; } .portada p { margin: 0; } .formulario { padding: 24px; } }
 
 /* ---------- celular (va al final para tener prioridad) */
 @media (max-width: 760px) {
-  header { padding: 10px 14px; gap: 8px; flex-wrap: wrap; } .aviso, #correo { display: none; }
+  header { padding: 10px 14px; gap: 8px; flex-wrap: wrap; } .aviso, header h1 span { display: none; }
   header .cuenta { width: 100%; justify-content: space-between; gap: 8px; } main { padding: 14px 12px 40px; }
   .estadio { padding: 16px 10px 20px; } .estado { flex-wrap: wrap; } .cuerpo { padding: 16px 14px; }
   .marcador { gap: 8px; } .marcador .goles { font-size: 42px; min-width: 0; padding: 8px 12px; } .marcador .equipo { font-size: 15px; }
@@ -309,8 +328,9 @@ input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
 </head>
 <body>
 <header>
-  <div class="marca"><div class="logo">⚽</div><h1>Kancha <span>Liga 1 en vivo</span></h1></div>
+  <div class="marca"><div class="logo">⚽</div><h1>Kancha <span>Fútbol en vivo</span></h1></div>
   <span class="aviso">Simulación académica · créditos ficticios · solo +18</span>
+  <button class="btn chico" id="botonComo" type="button">Cómo funciona</button>
   <button class="btn chico" id="tema" type="button"></button>
   <div class="cuenta oculto" id="cuenta">
     <span id="correo"></span>
@@ -323,7 +343,7 @@ input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
 
 <section class="panel acceso" id="acceso">
   <div class="portada">
-    <h2>Vive la Liga 1 como si fuera hoy</h2>
+    <h2>Vive el fútbol como si fuera hoy</h2>
     <p>Partidos reales con sus cuotas reales, emitidos de nuevo en tiempo real. Apuesta con créditos ficticios y mira cómo se mueve el mercado.</p>
     <ul><li>Cuotas de varias casas, la mejor siempre a la vista</li><li>Arbitraje, alertas y apuestas de valor al instante</li><li>Goles, VAR y liquidación automática</li></ul>
   </div>
@@ -350,6 +370,7 @@ input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
       <label class="check"><input type="checkbox" id="var" checked> Agregar un gol anulado por VAR (simulado)</label>
       </details>
       <div class="buscador">
+        <select id="liga" class="oculto" aria-label="Elegir liga"></select>
         <input type="search" id="buscar" placeholder="Buscar equipo…" aria-label="Buscar partidos por equipo" autocomplete="off">
         <div class="filtros" id="filtros" role="group" aria-label="Filtrar partidos">
           <button type="button" data-f="jugados" aria-pressed="true">Jugados</button>
@@ -422,6 +443,10 @@ input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
   <div class="filtros" id="anMercados" role="group" aria-label="Mercado"></div>
   <div id="anCuerpo"></div>
 </dialog>
+<dialog class="analisis" id="como" aria-labelledby="comoTitulo">
+  <div class="cabeza"><h2 id="comoTitulo">Cómo funciona Kancha</h2><button class="btn chico" id="comoCerrar" type="button">Cerrar</button></div>
+  <div id="comoCuerpo"></div>
+</dialog>
 <nav class="accesos oculto" id="accesos" aria-label="Secciones">
   <button type="button" data-ir="panelPartidos">Partidos</button><button type="button" data-ir="vivo">En vivo</button><button type="button" data-ir="panelApuestas">Mis apuestas</button>
 </nav>
@@ -465,7 +490,10 @@ function avisar(texto, clase = "") {
 const creditos = (x) => Number(x).toLocaleString("es-PE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 // ------------------------------------------------------------ modo claro y oscuro
-function pintarTema() { $("tema").textContent = document.documentElement.dataset.tema === "oscuro" ? "☀️ Modo claro" : "🌙 Modo oscuro"; }
+function pintarTema() {  // en pantallas angostas solo se ve el icono
+  const [icono, texto] = document.documentElement.dataset.tema === "oscuro" ? ["☀️", "Modo claro"] : ["🌙", "Modo oscuro"];
+  $("tema").innerHTML = `${icono}<span> ${texto}</span>`; $("tema").setAttribute("aria-label", texto);
+}
 $("tema").onclick = () => {
   const oscuro = document.documentElement.dataset.tema !== "oscuro";
   if (oscuro) document.documentElement.dataset.tema = "oscuro"; else delete document.documentElement.dataset.tema;
@@ -555,9 +583,31 @@ let partidos = [], filtro = "jugados";
 const yaJugado = (p) => p.status === "FT" || p.status === "SETTLED";
 const FILTROS = { jugados: ["Jugados", yaJugado], proximos: ["Por jugarse", (p) => !yaJugado(p)], todos: ["Todos", () => true] };
 const sinTildes = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+let liga = localStorage.getItem("liga") || "", pedidoLiga = 0, temporadas = {};
+$("liga").onchange = () => { liga = $("liga").value; localStorage.setItem("liga", liga); $("buscar").value = ""; $("jugados").innerHTML = '<div class="vacio">Cargando…</div>'; cargarJugados(); };
+// Solo se ofrecen las ligas que ya tienen partidos en la base.
+async function cargarLigas() {
+  const ligas = (await api("/v1/leagues")).filter((l) => l.matches && l.id !== "demo-replay");
+  if (!ligas.some((l) => l.id === liga)) liga = ligas[0]?.id || "peru-liga-1";
+  $("liga").innerHTML = ligas.map((l) => `<option value="${limpio(l.id)}">${limpio(l.name)} · ${limpio(l.country)}</option>`).join("");
+  temporadas = Object.fromEntries(ligas.map((l) => [l.id, l.current_season]));
+  $("liga").value = liga; $("liga").classList.toggle("oculto", ligas.length < 2);
+}
 async function cargarJugados() {
-  try { partidos = (await api("/v1/leagues/peru-liga-1/matches?with_odds=true&limit=100")).items; }
-  catch {
+  const pedido = ++pedidoLiga;  // si se cambia de liga mientras carga, solo vale la última
+  try {
+    if (!$("liga").options.length) await cargarLigas();
+    // La temporada pasada está en la base para el modelo; aquí solo se lista la actual.
+    const t = temporadas[liga], filtroTemporada = t && t !== "current" ? "&season=" + encodeURIComponent(t) : "";
+    const lista = []; let cursor = "";
+    do {  // de 100 en 100, hasta 1000 (Argentina pasa de 500 por temporada)
+      const r = await api(`/v1/leagues/${liga}/matches?with_odds=true&limit=100${filtroTemporada}${cursor && "&cursor=" + encodeURIComponent(cursor)}`);
+      lista.push(...r.items); cursor = r.next_cursor || "";
+    } while (cursor && lista.length < 1000 && pedido === pedidoLiga);
+    if (pedido !== pedidoLiga) return;
+    partidos = lista;
+  } catch {
+    if (pedido !== pedidoLiga) return;
     $("jugados").innerHTML = '<div class="vacio">No se pudieron cargar los partidos.<br><br><button class="btn chico">Reintentar</button></div>';
     $("jugados").querySelector("button").onclick = cargarJugados; return;
   }
@@ -878,14 +928,97 @@ addEventListener("resize", () => { if ($("analisis").open) dibujar(); });
 // Si el cuadro muestra el partido que se está emitiendo, se actualiza solo (salvo mientras se lee el gráfico).
 setInterval(() => { if ($("analisis").open && an.id === actual && foto?.markets[an.mercado]?.status === "abierto" && !$("grafico")?.matches(":hover")) cargarAnalisis(true); }, 5000);
 
+// ------------------------------------------------------------ cómo funciona: cada función, su algoritmo y la versión simple
+// Los tiempos salen de datos/experimentos.json (python -m API.experimentos); aquí solo van las explicaciones.
+const FUNCIONES = [
+  ["Reunir los datos", [
+    { id: "alias_exacto", datos: "nombres", que: "Reconocer a un equipo", algoritmo: "Tabla hash", o: "O(1)", simple: "Buscar en una lista", oSimple: "O(n)",
+      para: "Cada fuente escribe distinto los nombres: «Alianza Lima», «Club Alianza Lima», «ALIANZA LIMA FC». Hay que saber que son el mismo equipo para juntar sus cuotas.",
+      como: "El nombre, sin tildes ni palabras como «FC», lleva directo a su equipo sin mirar los demás.", comoSimple: "Compara el nombre con cada uno de la lista hasta encontrarlo.",
+      nota: "Aquí se mide la tabla hash en memoria. Al cargar partidos, la base de datos hace la misma búsqueda con un índice, que cuesta O(log n)." },
+    { id: "alias_aproximado", datos: "nombres", que: "Encontrar un equipo mal escrito", algoritmo: "Árbol BK", o: "O(nᵃ), con a < 1", simple: "Comparar contra todos", oSimple: "O(n)",
+      para: "Si alguien busca «Universitareo», la API igual propone a Universitario.",
+      como: "Agrupa los nombres según cuántas letras los separan y descarta ramas enteras sin compararlas.", comoSimple: "Calcula cuántas letras cambian contra cada uno de los nombres." },
+    { id: "programacion", datos: "partidos en espera", que: "Decidir qué partido consultar primero", algoritmo: "Montículo binario", o: "O(log n)", simple: "Revisar todas las tareas", oSimple: "O(n)",
+      para: "Un partido en vivo se consulta cada 2 minutos; uno de la próxima semana, una vez al día. Siempre hay que saber cuál toca.",
+      como: "El más urgente está siempre arriba; al sacarlo, solo se reacomoda una rama.", comoSimple: "Recorre todos los partidos para hallar el más urgente.",
+      nota: "Está programado y probado, pero todavía no se usa: hoy la recolección se lanza a mano." }]],
+  ["Guardar y consultar", [
+    { id: "historial", datos: "cuotas guardadas", que: "Ver cómo se movió una cuota", algoritmo: "Índice de árbol B", o: "O(log n)", simple: "Leer toda la tabla", oSimple: "O(n)",
+      para: "Es lo que abre el botón «Cuotas»: las lecturas de un mercado en orden de hora.",
+      como: "La base salta directo a las cuotas de ese mercado, que ya están ordenadas por hora.", comoSimple: "Lee todas las cuotas guardadas, separa las de ese mercado y las ordena." }]],
+  ["Analizar las cuotas", [
+    { id: "mejor_cuota", datos: "casas de apuestas", que: "Mostrar la mejor cuota", algoritmo: "Máximo guardado por resultado", o: "O(1) casi siempre", simple: "Recalcular los máximos", oSimple: "O(n)",
+      para: "Cada vez que una casa cambia una cuota, la página muestra al instante cuál paga más.",
+      como: "Compara la cuota nueva con la mejor guardada. Solo vuelve a buscar entre las casas si baja la que era la mejor.", comoSimple: "Revisa las cuotas de todas las casas en cada cambio." },
+    { id: "arbitraje", datos: "mercados abiertos", que: "Detectar un arbitraje", algoritmo: "Revisar solo el mercado que cambió", o: "O(1)", simple: "Revisar todos los mercados", oSimple: "O(n)",
+      para: "A veces las mejores cuotas de varias casas aseguran una ganancia. Hay que verlo antes de que cambien.",
+      como: "Un cambio de cuota solo puede crear un arbitraje en su propio mercado: suma 2 o 3 números y listo.", comoSimple: "Repite la cuenta en todos los mercados con cada cambio." },
+    { id: "alertas", datos: "cambios en la ventana", que: "Avisar de un movimiento brusco", algoritmo: "Dos colas monótonas", o: "O(1) en promedio", simple: "Recorrer la ventana", oSimple: "O(n)",
+      para: "Si una cuota varía más de 8 % en 10 minutos, sale una alerta en «Lo que pasa».",
+      como: "Guardan solo los valores que todavía pueden ser el máximo o el mínimo de esos 10 minutos.", comoSimple: "Vuelve a mirar todos los valores de los últimos 10 minutos en cada cambio." }]],
+  ["Entregar en vivo", [
+    { id: "ciclo_de_vida", datos: "cambios permitidos", que: "Llevar el estado del partido", algoritmo: "Tabla de transiciones", o: "O(1)", simple: "Cadena de condicionales", oSimple: "O(n)",
+      para: "Un partido no puede saltar de «Sin empezar» a «Terminado». De su estado depende cuándo se cierran y se pagan las apuestas.",
+      como: "Busca el estado actual en una tabla hash y ve si el siguiente está permitido.", comoSimple: "Prueba una condición tras otra hasta dar con la que corresponde.",
+      nota: "La tabla real tiene 12 estados. La prueba la agranda para ver cómo crece cada versión." },
+    { id: "reconexion", datos: "eventos del partido", que: "Volver sin perderte nada", algoritmo: "Leer desde el último evento", o: "O(k), k = los que faltan", simple: "Reenviar todo", oSimple: "O(n)",
+      para: "Si se corta tu conexión, al volver recibes lo que pasó mientras tanto.",
+      como: "Recorre los eventos desde el final y se detiene en el último que ya tenías.", comoSimple: "Manda otra vez el historial completo del partido.",
+      nota: "Con pocos eventos conviene reenviar todo: buscar desde dónde seguir también cuesta." },
+    { id: "limites", datos: "peticiones por minuto", que: "Proteger la API del abuso", algoritmo: "Cubeta de fichas", o: "O(1)", simple: "Lista de peticiones", oSimple: "O(n)",
+      para: "Cada clave puede hacer hasta 120 peticiones por minuto, para que nadie sature el servicio.",
+      como: "Guarda dos números por clave: cuántas fichas quedan y cuándo se recargaron.", comoSimple: "Anota la hora de cada petición y cuenta las del último minuto." }]],
+];
+let medidas = null, tamano = 10000;
+const numero = (x) => x.toLocaleString("es-PE", { maximumFractionDigits: x < 10 ? 1 : 0 });
+const tiempo = (us) => { const [v, u] = us < 1000 ? [us, "µs"] : us < 1e6 ? [us / 1000, "ms"] : [us / 1e6, "s"]; return `${v.toLocaleString("es-PE", { maximumSignificantDigits: 3 })} ${u}`; };
+function ventaja(f) {  // cuántas veces más rápido es el algoritmo de Kancha (o más lento)
+  const v = f.ingenua / f.estructura;
+  return v >= 1 ? { clase: "", cifra: `${numero(v)}×`, texto: "más rápido" } : { clase: " pierde", cifra: `${numero(1 / v)}×`, texto: "más lento" };
+}
+async function abrirComo() {
+  if (!$("como").open) $("como").showModal();
+  if (!medidas) try { medidas = await api("/app/experimentos.json"); } catch { medidas = null; }
+  pintarComo();
+}
+function pintarComo() {
+  const abiertas = new Set([...$("comoCuerpo").querySelectorAll("details[open]")].map((d) => d.dataset.id));
+  const filasDe = Object.fromEntries((medidas?.experimentos || []).map((e) => [e.id, e.filas]));
+  $("comoCuerpo").innerHTML = `<p>Una casa de apuestas debe responder al instante aunque tenga cada vez más datos. Estas son las funciones de Kancha, la estructura o el algoritmo del curso que usa cada una y una <b>versión simple</b> que hace lo mismo. Toca una función para ver cómo funciona.</p>
+    ${medidas ? `<div class="como-tamano"><span>¿Y si hubiera más datos?</span><div class="filtros" role="group" aria-label="Cantidad de datos">${medidas.tamanos.map((n) => `<button type="button" data-n="${n}" aria-pressed="${n === tamano}">${numero(n)}</button>`).join("")}</div></div>`
+      : '<p class="nota">Todavía no hay tiempos medidos. Se generan con <code>python -m API.experimentos</code>.</p>'}
+    ${FUNCIONES.map(([grupo, lista]) => `<h3>${grupo}</h3>${lista.map((f) => pintarFuncion(f, filasDe[f.id], abiertas.has(f.id))).join("")}`).join("")}
+    ${medidas ? `<p class="nota">1 µs es una millonésima de segundo y 1 ms, una milésima. ${origenMedidas()} Cada tiempo es el mejor de 3 repeticiones, salvo el del equipo mal escrito, que se mide una vez. <a href="/app/experimentos" target="_blank" rel="noopener">Ver el informe con gráficos</a></p>` : ""}`;
+  $("comoCuerpo").querySelectorAll("[data-n]").forEach((b) => b.onclick = () => { tamano = Number(b.dataset.n); pintarComo(); $("comoCuerpo").querySelector(`[data-n="${tamano}"]`).focus(); });
+}
+function origenMedidas() {
+  const d = medidas.datos, fecha = new Date(medidas.fecha_utc).toLocaleDateString("es-PE", { timeZone: "America/Lima", day: "numeric", month: "long", year: "numeric" });
+  return `Medido el ${fecha} con datos de prueba generados a partir de ${d?.ligas ? `los ${numero(d.equipos)} equipos y las ${numero(d.cuotas)} cuotas de ${d.ligas} ligas` : "nombres y cuotas reales"}.`;
+}
+function pintarFuncion(f, filas, abierta) {
+  const elegida = filas?.find((x) => x.n === tamano), c = elegida && ventaja(elegida), a = filas?.[0], z = filas?.[filas.length - 1], crece = filas && z.estructura / a.estructura;
+  return `<details class="funcion" data-id="${f.id}"${abierta ? " open" : ""}><summary><span class="que"><b>${f.que}</b><small>${f.algoritmo}</small></span>
+      ${c ? `<span class="veces${c.clase}"><b>${c.cifra}</b>${c.texto}</span>` : filas ? `<span class="veces">medido hasta<br>${numero(z.n)}</span>` : ""}</summary>
+    <div class="detalle"><p>${f.para}</p>
+      <div class="contra"><div><small>Kancha · ${f.o}</small><strong>${f.algoritmo}</strong>${f.como}</div><div><small>Versión simple · ${f.oSimple}</small><strong>${f.simple}</strong>${f.comoSimple}</div></div>
+      ${filas ? `<table class="tabla"><thead><tr><th>Cantidad de ${f.datos}</th><th>Kancha</th><th>Versión simple</th><th>Kancha es</th></tr></thead>
+        <tbody>${filas.map((x) => { const k = ventaja(x); return `<tr class="${x.n === tamano ? "elegida" : ""}"><td>${numero(x.n)}</td><td>${tiempo(x.estructura)}</td><td>${tiempo(x.ingenua)}</td><td>${k.cifra} ${k.texto}</td></tr>`; }).join("")}</tbody></table>
+        <p class="nota">Con ${numero(z.n / a.n)} veces más datos, Kancha tarda ${crece < 1.5 ? "casi lo mismo" : `${numero(crece)} veces lo de antes`}; la versión simple, ${numero(z.ingenua / a.ingenua)} veces lo de antes.</p>` : ""}
+      ${f.nota ? `<p class="nota">${f.nota}</p>` : ""}</div></details>`;
+}
+$("botonComo").onclick = abrirComo;
+$("comoCerrar").onclick = () => $("como").close();
+$("como").onclick = (e) => { if (e.target === $("como")) $("como").close(); };  // clic fuera del cuadro
+
 // ------------------------------------------------------------ recorrido guiado (usuarios nuevos)
 const recorrido = (() => {
   const enVivo = "Aparece cuando eliges un partido. Pulsa «Siguiente» y luego «Reproducir» en la lista.";
   const PASOS = [
     { icono: "⚽", titulo: "¡Bienvenido a Kancha!",
-      texto: "Tienes <b>1000 créditos ficticios</b> para apostar en partidos reales de la Liga 1, con sus cuotas reales. En un minuto te muestro cómo funciona la página." },
+      texto: "Tienes <b>1000 créditos ficticios</b> para apostar en partidos reales de varias ligas, con sus cuotas reales. En un minuto te muestro cómo funciona la página." },
     { sel: () => $("jugados").closest(".panel"), titulo: "Elige un partido",
-      texto: "Son partidos ya jugados, con las cuotas que tuvieron. El <b>resultado está oculto</b> para que apuestes sin conocerlo. Pulsa «Reproducir» en el que quieras. En <b>Opciones de la reproducción</b> cambias la velocidad, la previa de cuotas y el gol anulado por VAR.",
+      texto: "Arriba de la lista eliges la <b>liga</b>. Son partidos ya jugados, con las cuotas que tuvieron. El <b>resultado está oculto</b> para que apuestes sin conocerlo. Pulsa «Reproducir» en el que quieras. En <b>Opciones de la reproducción</b> cambias la velocidad, la previa de cuotas y el gol anulado por VAR.",
       accion: { texto: "▶ Reproducir el primero para seguir el recorrido", hacer: reproducirPrimero } },
     { sel: () => $("reproducciones").closest(".panel"), titulo: "Tus reproducciones",
       texto: "Cada partido que reproduces queda aquí. <b>En curso</b> parpadea mientras se juega; con «Ver» vuelves a cualquiera, aunque ya haya terminado." },
@@ -902,7 +1035,7 @@ const recorrido = (() => {
     { sel: () => $("apuestas").closest(".panel"), titulo: "Mis apuestas",
       texto: "Cada apuesta queda <b>pendiente</b> hasta que termina el partido. Luego se liquida sola: ganada o perdida, y el pago entra a tu saldo." },
     { sel: () => $("botonRecorrido"), titulo: "¡Listo para jugar!",
-      texto: "Puedes ver este recorrido otra vez cuando quieras con este botón. Recuerda: es una simulación, sin dinero real." },
+      texto: "Puedes ver este recorrido otra vez cuando quieras con este botón. En <b>Cómo funciona</b>, arriba, están los algoritmos que hay detrás. Recuerda: es una simulación, sin dinero real." },
   ];
   let i = -1, foco, tarjeta, bloqueo, cuadro = null;
 

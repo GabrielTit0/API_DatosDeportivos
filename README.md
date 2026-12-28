@@ -12,9 +12,11 @@ Version5/
 │   ├── src/oddsharvester/  aquí se edita el scraper
 │   └── tests/              pruebas del código base
 ├── API/
+│   ├── ligas.py            catálogo de ligas: cuáles hay y de qué fuente sale cada una
 │   ├── fuentes/
 │   │   ├── base.py                  interfaz Fuente + Partido, Cuota, Movimiento, Origen
 │   │   ├── oddsharvester_fuente.py  adaptador: llama a OddsHarvester desde Python
+│   │   ├── football_data_fuente.py  adaptador: archivos CSV de football-data.co.uk
 │   │   └── __init__.py              fábrica crear_fuente("oddsharvester")
 │   ├── db/                 base de datos: esquema.sql (tablas del cap. 7) y repositorio.py (todo el SQL)
 │   ├── servidor/           API REST v1 con FastAPI: app.py, esquemas.py, seguridad.py (cubeta de fichas)
@@ -44,9 +46,10 @@ Version5/
 │   ├── demo.py             demo completa (consola)
 │   ├── demo_html.py        página de la demo
 │   └── prueba_liga1.py     primera prueba con la Liga 1
-├── tests/                  pruebas sin red: test_api.py, test_servidor.py, test_valor.py y test_tiempo_real.py
+├── tests/                  pruebas sin red: test_api.py, test_servidor.py, test_valor.py, test_tiempo_real.py y test_ligas.py
 └── datos/
     ├── crudos/             respuesta original de cada consulta (RF-04), no se sube
+    ├── csv/                archivos de football-data.co.uk, no se suben
     ├── api.db              base SQLite de la API, no se sube
     ├── demo.json           informe de la última demo
     ├── demo.html           página para presentar
@@ -108,6 +111,42 @@ Base de datos: SQLite por ahora, porque esta PC no tiene Docker ni PostgreSQL. L
 (`API/db/esquema.sql`), así que pasar a PostgreSQL solo cambia la conexión. Tampoco hay Redis ni Celery:
 el flujo de eventos de la fase 5 vive en memoria e imita a Redis Streams.
 
+## Más ligas
+
+| Liga | País | Fuente | Cuotas |
+|---|---|---|---|
+| Liga 1 | Perú | OddsPortal (con OddsHarvester) | 1X2, más/menos 2.5 y ambos marcan, con historial |
+| Premier League, LaLiga, Serie A, Bundesliga, Ligue 1 | Inglaterra, España, Italia, Alemania, Francia | football-data.co.uk | 1X2 y más/menos 2.5: previa y cierre |
+| Brasileirão, Liga Profesional, Liga MX | Brasil, Argentina, México | football-data.co.uk | 1X2: solo cierre |
+
+```powershell
+.venv\Scripts\python -m API.recolector --todas
+```
+
+```powershell
+.venv\Scripts\python -m API.valor.procesador
+```
+
+- Baja un archivo CSV por liga y lo deja en `datos/csv/`. No abre un navegador ni partido por partido.
+- `--liga spain-laliga` carga solo una (se puede repetir); `--con-anterior` agrega la temporada pasada;
+  `--sin-descargar` usa los CSV que ya están en `datos/csv/`, por ejemplo los bajados a mano.
+- Volver a correrlo no duplica nada: agrega los partidos nuevos y las cuotas que cambiaron.
+- En `/app` aparece una lista para elegir la liga. Solo salen las que ya tienen partidos, y de cada una se listan los
+  de la temporada actual; la pasada queda en la base para el modelo. En la API se filtra con `season`.
+- Para agregar otra liga de esa fuente basta una línea en `API/ligas.py`.
+
+football-data.co.uk ofrece sus archivos gratis para uso privado y no comercial
+([condiciones](https://www.football-data.co.uk/data.php)). El archivo no dice a qué hora se tomó cada cuota:
+la previa se guarda con la hora aproximada que explica el sitio (viernes o martes, 16:00 de Londres) y la de cierre,
+un minuto antes del partido. Por eso en estas ligas no hay alertas de movimiento. Si las cuotas de una casa
+dan un margen imposible (1/cuota debe sumar entre 1.00 y 1.20), están mal escritas y se descartan (`lecturas_dudosas`). No se cargan el máximo ni el
+promedio del mercado (no son casas) ni Betfair Exchange (cobra comisión aparte y daría arbitrajes falsos).
+
+**Equipos con el mismo nombre.** Con varios países hay homónimos, como Arsenal de Inglaterra y de Argentina. El
+segundo que llega se guarda con el país en su alias, así que buscar un equipo sigue siendo una consulta a la tabla
+hash, y dos como mucho si hay homónimos. Cada liga ajusta su propio modelo de goles,
+y solo da señales +EV si vio al menos 10 partidos de cada equipo (un recién ascendido empieza sin ellas).
+
 ## Motor de valor (fase 4)
 
 Dos pasos más, después de los de la API:
@@ -151,7 +190,8 @@ Mide cada estructura contra su versión ingenua con n = 10², 10³, 10⁴ y 10�
 llega a 10³) y escribe `datos/experimentos.html`, con un gráfico log-log y una tabla por experimento: alias exacto,
 alias aproximado (árbol BK), historial con y sin índice, mejor cuota, arbitraje, ventana de alertas, montículo
 de consultas, límite de peticiones, transición de estado (tabla contra condicionales) y reconexión (leer desde el
-último id contra reenviar todo).
+último id contra reenviar todo). Los datos de prueba salen de los equipos y las cuotas de todas las ligas de la base;
+el informe anota cuántos son.
 
 ## Tiempo real y apuestas simuladas (fase 5)
 
@@ -169,6 +209,10 @@ Con el servidor levantado (`.venv\Scripts\python -m API.servidor`), abre **http:
 Cada usuario nuevo ve al registrarse un **recorrido guiado** de 9 pasos que resalta cada parte de la página
 (partidos, reproducciones, marcador, cuotas, boleto, señales, saldo y apuestas). Puede reproducir un partido
 durante el recorrido para verlo en vivo, y repetirlo cuando quiera con el botón «Recorrido».
+
+El botón **Cómo funciona** (también sin iniciar sesión) explica 10 funciones de Kancha: para qué sirve cada una, el
+algoritmo que usa, la versión simple que haría lo mismo y los tiempos de ambas. Los tiempos se leen de
+`datos/experimentos.json`, así que se actualizan solos al repetir los experimentos.
 
 Las cuotas y el marcador final son reales. Los minutos de los goles y las horas de los estados son simulados, y
 la página lo dice. Con la opción del VAR se agrega un gol que después se anula, para mostrar GOAL_CANCELLED.

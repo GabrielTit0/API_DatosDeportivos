@@ -8,6 +8,7 @@ __pycache__/
 
 # Respuestas originales de cada consulta (se regeneran al ejecutar)
 datos/crudos/
+datos/csv/
 
 # Grabaciones HAR de las pruebas de integración de OddsHarvester (273 MB).
 # Las pruebas unitarias no las necesitan; las de integración se desactivan por defecto.

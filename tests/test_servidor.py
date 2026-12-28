@@ -171,3 +171,18 @@ def test_cubeta_no_pasa_de_su_capacidad():
     reloj.t = 1000
     assert cubeta.tomar(1).restantes == 2  # no acumula más de 3 aunque pase el tiempo
     assert cubeta.tomar(2).restantes == 2  # cada clave tiene su propia cubeta
+
+
+# ---------------------------------------------------------------- página
+def test_como_funciona_explica_todos_los_experimentos(entorno, tmp_path, monkeypatch):
+    from API.experimentos import EXPERIMENTOS
+    from API.servidor import rutas_plataforma as rutas
+
+    cliente = TestClient(entorno[0].app)  # sin clave: la sección se ve antes de iniciar sesión
+    pagina = cliente.get("/app").text
+    assert [e["id"] for e in EXPERIMENTOS if f'{{ id: "{e["id"]}"' not in pagina] == []
+    medidas = cliente.get("/app/experimentos.json").json()
+    assert {e["id"] for e in medidas["experimentos"]} == {e["id"] for e in EXPERIMENTOS}
+    assert "Informe de experimentos" in cliente.get("/app/experimentos").text
+    monkeypatch.setattr(rutas, "DATOS", tmp_path)  # todavía sin medir
+    assert cliente.get("/app/experimentos.json").status_code == 404

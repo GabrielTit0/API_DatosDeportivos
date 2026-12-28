@@ -250,7 +250,7 @@ class Reproductor:
             """SELECT tl.nombre_oficial AS local, tv.nombre_oficial AS visita FROM matches m
                JOIN teams tl ON tl.id = m.local_id JOIN teams tv ON tv.id = m.visita_id WHERE m.id = ?""",
             (copia,)).fetchone()
-        if not modelo.conoce(equipos["local"], equipos["visita"]):
+        if not modelo.confiable(equipos["local"], equipos["visita"]):
             return
         probs = modelo.probabilidades(equipos["local"], equipos["visita"])
         for m in self.con.execute("SELECT * FROM markets WHERE match_id = ?", (copia,)).fetchall():

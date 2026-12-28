@@ -11,7 +11,7 @@ from fastapi.responses import FileResponse
 from fastapi.security import HTTPAuthorizationCredentials
 from pydantic import BaseModel, Field
 
-from API.plataforma.cuentas import LIMITE_DIARIO, MONTO_MAXIMO, MONTO_MINIMO, SALDO_INICIAL
+from API.plataforma.cuentas import LIMITE_DIARIO, MONTO_MAXIMO, MONTO_MINIMO, SALDO_INICIAL, ErrorPlataforma
 from API.tiempo_real.centro import Origen
 from API.tiempo_real.estados import TRANSICIONES
 from API.tiempo_real.reproduccion import LIGA_REPRODUCCION
@@ -146,7 +146,16 @@ def registrar(app: FastAPI, v1: APIRouter, autenticar, ErrorAPI, partido_o_404) 
 
     @pl.post("/auth/login", summary="Iniciar sesión: devuelve el token (se muestra una sola vez)")
     async def ingresar(datos: Ingreso):
-        token, usuario = plataforma.iniciar_sesion(datos.email, datos.password)
+        correo, limite = datos.email.strip().lower(), app.state.intentos
+        if espera := limite.espera_s(correo):
+            raise ErrorAPI(429, f"Demasiados intentos fallidos. Vuelve a intentarlo en {espera} segundos",
+                           {"reintentar_en_s": espera}, headers={"Retry-After": str(espera)})
+        try:
+            token, usuario = plataforma.iniciar_sesion(datos.email, datos.password)
+        except ErrorPlataforma:
+            limite.fallo(correo)
+            raise
+        limite.acierto(correo)
         return {"token": token, "token_type": "bearer", "user": {"id": usuario["id"], "email": usuario["correo"],
                                                                  "role": usuario["rol"]}, "notice": AVISO}
 

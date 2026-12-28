@@ -11,7 +11,7 @@ from API.db.repositorio import Repositorio
 from API.fuentes import OddsHarvesterFuente
 from API.plataforma.cuentas import LIMITE_DIARIO, ErrorPlataforma, Plataforma
 from API.servidor.app import crear_app
-from API.servidor.seguridad import CubetaFichas
+from API.servidor.seguridad import CubetaFichas, LimiteIntentos
 from API.tiempo_real.centro import CentroPartidos
 from API.tiempo_real.estados import ANTERIOR, CicloPartido, TransicionInvalida, estado_mercados
 from API.tiempo_real.flujo import FlujoEventos
@@ -273,3 +273,59 @@ def test_websocket_pide_credenciales_y_limita_suscripciones(cliente):
         ws.send_json({"subscribe": [1, 2]})
         assert ws.receive_json()["type"] == "snapshot"
         assert ws.receive_json()["code"] == "limite_suscripciones"
+
+
+def test_la_sesion_no_ve_el_resultado_final_pero_la_clave_si(cliente):
+    c, app, clave, token, jugado, _ = cliente
+    sesion, con_clave = {"Authorization": f"Bearer {token}"}, {"X-API-Key": clave}
+    for cabeceras, esperado in ((sesion, None), (con_clave, {"home": 1, "away": 1})):
+        detalle = c.get(f"/v1/matches/{jugado}", headers=cabeceras).json()
+        assert detalle["status"] == "FT" and detalle["score"] == esperado
+        lista = c.get("/v1/leagues/peru-liga-1/matches", headers=cabeceras).json()["items"]
+        assert next(p for p in lista if p["id"] == jugado)["score"] == esperado
+    for credencial, tipo in ((f"token={token}", "error"), (f"api_key={clave}", "snapshot")):
+        with c.websocket_connect(f"/v1/ws?{credencial}") as ws:
+            ws.receive_json()
+            ws.send_json({"subscribe": [jugado]})
+            assert ws.receive_json()["type"] == tipo
+
+
+def test_las_senales_no_delatan_el_resultado_a_una_sesion(cliente):
+    c, app, clave, token, jugado, _ = cliente
+    con = app.state.repo.con
+    with con:
+        mercado = con.execute("SELECT id FROM markets WHERE match_id = ?", (jugado,)).fetchone()[0]
+        con.execute("""INSERT INTO value_signals (tipo, match_id, market_id, resultado, detectada_utc, valor, detalle, calculado_utc)
+                       VALUES ('ev', ?, ?, '1', '2026-12-13T00:00:00+00:00', 0.1, ?, '2026-12-13T00:00:00+00:00')""",
+                    (jugado, mercado, '{"cuota": 2.2, "resultado_real": "X", "acerto": false}'))
+    detalle = lambda cab: c.get("/v1/signals", headers=cab).json()["items"][0]["detail"]  # noqa: E731
+    assert detalle({"Authorization": f"Bearer {token}"}) == {"cuota": 2.2}
+    assert detalle({"X-API-Key": clave})["resultado_real"] == "X"
+
+
+def test_limite_de_contrasenas_fallidas(cliente):
+    c, app, *_ = cliente
+    ahora = [0.0]
+    app.state.intentos = LimiteIntentos(intentos=3, por_minuto=1, reloj=lambda: ahora[0])
+
+    def entrar(contrasena, correo="ana@example.com"):
+        return c.post("/v1/auth/login", json={"email": correo, "password": contrasena})
+
+    assert [entrar("mala").status_code for _ in range(3)] == [401, 401, 401]
+    r = entrar("secreta123")  # ni la correcta entra mientras dura la espera
+    assert r.status_code == 429 and r.headers["Retry-After"] == "60"
+    assert entrar("secreta123", " ANA@example.com ").status_code == 429  # el mismo correo escrito distinto
+    assert entrar("mala", "otra@example.com").status_code == 401  # los demás correos no se bloquean
+    ahora[0] = 60
+    assert entrar("secreta123").status_code == 200
+    assert [entrar("mala").status_code for _ in range(4)] == [401, 401, 401, 429]  # al entrar, la cuenta vuelve a cero
+
+
+def test_el_registro_de_intentos_no_crece_sin_limite():
+    ahora = [0.0]
+    limite = LimiteIntentos(intentos=3, por_minuto=1, reloj=lambda: ahora[0], maximo_correos=10)
+    for i in range(10):
+        limite.fallo(f"{i}@example.com")
+    ahora[0] = 600
+    limite.fallo("nuevo@example.com")
+    assert limite._fallos.tamano() == 1

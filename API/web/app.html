@@ -79,7 +79,7 @@ h2 { font: 700 18px/1.2 var(--num); color: var(--text); margin: 0 0 14px; }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
 .btn.chico { padding: 5px 11px; font-size: 12.5px; }
 label.campo { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--muted); margin-bottom: 12px; }
-input[type=email], input[type=password], input[type=number], select { padding: 10px 12px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--bg-2); outline: none; transition: border-color .15s; }
+input[type=email], input[type=password], input[type=text], input[type=number], select { padding: 10px 12px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--bg-2); outline: none; transition: border-color .15s; }
 input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
 .opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -165,6 +165,12 @@ input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
 @keyframes bote { 50% { transform: translateY(-10px); } }
 .vacioVivo strong { display: block; color: var(--text); font: 700 22px/1.2 var(--num); margin-bottom: 8px; }
 
+.minutos { font: 600 14px/1.2 var(--num); min-height: 17px; white-space: pre-wrap; }
+.jugadas { border: 1px solid var(--line-2); border-radius: 10px; margin-bottom: 18px; max-height: 190px; overflow: auto; }
+.jugadas div { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 12px; padding: 10px 14px; } .jugadas div + div { border-top: 1px solid var(--line); }
+.jugadas small { display: block; color: var(--muted); }
+#repetir { width: 100%; margin-bottom: 18px; padding: 11px; }
+
 /* ---------- mercados */
 .mercado { margin-top: 18px; }
 .mercado:first-child { margin-top: 0; }
@@ -190,6 +196,8 @@ input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
 .boleto .selec strong:last-child { font: 700 26px/1 var(--num); }
 .boleto .montoFila { display: flex; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
 .boleto input[type=number] { width: 110px; font: 700 16px/1 var(--num); }
+.verClave { display: block; margin: -6px 0 12px; }
+.enlace { border: 0; background: none; padding: 4px 0; color: var(--accent); font-weight: 600; font-size: 13px; cursor: pointer; } .enlace:hover { text-decoration: underline; }
 .rapidos { display: flex; gap: 6px; }
 .rapidos button { padding: 6px 10px; font-size: 12px; }
 .posible { font-size: 12.5px; color: var(--muted); }
@@ -221,7 +229,7 @@ input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
 .avisos div { background: var(--panel); border: 1px solid var(--line-2); border-left: 4px solid var(--info); border-radius: 10px; padding: 12px 14px; box-shadow: 0 8px 28px rgba(0,0,0,.22); font-weight: 600; animation: entra .25s ease-out; }
 .avisos .ok { border-left-color: var(--up); } .avisos .mal { border-left-color: var(--bad); }
 .sinConexion { background: var(--warn-soft); color: var(--warn); text-align: center; padding: 8px 16px; font-weight: 600; }
-.accesos { display: none; }
+.accesos, .corto { display: none; }
 #partido.cargando { opacity: .45; pointer-events: none; }
 .resumen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
 .resumen div { font-size: 12px; color: var(--muted); }
@@ -311,15 +319,15 @@ input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
 
 /* ---------- celular (va al final para tener prioridad) */
 @media (max-width: 760px) {
-  header { padding: 10px 14px; gap: 8px; flex-wrap: wrap; } .aviso, header h1 span { display: none; }
-  header .cuenta { width: 100%; justify-content: space-between; gap: 8px; } main { padding: 14px 12px 40px; }
+  header { padding: 10px 12px; gap: 8px; } header .largo, header h1 span { display: none; } .corto { display: inline; } header { flex-wrap: nowrap; gap: 6px; } header .marca { gap: 6px; } header .logo { width: 28px; height: 28px; } header h1 { font-size: 18px; } header .btn.chico { padding-left: 8px; padding-right: 8px; } #tema, #botonRecorrido, #botonComo { min-width: 34px; } .aviso, #correo { display: none; }
+  header .cuenta { gap: 6px; } .saldoBox { padding: 3px 3px 3px 10px; gap: 6px; } main { padding: 14px 12px 40px; }
   .estadio { padding: 16px 10px 20px; } .estado { flex-wrap: wrap; } .cuerpo { padding: 16px 14px; }
   .marcador { gap: 8px; } .marcador .goles { font-size: 42px; min-width: 0; padding: 8px 12px; } .marcador .equipo { font-size: 15px; }
   .escudo.grande { width: 60px; height: 60px; font-size: 18px; padding-top: 5px; }
   .analisis { padding: 16px; } .tabla { font-size: 12.5px; } .tabla th { font-size: 11px; } .tabla th, .tabla td { padding: 8px 4px; } .tabla tbody td { white-space: nowrap; }
   .cuota { padding: 10px; } .btn.chico, .filtros button, .rapidos button { min-height: 38px; }
   #apostar { width: 100%; min-height: 46px; }
-  .panel { scroll-margin-top: 118px; } main { padding-bottom: 90px; }
+  .panel { scroll-margin-top: 72px; } main { padding-bottom: 90px; }
   .accesos { display: flex; position: fixed; inset: auto 0 0; z-index: 20; background: var(--panel); border-top: 1px solid var(--line-2); padding-bottom: env(safe-area-inset-bottom); }
   .accesos button { flex: 1; min-height: 54px; border: 0; background: none; font-weight: 600; cursor: pointer; }
   .accesos button:active { background: var(--accent-soft); color: var(--accent); } .avisos { right: 16px; bottom: 70px; }
@@ -330,12 +338,12 @@ input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
 <header>
   <div class="marca"><div class="logo">⚽</div><h1>Kancha <span>Fútbol en vivo</span></h1></div>
   <span class="aviso">Simulación académica · créditos ficticios · solo +18</span>
-  <button class="btn chico" id="botonComo" type="button">Cómo funciona</button>
+  <button class="btn chico" id="botonComo" type="button" aria-label="Cómo funciona"><span class="largo">Cómo funciona</span><span class="corto">💡</span></button>
   <button class="btn chico" id="tema" type="button"></button>
   <div class="cuenta oculto" id="cuenta">
     <span id="correo"></span>
-    <button class="btn chico" id="botonRecorrido" title="Ver otra vez el recorrido por la página">Recorrido</button>
-    <div class="saldoBox"><small>Saldo</small><span class="saldo" id="saldo">—</span><button class="btn chico" id="salir">Salir</button></div>
+    <button class="btn chico" id="botonRecorrido" title="Ver otra vez el recorrido por la página" aria-label="Recorrido por la página"><span class="largo">Recorrido</span><span class="corto">?</span></button>
+    <div class="saldoBox"><small class="largo">Saldo</small><span class="saldo" id="saldo">—</span><button class="btn chico" id="salir">Salir</button></div>
   </div>
 </header>
 <div class="sinConexion oculto" id="sinConexion" role="status">Se cortó la conexión. Reconectando…</div>
@@ -351,6 +359,7 @@ input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
     <div class="pestanas"><button type="button" class="btn activa" data-modo="ingresar">Ingresar</button><button type="button" class="btn" data-modo="registrar">Registrarse</button></div>
     <label class="campo">Correo<input type="email" id="email" required autocomplete="email" placeholder="tu@correo.com"></label>
     <label class="campo">Contraseña (mínimo 8 caracteres)<input type="password" id="password" required minlength="8" autocomplete="current-password" placeholder="••••••••"></label>
+    <button class="enlace verClave" id="verClave" type="button" aria-pressed="false">Mostrar contraseña</button>
     <label class="check oculto" id="filaEdad"><input type="checkbox" id="adulto"> Declaro ser mayor de 18 años</label>
     <button class="btn primario" type="submit" id="botonAcceso">Ingresar</button>
     <p class="nota">Al registrarte recibes 1000 créditos ficticios. Solo para mayores de 18 años. No se deposita ni se retira dinero: es una simulación del curso de Algoritmos y Estructuras de Datos.</p>
@@ -374,7 +383,7 @@ input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
         <input type="search" id="buscar" placeholder="Buscar equipo…" aria-label="Buscar partidos por equipo" autocomplete="off">
         <div class="filtros" id="filtros" role="group" aria-label="Filtrar partidos">
           <button type="button" data-f="jugados" aria-pressed="true">Jugados</button>
-          <button type="button" data-f="proximos" aria-pressed="false">Por jugarse</button>
+          <button type="button" data-f="proximos" aria-pressed="false">Sin resultado</button>
           <button type="button" data-f="todos" aria-pressed="false">Todos</button>
         </div>
       </div>
@@ -394,6 +403,8 @@ input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
         <div class="marcador"><div class="equipo" id="local"></div><div class="goles" id="goles">0 - 0</div><div class="equipo" id="visita"></div></div>
       </div>
       <div class="cuerpo">
+        <div class="jugadas oculto" id="jugadas" aria-label="Tus apuestas en este partido"></div>
+        <button class="btn primario oculto" id="repetir" type="button">Reproducir otra vez</button>
         <div id="mercados"></div>
         <button class="btn comparar" id="comparar" type="button">Comparar casas y ver cómo se movieron</button>
         <div class="boleto">
@@ -401,9 +412,10 @@ input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
           <div id="boletoVacio" class="nota" style="margin:0">Toca una cuota para apostar. Se fija la cuota del momento en que se acepta.</div>
           <div id="boletoForm" class="oculto">
             <div class="selec"><strong id="boletoSel"></strong><strong id="boletoCuota"></strong></div>
+            <button class="enlace" id="quitar" type="button">Quitar selección</button>
             <div class="montoFila">
               <input type="number" id="monto" aria-label="Monto de la apuesta en créditos" min="1" max="200" step="1" value="20">
-              <div class="rapidos"><button class="btn" data-m="10">10</button><button class="btn" data-m="50">50</button><button class="btn" data-m="100">100</button><button class="btn" data-m="200">Máx</button></div>
+              <div class="rapidos"><button class="btn" data-m="10">10</button><button class="btn" data-m="50">50</button><button class="btn" data-m="100">100</button><button class="btn" data-m="max" title="Lo máximo que puedes apostar ahora">Máx</button></div>
               <span class="posible">Ganancia posible<strong id="posible">—</strong></span>
               <button class="btn primario" id="apostar">Apostar</button>
             </div>
@@ -508,6 +520,10 @@ document.querySelectorAll(".pestanas button").forEach((b) => b.onclick = () => {
   $("filaEdad").classList.toggle("oculto", modo !== "registrar");
   $("botonAcceso").textContent = modo === "registrar" ? "Crear cuenta" : "Ingresar";
 });
+$("verClave").onclick = () => {
+  const ver = $("password").type === "password"; $("password").type = ver ? "text" : "password";
+  $("verClave").textContent = ver ? "Ocultar contraseña" : "Mostrar contraseña"; $("verClave").setAttribute("aria-pressed", ver);
+};
 $("formAcceso").onsubmit = async (ev) => {
   ev.preventDefault();
   const email = $("email").value, password = $("password").value;
@@ -536,14 +552,17 @@ async function iniciar() {
 }
 
 // ------------------------------------------------------------ cuenta y apuestas
+let topeApuesta = 200;  // lo máximo que se puede apostar ahora: por apuesta, por saldo y por día
 async function cuenta() {
   const w = await api("/v1/wallet");
   $("correo").textContent = w.user.email;
   $("saldo").textContent = creditos(w.balance); $("saldoGrande").textContent = creditos(w.balance);
   $("barraHoy").style.width = Math.min(100, 100 * w.limits.staked_today / w.limits.daily) + "%";
-  $("textoHoy").textContent = `Apostado hoy ${creditos(w.limits.staked_today)} de ${creditos(w.limits.daily)} · por apuesta entre ${w.limits.min_stake} y ${w.limits.max_stake}`;
+  const resto = Math.max(0, w.limits.daily - w.limits.staked_today);
+  topeApuesta = Math.floor(Math.min(w.limits.max_stake, w.balance, resto));
+  $("textoHoy").textContent = `Hoy puedes apostar ${creditos(resto)} más de ${creditos(w.limits.daily)}. Cada apuesta va de ${w.limits.min_stake} a ${w.limits.max_stake}.`;
   const bets = await api("/v1/bets");
-  misApuestas = bets; pintarMovimientos(w.moves); pintarResumen(bets); pintarApuestas();
+  misApuestas = bets; pintarMovimientos(w.moves); pintarResumen(bets); pintarApuestas(); pintarJugadas();
 }
 const MOTIVOS = { saldo_inicial: "Saldo inicial", apuesta: "Apuesta", pago: "Apuesta ganada", devolucion: "Devolución", correccion: "Corrección del resultado" };
 function pintarMovimientos(moves) {
@@ -581,7 +600,7 @@ function pintarResumen(bets) {
 let partidos = [], filtro = "jugados";
 // El servidor no manda el marcador final de un partido jugado: se descubre al reproducirlo.
 const yaJugado = (p) => p.status === "FT" || p.status === "SETTLED";
-const FILTROS = { jugados: ["Jugados", yaJugado], proximos: ["Por jugarse", (p) => !yaJugado(p)], todos: ["Todos", () => true] };
+const FILTROS = { jugados: ["Jugados", yaJugado], proximos: ["Sin resultado", (p) => !yaJugado(p)], todos: ["Todos", () => true] };
 const sinTildes = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 let liga = localStorage.getItem("liga") || "", pedidoLiga = 0, temporadas = {};
 $("liga").onchange = () => { liga = $("liga").value; localStorage.setItem("liga", liga); $("buscar").value = ""; $("jugados").innerHTML = '<div class="vacio">Cargando…</div>'; cargarJugados(); };
@@ -615,6 +634,14 @@ async function cargarJugados() {
 }
 $("buscar").oninput = () => pintarJugados();
 document.querySelectorAll("#filtros button").forEach((b) => b.onclick = () => { filtro = b.dataset.f; pintarJugados(); });
+async function reproducir(id, boton) {
+  boton.disabled = true;
+  try {
+    const rep = await api("/v1/replays", { method: "POST", body: JSON.stringify({ match_id: id, speed: +$("velocidad").value, prematch_seconds: +$("previa").value, var: $("var").checked }) });
+    ver(rep.match_id);
+  } catch (e) { avisar(e.message, "mal"); } finally { boton.disabled = false; }
+}
+$("repetir").onclick = (ev) => reproducir(foto.replay.source_match_id, ev.target);
 function pintarJugados() {
   const texto = sinTildes($("buscar").value);
   const hallados = partidos.filter((p) => sinTildes(`${p.home.name} ${p.away.name}`).includes(texto));
@@ -629,15 +656,9 @@ function pintarJugados() {
     const d = document.createElement("div"); d.className = "item";
     d.innerHTML = `<div class="duelo"><div class="eq">${escudo(p.home.name)}<span>${p.home.name}</span></div>
       <div class="eq">${escudo(p.away.name)}<span>${p.away.name}</span></div><small>${lima.format(new Date(p.kickoff_utc))}${yaJugado(p) ? "<br>Resultado oculto" : ""}</small></div>
-      <div class="lado">${yaJugado(p) ? '<button class="btn primario chico repro">▶ Reproducir</button>' : '<span class="chip espera">Por jugarse</span>'}<button class="btn chico verCuotas">Cuotas</button></div>`;
+      <div class="lado">${yaJugado(p) ? '<button class="btn primario chico repro">▶ Reproducir</button>' : `<span class="chip espera">${new Date(p.kickoff_utc) < new Date() ? "Sin resultado" : "Por jugarse"}</span>`}<button class="btn chico verCuotas">Cuotas</button></div>`;
     d.querySelector(".verCuotas").onclick = () => analizar(p.id, p.home.name, p.away.name);
-    if (yaJugado(p)) d.querySelector(".repro").onclick = async (ev) => {
-      ev.target.disabled = true;
-      try {
-        const rep = await api("/v1/replays", { method: "POST", body: JSON.stringify({ match_id: p.id, speed: +$("velocidad").value, prematch_seconds: +$("previa").value, var: $("var").checked }) });
-        await cargarReproducciones(); ver(rep.match_id);
-      } catch (e) { avisar(e.message, "mal"); } finally { ev.target.disabled = false; }
-    };
+    if (yaJugado(p)) d.querySelector(".repro").onclick = (ev) => reproducir(p.id, ev.target);
     $("jugados").appendChild(d);
   }
   mostrarPartido();
@@ -719,8 +740,8 @@ function medir(m) {
 // ------------------------------------------------------------ pintar
 function pintarTodo() {
   $("sinPartido").classList.add("oculto"); $("partido").classList.remove("oculto", "cargando");
-  $("local").innerHTML = escudo(foto.match.home, true) + `<span>${foto.match.home}</span>`;
-  $("visita").innerHTML = escudo(foto.match.away, true) + `<span>${foto.match.away}</span>`;
+  $("local").innerHTML = escudo(foto.match.home, true) + `<span>${foto.match.home}</span><small class="minutos"></small>`;
+  $("visita").innerHTML = escudo(foto.match.away, true) + `<span>${foto.match.away}</span><small class="minutos"></small>`;
   const estadio = document.querySelector(".estadio");
   estadio.style.setProperty("--hl", tono(foto.match.home)); estadio.style.setProperty("--hv", tono(foto.match.away));
   $("chipReplay").classList.toggle("oculto", !foto.replay);
@@ -728,18 +749,50 @@ function pintarTodo() {
   const vivo = ["LIVE_1H", "LIVE_2H", "ET", "PEN"].includes(foto.status);
   $("chipEstado").textContent = foto.description; $("chipEstado").className = "chip" + (vivo ? " vivo" : foto.status === "VAR" ? " espera" : "");
   if (!foto.clock_at) foto.clock_at = performance.now();
-  pintarMarcador(); pintarMercados(); pintarReloj();
+  pintarMarcador(); pintarMercados(); pintarReloj(); pintarGoles();
+  $("repetir").classList.toggle("oculto", !(foto.replay && foto.status === "SETTLED"));
+}
+// Minutos de los goles bajo cada equipo; un gol anulado por el VAR se quita.
+function anotarGol(e) {
+  foto.goles ??= { local: [], visita: [] };
+  const lista = foto.goles[e.team]; if (!lista) return;
+  if (e.kind === "goal" || e.kind === "gol") lista.push(e.minute); else if (e.kind === "goal_cancelled" || e.kind === "gol_anulado") lista.pop();
+  pintarGoles();
+}
+function pintarGoles() {
+  for (const lado of ["local", "visita"]) $(lado).querySelector(".minutos").textContent = (foto.goles?.[lado] || []).map((m) => `${m}'`).join("  ");
+}
+// Cómo van las apuestas de la persona en el partido que está viendo.
+function vaGanando(b, s) {
+  const total = s.home + s.away, ambos = s.home > 0 && s.away > 0;
+  return { "1": s.home > s.away, "X": s.home === s.away, "2": s.home < s.away, odds_over: total > 2.5, odds_under: total < 2.5, btts_yes: ambos, btts_no: !ambos }[b.outcome];
+}
+function pintarJugadas() {
+  const mias = foto ? misApuestas.filter((b) => b.match_id === actual) : [];
+  $("jugadas").classList.toggle("oculto", !mias.length);
+  $("jugadas").innerHTML = mias.map((b) => {
+    const va = vaGanando(b, foto.score);
+    const [clase, texto] = b.status !== "pendiente" ? [ESTADO_APUESTA[b.status][0], b.status === "ganada" ? `Ganaste: cobras ${creditos(b.payout)}` : ESTADO_APUESTA[b.status][1]]
+      : foto.status === "NS" ? ["espera", "Esperando el inicio"] : va ? ["ok", `Va ganando: cobrarías ${creditos(b.potential_payout)}`] : ["mal", "Va perdiendo"];
+    return `<div><span>${creditos(b.stake)} a <strong>${nombreRes(b.outcome, foto.match.home, foto.match.away)}</strong><small>${ETIQUETAS[b.market]}, cuota ${b.odds.toFixed(2)}</small></span><span class="chip ${clase}">${texto}</span></div>`;
+  }).join("");
 }
 function pintarMarcador() {
   const texto = `${foto.score.home} - ${foto.score.away}`, g = $("goles");
   if (g.textContent !== texto && g.dataset.partido == actual) { g.classList.remove("gol"); void g.offsetWidth; g.classList.add("gol"); }
-  g.textContent = texto; g.dataset.partido = actual;
+  g.textContent = texto; g.dataset.partido = actual; pintarJugadas();
   document.title = `${foto.match.home} ${foto.score.home}-${foto.score.away} ${foto.match.away} · Kancha`;
+}
+function cuandoEmpieza(hora) {
+  const s = Math.ceil((new Date(hora) - Date.now()) / 1000);
+  if (s <= 0) return "Por empezar";
+  if (s >= 3600) return "Empieza " + lima.format(new Date(hora));
+  return s < 60 ? `Empieza en ${s} s` : `Empieza en ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 }
 function pintarReloj() {
   if (!foto) return;
   const c = foto.clock;
-  if (!c) { $("reloj").textContent = foto.status === "NS" && foto.match.kickoff_utc ? "Empieza " + lima.format(new Date(foto.match.kickoff_utc)) : ""; return; }
+  if (!c) { $("reloj").textContent = foto.status === "NS" && foto.match.kickoff_utc ? cuandoEmpieza(foto.match.kickoff_utc) : ""; return; }
   let min = c.minute + (c.running ? (performance.now() - foto.clock_at) / 1000 * c.minutes_per_second : 0);
   const tope = foto.status === "LIVE_1H" ? 45 : 90;
   min = Math.min(Math.floor(min) + (c.running ? 1 : 0), c.running ? tope : 999);
@@ -781,7 +834,9 @@ function pintarBoleto() {
   $("apostar").disabled = enviando || foto.markets[seleccion.market].status !== "abierto";
 }
 $("monto").oninput = pintarBoleto;
-document.querySelectorAll(".rapidos button").forEach((b) => b.onclick = () => { $("monto").value = b.dataset.m; pintarBoleto(); });
+$("monto").onkeydown = (e) => { if (e.key === "Enter" && !e.repeat && !$("apostar").disabled) $("apostar").click(); };
+$("quitar").onclick = () => { seleccion = null; $("msgApuesta").textContent = ""; pintarMercados(); pintarBoleto(); };
+document.querySelectorAll(".rapidos button").forEach((b) => b.onclick = () => { $("monto").value = b.dataset.m === "max" ? Math.max(1, topeApuesta) : b.dataset.m; pintarBoleto(); });
 $("apostar").onclick = async () => {
   if (enviando) return;
   if (!$("monto").reportValidity()) return;
@@ -820,6 +875,7 @@ const GOL = [523, 659, 784, 1047], ANULADO = [392, 262];
 $("sonido").onclick = () => { conSonido = !conSonido; localStorage.setItem("sonido", conSonido ? "si" : "no"); pintarSonido(); tocar(GOL); };
 pintarSonido();
 function evento(e, vivo) {
+  anotarGol(e);
   if (vivo) { if (e.kind === "goal" || e.kind === "gol") tocar(GOL); else if (e.kind === "goal_cancelled" || e.kind === "gol_anulado") tocar(ANULADO); }
   const equipo = e.team === "local" ? foto.match.home : e.team === "visita" ? foto.match.away : "";
   const sim = e.simulated_minute ? ' <span class="chip">minuto simulado</span>' : "";
